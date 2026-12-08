@@ -47,7 +47,7 @@ export const COMPANY = {
   socialLinks: [
     "https://www.linkedin.com/company/elan-exports/",
     "https://www.instagram.com/elan_exports_consultancy/",
-    "https://www.facebook.com/profile.php?id=61591311811743",
+    "https://www.facebook.com/profile.php?id=61591749456757",
   ],
 
   // --- Privacy request handling (commitments the company must be able to keep) ---

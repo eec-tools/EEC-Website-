@@ -9,7 +9,7 @@ import BuyerServiceOffers from "@/components/BuyerServiceOffers";
 import NewBadge from "@/components/NewBadge";
 import FaqAccordion from "@/components/FaqAccordion";
 
-const BG = "/images/hero-about-buyers.jpg";
+const BG = "/images/buyers/buyers-factory-visit.jpg";
 
 const COMPLIANCE_CERTS = ["BSCI", "SEDEX", "SA8000", "SMETA", "OEKO-TEX Standard 100", "GOTS", "FSSAI", "HACCP", "ISO 22000", "FSSC 22000", "BRC/BRCGS", "IFS Food", "GlobalG.A.P.", "GRASP", "GMP", "ISO 9001", "NPOP", "EU Organic"];
 

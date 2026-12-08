@@ -8,9 +8,8 @@ import { CertGrid } from "@/components/CertLogoMarquee";
 import SupplierExportSupport from "@/components/SupplierExportSupport";
 import NewBadge from "@/components/NewBadge";
 
-const BG = "/images/hero-suppliers.jpg";
-// TODO: Replace metalworking image with food/textile/packaged goods production image
-const SECONDARY = "/images/hero-suppliers-secondary.jpg";
+const BG = "/images/suppliers/suppliers-production-line.jpg";
+const SECONDARY = "/images/suppliers/suppliers-packing.jpg";
 
 const BENEFITS = [
   { icon: TrendingUp, title: "Quality, recurring orders", desc: "Designed for long-term sourcing partnerships rather than one-off transactions. EEC connects qualified suppliers with international procurement teams across Europe, the US, the Middle East and Asia through structured programmes and clearly defined sourcing requirements." },
@@ -194,7 +193,7 @@ export default function ForSuppliers() {
       <section className="py-20 lg:py-24">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-6 relative">
-            <img src={SECONDARY} alt="Fresh produce and agricultural products from EEC supplier sourcing categories" loading="lazy" decoding="async" width="1200" height="900" className="w-full h-[480px] object-cover" />
+            <img src={SECONDARY} alt="Worker packing food products on an export production line" loading="lazy" decoding="async" width="1200" height="900" className="w-full h-[480px] object-cover" />
             <div className="absolute inset-0 bg-gradient-to-tr from-[#FFFFFF]/40 via-transparent to-transparent" aria-hidden="true" />
           </div>
           <div className="lg:col-span-6">

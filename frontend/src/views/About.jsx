@@ -9,7 +9,7 @@ import TeamSection from "@/components/TeamSection";
 import AboutMeFounderSection from "@/components/AboutMeFounderSection";
 import FaqAccordion from "@/components/FaqAccordion";
 
-const BG = "/images/hero-about-buyers.jpg";
+const BG = "/images/about/about-partnership.jpg";
 
 const ABOUT_FAQ = [
   {

@@ -110,7 +110,7 @@ export default function RootLayout({ children }) {
               "sameAs": [
                 "https://www.linkedin.com/company/elan-exports/",
                 "https://www.instagram.com/elan_exports_consultancy/",
-                "https://www.facebook.com/profile.php?id=61591311811743"
+                "https://www.facebook.com/profile.php?id=61591749456757"
               ],
               "location": [
                 { "@type": "Place", "name": "Singapore", "address": { "@type": "PostalAddress", "addressCountry": "SG" } },

@@ -483,7 +483,7 @@ export default function NextLayout({ children }) {
               <a href="https://www.instagram.com/elan_exports_consultancy/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="w-9 h-9 rounded-full bg-[#012D76] hover:bg-[#011F54] flex items-center justify-center transition-colors flex-shrink-0">
                 <InstagramIcon size={15} className="text-white" aria-hidden="true" />
               </a>
-              <a href="https://www.facebook.com/profile.php?id=61591311811743&sk=about" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="w-9 h-9 rounded-full bg-[#012D76] hover:bg-[#011F54] flex items-center justify-center transition-colors flex-shrink-0">
+              <a href="https://www.facebook.com/profile.php?id=61591749456757" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="w-9 h-9 rounded-full bg-[#012D76] hover:bg-[#011F54] flex items-center justify-center transition-colors flex-shrink-0">
                 <FacebookIcon size={15} className="text-white" aria-hidden="true" />
               </a>
             </div>
