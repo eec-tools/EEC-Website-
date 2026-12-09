@@ -46,8 +46,8 @@ function DeleteUserButton({ userId, label, onDeleted }) {
 }
 
 const STATUS_COLORS = {
-  new: "text-[#0096D6]",
-  pending_review: "text-[var(--eec-gold)]",
+  new: "text-[#2D6CDF]",
+  pending_review: "text-[#087F68]",
   approved: "text-[#0F8B5C]",
   rejected: "text-[#B23B3B]",
 };
@@ -55,10 +55,10 @@ const STATUS_COLORS = {
 function StatCard({ icon: Icon, label, value, sub }) {
   return (
     <div className="border hairline bg-surface p-6" data-testid={`admin-stat-${label.toLowerCase()}`}>
-      <Icon size={18} className="text-[var(--eec-gold)]" />
-      <div className="font-display text-3xl text-[#012D76] mt-4">{value}</div>
-      <div className="text-xs text-[#6B7280] mt-2 tracking-widest uppercase">{label}</div>
-      {sub && <div className="text-xs text-[#6B7280] mt-1">{sub}</div>}
+      <Icon size={18} className="text-[#087F68]" />
+      <div className="font-display text-3xl text-[#102C2B] mt-4">{value}</div>
+      <div className="text-xs text-[#5A6B68] mt-2 tracking-widest uppercase">{label}</div>
+      {sub && <div className="text-xs text-[#5A6B68] mt-1">{sub}</div>}
     </div>
   );
 }
@@ -72,28 +72,28 @@ function SupplierApplicationRow({ app, defaultOpen = false }) {
     <div className="border-b hairline last:border-0" data-testid={`admin-sapp-${app.application_id}`}>
       <button
         onClick={() => setOpen((v) => !v)}
-        className="w-full text-left p-5 lg:p-6 hover:bg-[#F5F9FC] transition-colors"
+        className="w-full text-left p-5 lg:p-6 hover:bg-[#F3F5EF] transition-colors"
         data-testid={`admin-sapp-toggle-${app.application_id}`}
       >
         <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
           <div className="md:col-span-4 flex items-center gap-3">
-            {open ? <ChevronDown size={16} className="text-[#6B7280] shrink-0" /> : <ChevronRight size={16} className="text-[#6B7280] shrink-0" />}
+            {open ? <ChevronDown size={16} className="text-[#5A6B68] shrink-0" /> : <ChevronRight size={16} className="text-[#5A6B68] shrink-0" />}
             <div className="min-w-0">
-              <div className="font-display text-lg text-[#012D76] truncate">{app.company_name}</div>
-              <div className="text-xs text-[#6B7280] mt-1 truncate">
+              <div className="font-display text-lg text-[#102C2B] truncate">{app.company_name}</div>
+              <div className="text-xs text-[#5A6B68] mt-1 truncate">
                 {app.contact_name} · {app.country}{app.state ? `, ${app.state}` : ""}
               </div>
             </div>
           </div>
-          <div className="md:col-span-3 text-sm text-[#3A4759]">
-            {(app.product_categories || []).slice(0, 2).join(", ") || <span className="text-[#6B7280]">Not provided</span>}
+          <div className="md:col-span-3 text-sm text-[#3D524F]">
+            {(app.product_categories || []).slice(0, 2).join(", ") || <span className="text-[#5A6B68]">Not provided</span>}
           </div>
-          <div className="md:col-span-2 text-sm text-[#3A4759]">{app.annual_capacity || "Not provided"}</div>
-          <div className="md:col-span-2 text-sm text-[#3A4759]">
+          <div className="md:col-span-2 text-sm text-[#3D524F]">{app.annual_capacity || "Not provided"}</div>
+          <div className="md:col-span-2 text-sm text-[#3D524F]">
             {docs.length} {docs.length === 1 ? "doc" : "docs"}
           </div>
           <div className="md:col-span-1 text-right">
-            <span className={`text-xs uppercase tracking-widest ${STATUS_COLORS[status] || "text-[#6B7280]"}`}>
+            <span className={`text-xs uppercase tracking-widest ${STATUS_COLORS[status] || "text-[#5A6B68]"}`}>
               {status}
             </span>
           </div>
@@ -105,19 +105,19 @@ function SupplierApplicationRow({ app, defaultOpen = false }) {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
               <div className="overline mb-3">Contact</div>
-              <ul className="space-y-1.5 text-sm text-[#3A4759]">
-                <li className="flex items-center gap-2"><Mail size={14} className="text-[#6B7280]" /><span>{app.contact_email}</span></li>
-                <li className="flex items-center gap-2"><Phone size={14} className="text-[#6B7280]" /><span>{app.contact_phone || "Not provided"}</span></li>
-                <li className="flex items-center gap-2"><Globe2 size={14} className="text-[#6B7280]" /><span>{app.website || "no website"}</span></li>
+              <ul className="space-y-1.5 text-sm text-[#3D524F]">
+                <li className="flex items-center gap-2"><Mail size={14} className="text-[#5A6B68]" /><span>{app.contact_email}</span></li>
+                <li className="flex items-center gap-2"><Phone size={14} className="text-[#5A6B68]" /><span>{app.contact_phone || "Not provided"}</span></li>
+                <li className="flex items-center gap-2"><Globe2 size={14} className="text-[#5A6B68]" /><span>{app.website || "no website"}</span></li>
               </ul>
             </div>
             <div>
               <div className="overline mb-3">Compliance &amp; capacity</div>
-              <ul className="space-y-1.5 text-sm text-[#3A4759]">
-                <li><span className="text-[#6B7280]">IEC:</span> {app.iec_number || <span className="text-[#6B7280]">Not provided</span>}</li>
-                <li><span className="text-[#6B7280]">GSTIN:</span> {app.gst_number || <span className="text-[#6B7280]">Not provided</span>}</li>
-                <li><span className="text-[#6B7280]">Experience:</span> {app.export_experience || "Not provided"}</li>
-                <li><span className="text-[#6B7280]">Factory size / employees:</span> {app.factory_size || "Not provided"} / {app.employee_count || "Not provided"}</li>
+              <ul className="space-y-1.5 text-sm text-[#3D524F]">
+                <li><span className="text-[#5A6B68]">IEC:</span> {app.iec_number || <span className="text-[#5A6B68]">Not provided</span>}</li>
+                <li><span className="text-[#5A6B68]">GSTIN:</span> {app.gst_number || <span className="text-[#5A6B68]">Not provided</span>}</li>
+                <li><span className="text-[#5A6B68]">Experience:</span> {app.export_experience || "Not provided"}</li>
+                <li><span className="text-[#5A6B68]">Factory size / employees:</span> {app.factory_size || "Not provided"} / {app.employee_count || "Not provided"}</li>
               </ul>
             </div>
           </div>
@@ -127,7 +127,7 @@ function SupplierApplicationRow({ app, defaultOpen = false }) {
               <div className="overline mb-3">Categories</div>
               <div className="flex flex-wrap gap-2">
                 {app.product_categories.map((c) => (
-                  <span key={c} className="text-xs px-3 py-1 border hairline text-[#012D76] bg-[#F5F9FC]">{c}</span>
+                  <span key={c} className="text-xs px-3 py-1 border hairline text-[#102C2B] bg-[#F3F5EF]">{c}</span>
                 ))}
               </div>
             </div>
@@ -136,7 +136,7 @@ function SupplierApplicationRow({ app, defaultOpen = false }) {
           <div className="mt-6">
             <div className="overline mb-3">Uploaded documents</div>
             {docs.length === 0 ? (
-              <div className="text-sm text-[#6B7280] italic">No documents uploaded</div>
+              <div className="text-sm text-[#5A6B68] italic">No documents uploaded</div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
                 {docs.map((d, i) => (
@@ -149,11 +149,11 @@ function SupplierApplicationRow({ app, defaultOpen = false }) {
           {app.notes && (
             <div className="mt-6">
               <div className="overline mb-2">Applicant notes</div>
-              <p className="text-sm text-[#3A4759] whitespace-pre-line bg-[#F5F9FC] border hairline p-4">{app.notes}</p>
+              <p className="text-sm text-[#3D524F] whitespace-pre-line bg-[#F3F5EF] border hairline p-4">{app.notes}</p>
             </div>
           )}
 
-          <div className="mt-6 text-xs text-[#6B7280]">
+          <div className="mt-6 text-xs text-[#5A6B68]">
             Submitted {new Date(app.created_at).toLocaleString()} · application_id <span className="font-mono">{app.application_id}</span>
           </div>
         </div>
@@ -166,15 +166,15 @@ function BuyerIntakeRow({ intake }) {
   return (
     <div className="p-5 border-b hairline last:border-0 grid grid-cols-1 md:grid-cols-12 gap-4 items-center" data-testid={`admin-intake-${intake.intake_id}`}>
       <div className="md:col-span-3">
-        <div className="font-display text-base text-[#012D76]">{intake.company_name}</div>
-        <div className="text-xs text-[#6B7280] mt-1">{intake.contact_name} · {intake.country}</div>
+        <div className="font-display text-base text-[#102C2B]">{intake.company_name}</div>
+        <div className="text-xs text-[#5A6B68] mt-1">{intake.contact_name} · {intake.country}</div>
       </div>
-      <div className="md:col-span-2 text-sm text-[#3A4759]">{intake.product_category}</div>
-      <div className="md:col-span-2 text-sm text-[#3A4759]">{intake.annual_volume}</div>
-      <div className="md:col-span-2 text-sm text-[#3A4759]">{intake.timeline}</div>
-      <div className="md:col-span-2 text-xs text-[#6B7280]">{intake.contact_email}</div>
+      <div className="md:col-span-2 text-sm text-[#3D524F]">{intake.product_category}</div>
+      <div className="md:col-span-2 text-sm text-[#3D524F]">{intake.annual_volume}</div>
+      <div className="md:col-span-2 text-sm text-[#3D524F]">{intake.timeline}</div>
+      <div className="md:col-span-2 text-xs text-[#5A6B68]">{intake.contact_email}</div>
       <div className="md:col-span-1 text-right">
-        <span className={`text-xs uppercase tracking-widest ${STATUS_COLORS[intake.status] || "text-[#6B7280]"}`}>
+        <span className={`text-xs uppercase tracking-widest ${STATUS_COLORS[intake.status] || "text-[#5A6B68]"}`}>
           {intake.status}
         </span>
       </div>
@@ -185,9 +185,9 @@ function BuyerIntakeRow({ intake }) {
 function NewsletterRow({ subscriber }) {
   return (
     <div className="p-5 border-b hairline last:border-0 grid grid-cols-1 md:grid-cols-12 gap-4 items-center" data-testid={`admin-newsletter-${subscriber.subscriber_id}`}>
-      <div className="md:col-span-5 text-sm text-[#012D76] truncate">{subscriber.email}</div>
-      <div className="md:col-span-4 text-xs text-[#6B7280]">{subscriber.source_page || "Not provided"}</div>
-      <div className="md:col-span-3 text-xs text-[#6B7280] text-right">
+      <div className="md:col-span-5 text-sm text-[#102C2B] truncate">{subscriber.email}</div>
+      <div className="md:col-span-4 text-xs text-[#5A6B68]">{subscriber.source_page || "Not provided"}</div>
+      <div className="md:col-span-3 text-xs text-[#5A6B68] text-right">
         {subscriber.submitted_at ? new Date(subscriber.submitted_at).toLocaleString() : "Not provided"}
       </div>
     </div>
@@ -200,19 +200,19 @@ function UserRow({ userRow, onDeleted }) {
   return (
     <div className="p-5 border-b hairline last:border-0 grid grid-cols-1 md:grid-cols-12 gap-4 items-center" data-testid={`admin-user-${userRow.user_id}`}>
       <div className="md:col-span-3">
-        <div className="font-display text-base text-[#012D76]">{userRow.name || "Not provided"}</div>
-        <div className="text-xs text-[#6B7280] mt-1">{userRow.company || "no company on file"}</div>
+        <div className="font-display text-base text-[#102C2B]">{userRow.name || "Not provided"}</div>
+        <div className="text-xs text-[#5A6B68] mt-1">{userRow.company || "no company on file"}</div>
       </div>
-      <div className="md:col-span-3 text-sm text-[#3A4759] truncate">{userRow.email}</div>
+      <div className="md:col-span-3 text-sm text-[#3D524F] truncate">{userRow.email}</div>
       <div className="md:col-span-1">
-        <span className="text-xs uppercase tracking-widest text-[#012D76]">
+        <span className="text-xs uppercase tracking-widest text-[#102C2B]">
           {ROLE_LABELS[userRow.role] || userRow.role}
         </span>
       </div>
-      <div className="md:col-span-2 text-sm text-[#3A4759]">
+      <div className="md:col-span-2 text-sm text-[#3D524F]">
         {userRow.supplier_applications || 0} apps · {userRow.buyer_intakes || 0} briefs · {userRow.files || 0} docs
       </div>
-      <div className="md:col-span-2 text-xs text-[#6B7280]">
+      <div className="md:col-span-2 text-xs text-[#5A6B68]">
         {userRow.created_at ? new Date(userRow.created_at).toLocaleDateString() : "Not provided"}
       </div>
       <div className="md:col-span-1 text-right">
@@ -308,18 +308,18 @@ export default function AdminDashboard() {
       <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-12 gap-6">
         <div>
           <div className="overline mb-2">Admin console</div>
-          <h1 className="font-display text-3xl sm:text-4xl text-[#012D76] tracking-tight font-light">
+          <h1 className="font-display text-3xl sm:text-4xl text-[#102C2B] tracking-tight font-light">
             EEC Operations · {user?.name?.split(" ")[0] || "Admin"}
           </h1>
-          <p className="text-[#3A4759] mt-2">All buyer briefs and supplier applications across the network.</p>
+          <p className="text-[#3D524F] mt-2">All buyer briefs and supplier applications across the network.</p>
         </div>
         <div className="relative w-full md:w-72">
-          <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#6B7280]" />
+          <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#5A6B68]" />
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search company, email, country…"
-            className="w-full pl-9 pr-3 py-3 bg-[#FFFFFF] border hairline text-sm text-[#012D76] focus:outline-none focus:border-[#012D76]/40"
+            className="w-full pl-9 pr-3 py-3 bg-[#FFFFFF] border hairline text-sm text-[#102C2B] focus:outline-none focus:border-[#102C2B]/40"
             data-testid="admin-search"
           />
         </div>
@@ -346,8 +346,8 @@ export default function AdminDashboard() {
             data-testid={`admin-tab-${t.id}`}
             className={`px-5 py-3 text-sm font-medium border-b-2 transition-colors ${
               tab === t.id
-                ? "border-[#012D76] text-[#012D76]"
-                : "border-transparent text-[#6B7280] hover:text-[#012D76]"
+                ? "border-[#102C2B] text-[#102C2B]"
+                : "border-transparent text-[#5A6B68] hover:text-[#102C2B]"
             }`}
           >
             {t.label}
@@ -369,8 +369,8 @@ export default function AdminDashboard() {
               data-testid={`admin-user-role-filter-${r.id}`}
               className={`text-xs px-3 py-1.5 uppercase tracking-widest border transition-colors ${
                 roleFilter === r.id
-                  ? "border-[#012D76] text-[#012D76] bg-[#F5F9FC]"
-                  : "border-transparent text-[#6B7280] hover:text-[#012D76]"
+                  ? "border-[#102C2B] text-[#102C2B] bg-[#F3F5EF]"
+                  : "border-transparent text-[#5A6B68] hover:text-[#102C2B]"
               }`}
             >
               {r.label}
@@ -381,10 +381,10 @@ export default function AdminDashboard() {
 
       <div className="border-x border-b hairline bg-surface">
         {loading ? (
-          <div className="p-10 text-[#6B7280] text-sm" data-testid="admin-loading">Loading…</div>
+          <div className="p-10 text-[#5A6B68] text-sm" data-testid="admin-loading">Loading…</div>
         ) : tab === "suppliers" ? (
           filteredApps.length === 0 ? (
-            <div className="p-10 text-center text-[#6B7280] text-sm">No supplier applications {query && "match your search"}</div>
+            <div className="p-10 text-center text-[#5A6B68] text-sm">No supplier applications {query && "match your search"}</div>
           ) : (
             <div data-testid="admin-suppliers-list">
               {filteredApps.map((a, i) => (
@@ -394,7 +394,7 @@ export default function AdminDashboard() {
           )
         ) : tab === "buyers" ? (
           filteredIntakes.length === 0 ? (
-            <div className="p-10 text-center text-[#6B7280] text-sm">No buyer intakes {query && "match your search"}</div>
+            <div className="p-10 text-center text-[#5A6B68] text-sm">No buyer intakes {query && "match your search"}</div>
           ) : (
             <div data-testid="admin-buyers-list">
               {filteredIntakes.map((it) => (
@@ -404,7 +404,7 @@ export default function AdminDashboard() {
           )
         ) : tab === "newsletter" ? (
           filteredNewsletter.length === 0 ? (
-            <div className="p-10 text-center text-[#6B7280] text-sm">No newsletter subscribers {query && "match your search"}</div>
+            <div className="p-10 text-center text-[#5A6B68] text-sm">No newsletter subscribers {query && "match your search"}</div>
           ) : (
             <div data-testid="admin-newsletter-list">
               {filteredNewsletter.map((s) => (
@@ -418,7 +418,7 @@ export default function AdminDashboard() {
             {usersError}
           </div>
         ) : filteredUsers.length === 0 ? (
-          <div className="p-10 text-center text-[#6B7280] text-sm" data-testid="admin-users-empty">
+          <div className="p-10 text-center text-[#5A6B68] text-sm" data-testid="admin-users-empty">
             No users {query || roleFilter !== "all" ? "match your filters" : "found"}
           </div>
         ) : (
@@ -430,7 +430,7 @@ export default function AdminDashboard() {
         )}
       </div>
 
-      <div className="mt-12 text-xs text-[#6B7280] flex items-center gap-2">
+      <div className="mt-12 text-xs text-[#5A6B68] flex items-center gap-2">
         <Building2 size={12} />
         Admin can view documents from any supplier. Files stream from S3 via 1-hour presigned URLs.
       </div>

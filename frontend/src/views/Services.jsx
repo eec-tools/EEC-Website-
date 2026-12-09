@@ -1,280 +1,126 @@
-"use client";
-
 import React from "react";
 import Link from "next/link";
-import { ArrowUpRight, Check, Search, ClipboardCheck, FileBarChart, Anchor, ShieldCheck, Compass, Handshake } from "lucide-react";
-import { useAuth } from "@/context/AuthContext";
-import NewBadge from "@/components/NewBadge";
-import AudienceTag from "@/components/AudienceTag";
-import { OfferCard, SupplierServiceCards } from "@/components/ServiceOfferCard";
-import { ENGAGEMENT_TIERS } from "@/constants/engagementTiers";
-import FaqAccordion from "@/components/FaqAccordion";
-import {
-  BUYER_OFFERS,
-  CUSTOM_SOURCING_OFFER,
-} from "@/constants/services";
+import { ArrowUpRight, ArrowRight } from "lucide-react";
+import PageHero, { CheckList } from "@/components/PageHero";
+import EngagementModels from "@/components/EngagementModels";
+import { SectionHeading } from "@/components/landing/HomeSections";
+import { SERVICES_PAGE, SERVICE_STAGES } from "@/constants/serviceStages";
+import { BUYER_OFFERS } from "@/constants/services";
+import { contactHref } from "@/constants/siteContent";
 
-const OFFER_ICONS = {
-  "background-check": ShieldCheck,
-  "feasibility-snapshot": Compass,
-};
+// A service EEC already offers, linked from the stage it belongs to (the Supplier Background Check
+// under Supplier Evaluation, the India Sourcing Feasibility Snapshot under Trade Intelligence).
+function RetainedOffer({ offerId }) {
+  const offer = BUYER_OFFERS.find((o) => o.id === offerId);
+  if (!offer) return null;
+  return (
+    <aside id={`offer-${offer.id}`} className="mt-8 scroll-mt-28 border border-[#087F68]/35 bg-[#F3F5EF] p-6 lg:p-7" data-testid={`retained-offer-${offer.id}`}>
+      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#087F68]">Available as a defined service</p>
+      <h4 className="mt-2 font-display text-2xl text-[#102C2B]">{offer.title}</h4>
+      <p className="mt-3 leading-relaxed text-[#3D524F]">{offer.intro}</p>
+      <ul className="mt-4 flex flex-wrap gap-2">
+        {offer.facts.map((f) => (
+          <li key={f} className="border border-[#DFE5DA] bg-white px-3 py-1 text-xs uppercase tracking-[0.1em] text-[#102C2B]">{f}</li>
+        ))}
+      </ul>
+      <p className="mt-4 text-sm leading-relaxed text-[#3D524F]">{offer.important}</p>
+      <Link href={offer.href} className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#087F68] underline-offset-4 hover:underline" data-testid={`retained-offer-link-${offer.id}`}>
+        Learn more about the {offer.title} <ArrowRight size={15} aria-hidden="true" />
+      </Link>
+    </aside>
+  );
+}
 
-const BUYER_CARDS = [
-  ...BUYER_OFFERS.map((o) => ({
-    id: o.id,
-    icon: OFFER_ICONS[o.id],
-    title: o.title,
-    desc: o.intro,
-    facts: o.facts,
-    cta: o.cta,
-    href: o.href,
-  })),
-  {
-    id: CUSTOM_SOURCING_OFFER.id,
-    icon: Handshake,
-    title: CUSTOM_SOURCING_OFFER.title,
-    desc: "Supplier identification, RFQ coordination, quotation comparison, sourcing strategy and ongoing sourcing assistance, scoped to your requirements.",
-    facts: ["Scoped individually", "Project or ongoing"],
-    cta: CUSTOM_SOURCING_OFFER.cta,
-    href: CUSTOM_SOURCING_OFFER.href,
-  },
-];
-
-const HOW_IT_WORKS = [
-  { n: "01", t: "Submit your request", d: "Choose a service and tell us about your supplier, product or company. It takes a few minutes." },
-  { n: "02", t: "EEC reviews and confirms", d: "We check the details, ask for anything missing and confirm the assignment and scope with you." },
-  { n: "03", t: "We do the research", d: "Fixed-fee services begin once payment instructions are settled and complete information is received." },
-  { n: "04", t: "Receive your report", d: "You get a clear written output with recommendations, within the target delivery time of your service." },
-];
-
-const SERVICES = [
-  {
-    icon: Search,
-    t: "Supplier Identification and Qualification",
-    d: "We identify and evaluate manufacturers that align with your product specifications, quality requirements, production capabilities and commercial objectives, helping you build a trusted supplier base.",
-  },
-  {
-    icon: ClipboardCheck,
-    t: "Supplier Verification and Assessment",
-    d: "Our team supports supplier verification through capability assessments, documentation reviews and compliance evaluations, providing buyers with greater confidence during supplier selection.",
-  },
-  {
-    icon: FileBarChart,
-    t: "Procurement Support",
-    d: "EEC supports procurement activities including supplier coordination, commercial discussions, sourcing strategy and communication throughout the purchasing process.",
-  },
-  {
-    icon: Anchor,
-    t: "Supply Chain Coordination",
-    d: "We help coordinate sourcing activities between buyers and suppliers, supporting efficient communication, documentation and project management across international supply chains.",
-  },
-];
-
-const TIER_DISPLAY = {
-  scout: { label: "ONE-TIME ENGAGEMENT", subtitle: "Initial Supplier Discovery" },
-  engage: { label: "PER SOURCING PROJECT", subtitle: "End to End Sourcing Support" },
-  embed: { label: "QUARTERLY RETAINER", subtitle: "Strategic Procurement Partnership" },
-};
-
-const TIERS = ENGAGEMENT_TIERS.map((tier) => ({
-  ...tier,
-  ...TIER_DISPLAY[tier.id],
-}));
-
-const FAQ = [
-  { q: "What is the Supplier Background Check?", a: "An independent, desk-based review of one supplier in one country: their stated company identity, available registration information, website and public presence, with potential inconsistencies flagged in a concise written report. It is an initial information review, not a factory audit, financial audit or legal investigation, and it does not guarantee supplier reliability." },
-  { q: "What is the India Sourcing Feasibility Snapshot?", a: "A desk-based assessment of whether and how a single defined product can be sourced from India for one destination country. It covers the supply market, key specifications, common challenges such as MOQ, quality and certification, and recommended next steps. It does not include supplier introductions, confirmed quotations, supplier audits or guaranteed pricing." },
-  { q: "Is the Export Readiness Diagnostic really free?", a: "Yes. It is complimentary for the first 10 qualified manufacturers and exporters accepted into EEC's pilot, subject to an eligibility review. Acceptance is not guaranteed, and there is no obligation to purchase any follow-on service." },
-  { q: "What happens after I submit a request?", a: "EEC reviews your request, asks for any missing information and confirms the assignment and scope with you. For fixed-fee Buyer Services, payment instructions are issued after confirmation, and delivery timelines start once payment and all required information are received." },
-  { q: "Which engagement option is right for me?", a: "EEC offers flexible sourcing services designed to meet different business needs. Whether you require supplier discovery, support for a specific sourcing project or ongoing procurement assistance, our team will recommend an engagement approach based on your sourcing objectives." },
-  { q: "How long does a sourcing project take?", a: "Project timelines vary depending on product complexity, supplier availability, technical requirements and buyer specifications. Our team works closely with clients to establish realistic timelines and provide regular updates throughout the sourcing process." },
-  { q: "Does EEC support freight and logistics?", a: "EEC can assist with procurement coordination and facilitate communication with logistics and supply chain partners where required. The level of support depends on the scope of the sourcing engagement." },
-  { q: "Can EEC source multiple product categories?", a: "Yes. EEC supports sourcing across multiple industries and product categories, helping businesses manage sourcing projects with verified manufacturers across different regions and markets." },
-  { q: "Can I expand my engagement as my sourcing needs grow?", a: "Yes. Many clients begin with a focused sourcing requirement and expand into broader procurement support as their business grows. Our services are designed to scale alongside your sourcing requirements." },
-  { q: "Does EEC coordinate supplier verification?", a: "Yes. Where a sourcing engagement calls for it, EEC manages the verification workflow directly, coordinating capability assessments, documentation review and inspection scheduling with recognised third-party partners, and routing the resulting reports back to you as part of the project deliverables." },
-];
+function ServiceBlock({ block, heading }) {
+  return (
+    <>
+      {heading}
+      <h4 className="mt-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#087F68]">What we provide</h4>
+      <div className="mt-4"><CheckList items={block.provide} columns={block.provide.length > 5 ? 2 : 1} /></div>
+      {block.model && (
+        <p className="mt-6 leading-relaxed text-[#3D524F]"><strong className="font-semibold text-[#102C2B]">Commercial model:</strong> {block.model}</p>
+      )}
+      {block.deliverable && (
+        <p className="mt-6 leading-relaxed text-[#3D524F]"><strong className="font-semibold text-[#102C2B]">Deliverable:</strong> {block.deliverable}</p>
+      )}
+      {block.retained && <RetainedOffer offerId={block.retained} />}
+      <Link href={block.cta.href} className="eec-btn-primary mt-8" data-testid={`service-cta-${block.anchor || block.service.toLowerCase().replace(/[^a-z]+/g, "-")}`}>
+        {block.cta.label} <ArrowUpRight size={16} aria-hidden="true" />
+      </Link>
+    </>
+  );
+}
 
 export default function Services() {
-  const { user } = useAuth();
-  const isAuthed = user && user.user_id;
-  const dashboardHref =
-    isAuthed && user.role === "admin" ? "/admin"
-    : isAuthed && user.role === "supplier" ? "/supplier"
-    : "/buyer";
-
   return (
     <div data-testid="services-page">
+      <PageHero title={SERVICES_PAGE.heading} testId="services-hero">
+        {SERVICES_PAGE.intro.map((p) => <p key={p}>{p}</p>)}
+      </PageHero>
 
+      {/* quick jump to each of the six stages */}
+      <nav aria-label="Service stages" className="sticky top-20 z-40 border-b hairline bg-white/[0.985] backdrop-blur md:top-28 lg:top-32">
+        <ul className="mx-auto flex max-w-7xl gap-1 overflow-x-auto px-6 py-3 lg:px-10 scrollbar-hide">
+          {SERVICE_STAGES.map((s) => (
+            <li key={s.anchor} className="shrink-0">
+              <a href={`#${s.anchor}`} className="inline-flex min-h-[44px] items-center gap-2 px-3 text-sm text-[#3D524F] hover:text-[#087F68]" data-testid={`services-jump-${s.anchor}`}>
+                <span className="font-display italic text-[#C8A04A]" aria-hidden="true">{s.step}</span> {s.stage}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
-      <section className="border-b hairline">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 py-20 lg:py-24">
-          <div className="overline mb-4">Services</div>
-          <h1 className="sr-only">Sourcing and Export Support Services for International Buyers and Manufacturers</h1>
-          <p className="font-display text-4xl sm:text-5xl lg:text-6xl tracking-tighter font-light text-[#012D76] max-w-4xl" aria-hidden="true">
-            Smarter sourcing for buyers. <span className="gold-text">Stronger exports</span> for suppliers.
-          </p>
-          <p className="mt-6 text-[#3A4759] max-w-2xl text-lg leading-relaxed">
-            A specialist consultancy that combines industry expertise, market intelligence, and practical support to help international buyers source with confidence and manufacturers succeed in global markets.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-4">
-            <Link href="#buyer-services" className="eec-btn-primary" data-testid="services-hero-buyers">
-              Services for buyers <ArrowUpRight size={16} />
-            </Link>
-            <Link href="#supplier-services" className="eec-btn-supplier" data-testid="services-hero-suppliers">
-              Services for manufacturers &amp; exporters <ArrowUpRight size={16} />
-            </Link>
-          </div>
-        </div>
-      </section>
+      {SERVICE_STAGES.map((s, i) => {
+        const bg = i % 2 === 0 ? "bg-white" : "bg-[#F3F5EF]";
+        return (
+          <section key={s.anchor} id={s.anchor} className={`${bg} scroll-mt-52 py-16 lg:py-24`} aria-labelledby={`${s.anchor}-heading`} data-testid={`stage-${s.anchor}`}>
+            <div className="mx-auto max-w-7xl px-6 lg:px-10 grid gap-10 lg:grid-cols-12">
+              <div className="lg:col-span-4">
+                <p className="font-display text-6xl italic leading-none text-[#C8A04A]" aria-hidden="true">{s.step}</p>
+                <h2 id={`${s.anchor}-heading`} className="mt-4 font-display text-4xl tracking-tight text-[#102C2B]">
+                  <span className="sr-only">{s.step} — </span>{s.stage}
+                </h2>
+                {s.service && <p className="mt-3 text-lg font-medium text-[#087F68]">{s.service}</p>}
+              </div>
 
-      <section id="buyer-services" className="py-20 lg:py-24 border-t-4 border-[#1B4A99] bg-[#F8FAFE] scroll-mt-20" data-testid="services-buyer-section">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="flex flex-wrap items-center gap-3 mb-3"><AudienceTag audience="buyer" /><NewBadge /></div>
-          <h2 className="font-display text-3xl sm:text-4xl text-[#012D76] tracking-tight font-light max-w-3xl mb-4">
-            Know your supplier and your market before you commit.
-          </h2>
-          <p className="text-[#3A4759] leading-relaxed max-w-3xl mb-12">
-            Two focused, fixed-scope research services, plus tailored support when your sourcing needs go further.
-          </p>
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {BUYER_CARDS.map((c) => (
-              <OfferCard key={c.id} audience="buyer" {...c} detailHref={`/for-buyers#offer-${c.id}`} />
-            ))}
-          </div>
-          <p className="mt-6 text-sm text-[#3A4759]">
-            Fixed-fee services are subject to EEC&apos;s{" "}
-            <Link href="/for-buyers#service-terms" className="text-[#012D76] underline hover:no-underline">Service Terms</Link>.
-          </p>
-        </div>
-      </section>
-
-      <section id="supplier-services" className="py-20 lg:py-24 border-t-4 border-[#0F766E] bg-[#F7FBFA] scroll-mt-20" data-testid="services-supplier-section">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="flex flex-wrap items-center gap-3 mb-3"><AudienceTag audience="supplier" /><NewBadge /></div>
-          <h2 className="font-display text-3xl sm:text-4xl text-[#012D76] tracking-tight font-light max-w-3xl mb-4">
-            Find out how ready you are to win international business.
-          </h2>
-          <p className="text-[#3A4759] leading-relaxed max-w-3xl mb-12">
-            Separate from the EEC supplier network application, these services help you understand your gaps and prepare for international buyers.
-          </p>
-          <SupplierServiceCards />
-          <p className="mt-6 text-sm text-[#3A4759]">
-            Looking to join the EEC supplier network instead?{" "}
-            <Link href="/for-suppliers" className="text-[#012D76] underline hover:no-underline">See supplier qualification</Link>.
-          </p>
-        </div>
-      </section>
-
-      <section className="py-20 lg:py-24 border-t hairline bg-[#012D76] text-white grain" data-testid="services-how-it-works">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="overline mb-3">How it works</div>
-          <h2 className="font-display text-3xl sm:text-4xl tracking-tight font-light max-w-3xl mb-12">
-            From request to report in four simple steps.
-          </h2>
-          <ol className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-white/15">
-            {HOW_IT_WORKS.map(({ n, t, d }) => (
-              <li key={n} className="bg-[#012D76] p-7">
-                <div className="font-display text-4xl text-[#E7C873]">{n}</div>
-                <div className="font-display text-xl mt-4 mb-2">{t}</div>
-                <p className="text-sm text-white/80 leading-relaxed">{d}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 pt-20 lg:pt-24">
-        <div className="overline mb-3">Full-service sourcing</div>
-        <h2 className="font-display text-3xl sm:text-4xl text-[#012D76] tracking-tight font-light max-w-3xl">
-          Bigger requirements? Our core sourcing capabilities.
-        </h2>
-      </div>
-
-      <section className="py-12 lg:py-14">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-6">
-          {SERVICES.map(({ icon: Icon, t, d }) => (
-            <div key={t} className="border hairline p-8 bg-surface flex gap-6">
-              <Icon size={28} className="text-[#8A6F2B] mt-1 shrink-0" />
-              <div>
-                <div className="font-display text-2xl text-[#012D76] mb-2">{t}</div>
-                <div className="text-[#3A4759] leading-relaxed">{d}</div>
+              <div className="lg:col-span-8">
+                {s.subsections ? (
+                  <div className="space-y-14">
+                    {s.subsections.map((sub) => (
+                      <div key={sub.anchor} id={sub.anchor} className="scroll-mt-52" data-testid={`stage-${sub.anchor}`}>
+                        <ServiceBlock
+                          block={sub}
+                          heading={
+                            <h3 className="font-display text-3xl text-[#102C2B]">
+                              <span className="mr-3 text-[#C8A04A]">{sub.letter}.</span>{sub.service}
+                            </h3>
+                          }
+                        />
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <ServiceBlock block={s} heading={<h3 className="sr-only">{s.service}</h3>} />
+                )}
               </div>
             </div>
-          ))}
-        </div>
-      </section>
+          </section>
+        );
+      })}
 
-      <section id="engagement-tiers" className="py-20 lg:py-24 border-t hairline bg-surface">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="overline mb-3">Engagement options</div>
-          <h2 className="font-display text-3xl sm:text-4xl text-[#012D76] tracking-tight font-light max-w-3xl mb-4">
-            Flexible sourcing support for every stage of your procurement journey.
-          </h2>
-          <p className="text-[#3A4759] leading-relaxed max-w-3xl mb-12">
-            For Custom Sourcing &amp; Procurement Support, EEC offers three engagement models to match different procurement needs. Pricing is scoped and shared at or after the initial discovery call.
-          </p>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {TIERS.map((p) => (
-              <div key={p.id} className={`relative border ${p.popular ? "border-[#C9A23F]" : "border-[#E5EBF2]"} bg-elevated p-8 flex flex-col`}>
-                {p.popular && (
-                  <div className="absolute -top-3 left-8 bg-[#C9A23F] text-black text-[10px] tracking-[0.2em] uppercase font-semibold px-3 py-1">
-                    Most chosen
-                  </div>
-                )}
-                <div className="overline mb-2">{p.label}</div>
-                <div className="font-display text-3xl text-[#012D76] mb-1">{p.name}</div>
-                <div className="text-sm text-[#8A6F2B] font-medium mb-2">{p.subtitle}</div>
-                <div className="text-[#3A4759] text-sm mb-6">{p.tagline}</div>
-                <ul className="space-y-3 mb-8 flex-1">
-                  {p.features.map((f) => (
-                    <li key={f} className="flex items-start gap-2 text-sm text-[#3A4759]">
-                      <Check size={16} className="text-[#8A6F2B] mt-0.5 shrink-0" />
-                      <span>{f}</span>
-                    </li>
-                  ))}
-                </ul>
-                {isAuthed ? (
-                  <Link href={dashboardHref} className={p.popular ? "eec-btn-primary" : "eec-btn-secondary"} data-testid={`services-pricing-cta-dashboard-${p.id}`}>
-                    Go to dashboard <ArrowUpRight size={14} />
-                  </Link>
-                ) : (
-                  <Link href="/buyer-service-request?service=custom-sourcing" className={p.popular ? "eec-btn-primary" : "eec-btn-secondary"} data-testid={`services-pricing-cta-${p.id}`}>
-                    {p.cta} <ArrowUpRight size={14} />
-                  </Link>
-                )}
-              </div>
-            ))}
-          </div>
-          <p className="mt-12 text-center text-xs uppercase tracking-[0.32em] text-[#6B7280]" data-testid="services-pricing-disclaimer">
-            <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#C9A23F] align-middle mr-3"></span>
-            Pricing is tailored to the scope and requirements of each engagement. Please contact our team for a customised proposal. EEC does not charge suppliers listing or activation fees.
-            <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#C9A23F] align-middle ml-3"></span>
-          </p>
-        </div>
-      </section>
+      <EngagementModels id="engagement-models" />
 
-      <section className="py-20 lg:py-24 border-t hairline">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="overline mb-3">FAQ</div>
-          <h2 className="font-display text-3xl sm:text-4xl text-[#012D76] tracking-tight font-light mb-8">
-            Frequently asked questions about EEC sourcing services
-          </h2>
-          <FaqAccordion idPrefix="services-faq" items={FAQ} />
-        </div>
-      </section>
-
-      <section className="py-16 border-t hairline bg-surface" data-testid="services-final-cta">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div>
-            <div className="font-display text-2xl sm:text-3xl text-[#012D76]">Not sure which service fits?</div>
-            <p className="mt-2 text-[#3A4759]">Tell us what you are working on and EEC will recommend the right starting point.</p>
-          </div>
-          <Link href="/buyer-service-request" className="eec-btn-primary shrink-0" data-testid="services-final-cta-link">
-            Request a Buyer Service <ArrowUpRight size={16} />
+      <section className="bg-white py-16 lg:py-20" aria-label="Get in touch">
+        <div className="mx-auto max-w-3xl px-6 text-center lg:px-10">
+          <SectionHeading title="Not sure which service you need?">
+            Start with a complimentary initial discussion. You do not need a complete procurement brief to get in touch.
+          </SectionHeading>
+          <Link href={contactHref({ service: "initial-sourcing-discussion" })} className="eec-btn-primary mt-8" data-testid="services-cta-contact">
+            Discuss your sourcing requirements <ArrowUpRight size={16} aria-hidden="true" />
           </Link>
         </div>
       </section>
-
     </div>
   );
 }

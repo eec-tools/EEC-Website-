@@ -64,10 +64,10 @@ export default function BuyerIntake() {
     <div className="max-w-4xl mx-auto px-6 lg:px-8 py-16" data-testid="buyer-intake-page">
 
       <div className="overline mb-3">Buyer Intake</div>
-      <h1 className="font-display text-3xl sm:text-4xl text-[#012D76] tracking-tight font-light mb-3">
+      <h1 className="font-display text-3xl sm:text-4xl text-[#102C2B] tracking-tight font-light mb-3">
         Tell us about your sourcing need.
       </h1>
-      <p className="text-[#3A4759] mb-10 max-w-2xl">
+      <p className="text-[#3D524F] mb-10 max-w-2xl">
         4 steps. ~3 minutes. We will come back to you with category benchmarks and a sourcing approach
         within 24 hours.
       </p>
@@ -75,11 +75,11 @@ export default function BuyerIntake() {
       <div className="flex items-center gap-2 mb-12">
         {STEPS.map((s, i) => (
           <div key={s} className="flex-1 flex items-center gap-2" data-testid={`intake-step-${i}`}>
-            <div className={`h-8 w-8 flex items-center justify-center border ${i <= step ? "border-[#C9A23F] text-[var(--eec-gold)]" : "border-[#E5EBF2] text-[#6B7280]"} text-xs`}>
+            <div className={`h-8 w-8 flex items-center justify-center border ${i <= step ? "border-[#C8A04A] text-[#087F68]" : "border-[#DFE5DA] text-[#5A6B68]"} text-xs`}>
               {i < step ? <Check size={14} /> : i + 1}
             </div>
-            <span className={`text-xs uppercase tracking-widest ${i <= step ? "text-[#012D76]" : "text-[#6B7280]"} hidden sm:block`}>{s}</span>
-            {i < STEPS.length - 1 && <div className="flex-1 h-px bg-[#012D76]/10 ml-2" />}
+            <span className={`text-xs uppercase tracking-widest ${i <= step ? "text-[#102C2B]" : "text-[#5A6B68]"} hidden sm:block`}>{s}</span>
+            {i < STEPS.length - 1 && <div className="flex-1 h-px bg-[#102C2B]/10 ml-2" />}
           </div>
         ))}
       </div>
@@ -100,7 +100,7 @@ export default function BuyerIntake() {
               <select
                 value={form.product_category}
                 onChange={(e) => set("product_category", e.target.value)}
-                className="mt-2 w-full bg-[#FFFFFF] border hairline px-4 py-3 text-[#012D76] focus:outline-none focus:border-[#C9A23F]/70"
+                className="mt-2 w-full bg-[#FFFFFF] border hairline px-4 py-3 text-[#102C2B] focus:outline-none focus:border-[#C8A04A]/70"
                 data-testid="intake-category"
               >
                 <option value="">Select a category</option>
@@ -109,7 +109,7 @@ export default function BuyerIntake() {
             </Field>
             <Field label="Product specifications *">
               <textarea value={form.product_specs} onChange={(e) => set("product_specs", e.target.value)} rows={5}
-                className="mt-2 w-full bg-[#FFFFFF] border hairline px-4 py-3 text-[#012D76] focus:outline-none focus:border-[#C9A23F]/70"
+                className="mt-2 w-full bg-[#FFFFFF] border hairline px-4 py-3 text-[#102C2B] focus:outline-none focus:border-[#C8A04A]/70"
                 placeholder="What are you buying? Material, size, certifications, packaging…"
                 data-testid="intake-specs" />
             </Field>
@@ -123,7 +123,7 @@ export default function BuyerIntake() {
               <select
                 value={form.timeline}
                 onChange={(e) => set("timeline", e.target.value)}
-                className="mt-2 w-full bg-[#FFFFFF] border hairline px-4 py-3 text-[#012D76] focus:outline-none focus:border-[#C9A23F]/70"
+                className="mt-2 w-full bg-[#FFFFFF] border hairline px-4 py-3 text-[#102C2B] focus:outline-none focus:border-[#C8A04A]/70"
                 data-testid="intake-timeline"
               >
                 <option value="">Select timeline</option>
@@ -132,7 +132,7 @@ export default function BuyerIntake() {
             </Field>
             <Field label="Current pain points">
               <textarea value={form.pain_points} onChange={(e) => set("pain_points", e.target.value)} rows={3}
-                className="mt-2 w-full bg-[#FFFFFF] border hairline px-4 py-3 text-[#012D76] focus:outline-none focus:border-[#C9A23F]/70"
+                className="mt-2 w-full bg-[#FFFFFF] border hairline px-4 py-3 text-[#102C2B] focus:outline-none focus:border-[#C8A04A]/70"
                 placeholder="QC issues, lead times, capacity, pricing…"
                 data-testid="intake-pain" />
             </Field>
@@ -141,7 +141,7 @@ export default function BuyerIntake() {
         {step === 3 && (
           <div className="space-y-4" data-testid="intake-step-3-summary">
             <div className="overline">Review &amp; submit</div>
-            <h2 className="font-display text-2xl text-[#012D76]">Looks good?</h2>
+            <h2 className="font-display text-2xl text-[#102C2B]">Looks good?</h2>
             <div className="border hairline mt-6">
               {[
                 ["Company", form.company_name],
@@ -153,14 +153,14 @@ export default function BuyerIntake() {
                 ["Specs", form.product_specs],
               ].map(([k, v], i) => (
                 <div key={k} className={`grid grid-cols-3 gap-4 p-4 ${i !== 0 ? "border-t hairline" : ""}`}>
-                  <div className="text-xs uppercase tracking-widest text-[#6B7280]">{k}</div>
-                  <div className="col-span-2 text-[#012D76]/95 text-sm">{v || <span className="text-[#012D76]/35">Not provided</span>}</div>
+                  <div className="text-xs uppercase tracking-widest text-[#5A6B68]">{k}</div>
+                  <div className="col-span-2 text-[#102C2B]/95 text-sm">{v || <span className="text-[#102C2B]/35">Not provided</span>}</div>
                 </div>
               ))}
             </div>
             <Field label="Anything else?">
               <textarea value={form.additional_notes} onChange={(e) => set("additional_notes", e.target.value)} rows={3}
-                className="mt-2 w-full bg-[#FFFFFF] border hairline px-4 py-3 text-[#012D76] focus:outline-none focus:border-[#C9A23F]/70"
+                className="mt-2 w-full bg-[#FFFFFF] border hairline px-4 py-3 text-[#102C2B] focus:outline-none focus:border-[#C8A04A]/70"
                 data-testid="intake-notes" />
             </Field>
           </div>
@@ -186,13 +186,13 @@ export default function BuyerIntake() {
 }
 
 function Field({ label, children }) {
-  return <label className="block"><span className="overline text-[#3A4759]">{label}</span>{children}</label>;
+  return <label className="block"><span className="overline text-[#3D524F]">{label}</span>{children}</label>;
 }
 function Input({ value, onChange, type = "text", placeholder, testid }) {
   return (
     <input
       type={type} value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder}
-      className="mt-2 w-full bg-[#FFFFFF] border hairline px-4 py-3 text-[#012D76] focus:outline-none focus:border-[#C9A23F]/70"
+      className="mt-2 w-full bg-[#FFFFFF] border hairline px-4 py-3 text-[#102C2B] focus:outline-none focus:border-[#C8A04A]/70"
       data-testid={testid}
     />
   );

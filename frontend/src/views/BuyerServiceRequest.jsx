@@ -194,7 +194,7 @@ export default function BuyerServiceRequest() {
   return (
     <div className="max-w-4xl mx-auto px-5 sm:px-6 lg:px-8 py-14 lg:py-16" data-testid="buyer-service-request-page">
       <div className="overline mb-3">EEC Buyer Services</div>
-      <h1 className="font-display text-3xl sm:text-4xl text-[#012D76] tracking-tight font-light mb-3">
+      <h1 className="font-display text-3xl sm:text-4xl text-[#102C2B] tracking-tight font-light mb-3">
         Request an EEC Buyer Service
       </h1>
 
@@ -212,7 +212,7 @@ export default function BuyerServiceRequest() {
         </div>
       ) : (
         <>
-          <p className="text-[#3A4759] mb-10 max-w-2xl leading-relaxed">
+          <p className="text-[#3D524F] mb-10 max-w-2xl leading-relaxed">
             Tell us what you need and EEC will review your request and contact you with the next steps. Fields
             marked <span className="text-[#B42318]">*</span> are required. No payment is taken through this form.
           </p>
@@ -243,7 +243,7 @@ export default function BuyerServiceRequest() {
 
               {form.service === "background-check" && (
                 <>
-                  <div className="md:col-span-2 text-sm text-[#3A4759]">Tell us about the supplier you would like checked.</div>
+                  <div className="md:col-span-2 text-sm text-[#3D524F]">Tell us about the supplier you would like checked.</div>
                   <TextField name="supplier_name" label="Supplier name" required value={form.supplier_name} onChange={set} error={errors.supplier_name} />
                   <TextField name="supplier_country" label="Supplier country" required value={form.supplier_country} onChange={set} error={errors.supplier_country} />
                   <TextField name="supplier_website" label="Supplier website" required full hint="If the supplier has no website, write “None”." value={form.supplier_website} onChange={set} error={errors.supplier_website} />
@@ -267,16 +267,16 @@ export default function BuyerServiceRequest() {
               <TextAreaField name="additional_information" label="Additional information" optional value={form.additional_information} onChange={set} />
 
               <div className="md:col-span-2">
-                <div className="block text-sm font-medium text-[#012D76]">
-                  Supporting documents <span className="font-normal text-[#6B7280]">(optional)</span>
+                <div className="block text-sm font-medium text-[#102C2B]">
+                  Supporting documents <span className="font-normal text-[#5A6B68]">(optional)</span>
                 </div>
-                <p className="mt-1 text-xs text-[#6B7280]">
+                <p className="mt-1 text-xs text-[#5A6B68]">
                   Up to {MAX_FILES} files, {MAX_TOTAL_MB} MB in total. PDF, Word, Excel or image files.
                 </p>
                 {files.length < MAX_FILES && (
                   <label
                     id="f-supporting_documents"
-                    className={`mt-2 flex cursor-pointer items-center justify-center gap-2 border border-dashed px-4 py-5 text-sm text-[#012D76] bg-white hover:border-[#012D76]/50 ${errors.supporting_documents ? "border-[#B42318]" : "hairline"}`}
+                    className={`mt-2 flex cursor-pointer items-center justify-center gap-2 border border-dashed px-4 py-5 text-sm text-[#102C2B] bg-white hover:border-[#102C2B]/50 ${errors.supporting_documents ? "border-[#B42318]" : "hairline"}`}
                   >
                     <Paperclip size={16} aria-hidden="true" /> Choose files
                     <input
@@ -295,9 +295,9 @@ export default function BuyerServiceRequest() {
                 {files.length > 0 && (
                   <ul className="mt-3 space-y-2">
                     {files.map((f, i) => (
-                      <li key={`${f.name}-${i}`} className="flex items-center justify-between gap-3 border hairline bg-white px-4 py-2 text-sm text-[#012D76]">
-                        <span className="truncate">{f.name} <span className="text-[#6B7280]">({(f.size / 1024 / 1024).toFixed(2)} MB)</span></span>
-                        <button type="button" onClick={() => removeFile(i)} className="p-1 text-[#6B7280] hover:text-[#B42318]" aria-label={`Remove ${f.name}`}>
+                      <li key={`${f.name}-${i}`} className="flex items-center justify-between gap-3 border hairline bg-white px-4 py-2 text-sm text-[#102C2B]">
+                        <span className="truncate">{f.name} <span className="text-[#5A6B68]">({(f.size / 1024 / 1024).toFixed(2)} MB)</span></span>
+                        <button type="button" onClick={() => removeFile(i)} className="p-1 text-[#5A6B68] hover:text-[#B42318]" aria-label={`Remove ${f.name}`}>
                           <X size={16} />
                         </button>
                       </li>
@@ -312,14 +312,14 @@ export default function BuyerServiceRequest() {
               <ConsentCheckbox name="consent_accuracy_privacy" checked={form.consent_accuracy_privacy} onChange={set} error={errors.consent_accuracy_privacy}>
                 I confirm that the information provided is accurate to the best of my knowledge and agree to EEC
                 contacting me regarding this enquiry and processing my information under its{" "}
-                <Link href="/privacy-policy" target="_blank" rel="noopener" className="underline text-[#012D76]">
+                <Link href="/privacy-policy" target="_blank" rel="noopener" className="underline text-[#102C2B]">
                   Privacy Policy
                 </Link>
                 .
               </ConsentCheckbox>
               <ConsentCheckbox name="consent_service_terms" checked={form.consent_service_terms} onChange={set} error={errors.consent_service_terms}>
                 I have read and agree to the{" "}
-                <Link href="/for-buyers#service-terms" target="_blank" rel="noopener" className="underline text-[#012D76]">
+                <Link href="/for-buyers#service-terms" target="_blank" rel="noopener" className="underline text-[#102C2B]">
                   Service Terms
                 </Link>
                 .
@@ -336,7 +336,7 @@ export default function BuyerServiceRequest() {
               <button type="submit" disabled={submitting} className="eec-btn-primary disabled:opacity-60" data-testid="submit-service-request">
                 {submitting ? "Submitting…" : "Submit Service Request"} <ArrowUpRight size={16} />
               </button>
-              <Link href="/privacy-policy" target="_blank" rel="noopener" className="text-sm text-[#3A4759] underline">
+              <Link href="/privacy-policy" target="_blank" rel="noopener" className="text-sm text-[#3D524F] underline">
                 Privacy Policy
               </Link>
             </div>

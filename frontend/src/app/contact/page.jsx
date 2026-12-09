@@ -2,8 +2,8 @@ import Contact from "@/views/Contact";
 import { COMPANY } from "@/constants/company";
 
 export const metadata = {
-  title: "Contact Us | Elan Exports Consultancy",
-  description: "Contact Elan Exports Consultancy Pte. Ltd. in Singapore. Business email, telephone, registered office address and a contact form for sourcing and procurement enquiries.",
+  title: "Contact Us | Discuss Your Sourcing Requirements | Elan Exports Consultancy",
+  description: "Tell Elan Exports Consultancy about your sourcing objectives or procurement challenge. Enquiry form, business email, telephone and WhatsApp, and registered office in Singapore.",
   alternates: {
     canonical: "https://eectrade.com/contact",
   },

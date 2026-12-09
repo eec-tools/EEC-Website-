@@ -187,12 +187,12 @@ export default function PrivacyPolicy() {
           <li>Choose <strong>Data privacy</strong>, then <strong>Permitted services</strong>.</li>
           <li>Find our application in the list and select <strong>Remove</strong>.</li>
         </ol>
-        <p>Once removed, our application can no longer use your authorisation. You can also email {mail} and ask us to disconnect it and delete the stored token on our side. Full steps are on our <Link href="/data-deletion" className="text-[#012D76] underline underline-offset-2">Data Deletion page</Link>.</p>
+        <p>Once removed, our application can no longer use your authorisation. You can also email {mail} and ask us to disconnect it and delete the stored token on our side. Full steps are on our <Link href="/data-deletion" className="text-[#102C2B] underline underline-offset-2">Data Deletion page</Link>.</p>
       </LegalSection>
 
       <LegalSection id="deletion" number={13} title="How to request deletion of personal information and LinkedIn-related data">
         <p>
-          Email {mail} using the subject line &ldquo;{deletionSubject}&rdquo;, or use the ready-made email on our <Link href="/data-deletion" className="text-[#012D76] underline underline-offset-2">Data Deletion page</Link>. Tell us the name and email address you used with us and what you want deleted. We verify your identity before acting, then delete or anonymise your data except where the law requires us to keep it. Deletion requests are handled by our team manually, not by an automated system. We acknowledge requests within {COMPANY.privacyAcknowledgeBusinessDays} business days and aim to complete them within {COMPANY.privacyCompletionDays} days.
+          Email {mail} using the subject line &ldquo;{deletionSubject}&rdquo;, or use the ready-made email on our <Link href="/data-deletion" className="text-[#102C2B] underline underline-offset-2">Data Deletion page</Link>. Tell us the name and email address you used with us and what you want deleted. We verify your identity before acting, then delete or anonymise your data except where the law requires us to keep it. Deletion requests are handled by our team manually, not by an automated system. We acknowledge requests within {COMPANY.privacyAcknowledgeBusinessDays} business days and aim to complete them within {COMPANY.privacyCompletionDays} days.
         </p>
       </LegalSection>
 
@@ -225,7 +225,7 @@ export default function PrivacyPolicy() {
           Privacy requests: {mail}<br />
           General enquiries: <MailLink email={COMPANY.contactEmail} /><br />
           Registered office: {COMPANY.addressFull}<br />
-          Telephone: <a href={COMPANY.phoneHref} className="text-[#012D76] underline underline-offset-2">{COMPANY.phone}</a>
+          Telephone: <a href={COMPANY.phoneHref} className="text-[#102C2B] underline underline-offset-2">{COMPANY.phone}</a>
         </p>
       </LegalSection>
     </LegalPage>

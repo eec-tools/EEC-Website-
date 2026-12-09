@@ -2,7 +2,7 @@
 import React from "react";
 
 const inputClass =
-  "mt-2 w-full bg-[#FFFFFF] border px-4 py-3 text-[#012D76] focus:outline-none focus:border-[#C9A23F]/70";
+  "mt-2 w-full bg-[#FFFFFF] border px-4 py-3 text-[#102C2B] focus:outline-none focus:border-[#087F68] focus:ring-1 focus:ring-[#087F68]";
 
 const borderFor = (error) => (error ? "border-[#B42318]" : "hairline");
 
@@ -10,7 +10,7 @@ export function FormSection({ title, children }) {
   return (
     <fieldset className="border-t hairline pt-8 first:border-t-0 first:pt-0">
       <legend className="sr-only">{title}</legend>
-      <div className="text-xs uppercase tracking-[0.14em] text-[#012D76] font-semibold mb-5" aria-hidden="true">
+      <div className="text-xs uppercase tracking-[0.14em] text-[#102C2B] font-semibold mb-5" aria-hidden="true">
         {title}
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">{children}</div>
@@ -29,10 +29,10 @@ export function FieldError({ id, error }) {
 
 function Label({ htmlFor, label, required, optional }) {
   return (
-    <label htmlFor={htmlFor} className="block text-sm font-medium text-[#012D76]">
+    <label htmlFor={htmlFor} className="block text-sm font-medium text-[#102C2B]">
       {label}
       {required && <span className="text-[#B42318]"> *</span>}
-      {optional && <span className="font-normal text-[#6B7280]"> (optional)</span>}
+      {optional && <span className="font-normal text-[#5A6B68]"> (optional)</span>}
     </label>
   );
 }
@@ -42,7 +42,7 @@ export function TextField({ name, label, value, onChange, error, required, optio
   return (
     <div className={full ? "md:col-span-2" : ""}>
       <Label htmlFor={id} label={label} required={required} optional={optional} />
-      {hint && <p className="mt-1 text-xs text-[#6B7280]">{hint}</p>}
+      {hint && <p className="mt-1 text-xs text-[#5A6B68]">{hint}</p>}
       <input
         id={id}
         name={name}
@@ -67,7 +67,7 @@ export function TextAreaField({ name, label, value, onChange, error, required, o
   return (
     <div className="md:col-span-2">
       <Label htmlFor={id} label={label} required={required} optional={optional} />
-      {hint && <p className="mt-1 text-xs text-[#6B7280]">{hint}</p>}
+      {hint && <p className="mt-1 text-xs text-[#5A6B68]">{hint}</p>}
       <textarea
         id={id}
         name={name}
@@ -118,7 +118,7 @@ export function RadioCards({ name, label, value, onChange, error, required, opti
   const cols = columns === 3 ? "lg:grid-cols-3" : columns === 2 ? "sm:grid-cols-2" : "";
   return (
     <div className="md:col-span-2" role="radiogroup" aria-labelledby={`${id}-label`} aria-describedby={error ? `${id}-error` : undefined} id={id}>
-      <div id={`${id}-label`} className="block text-sm font-medium text-[#012D76]">
+      <div id={`${id}-label`} className="block text-sm font-medium text-[#102C2B]">
         {label}
         {required && <span className="text-[#B42318]"> *</span>}
       </div>
@@ -129,7 +129,7 @@ export function RadioCards({ name, label, value, onChange, error, required, opti
             <label
               key={o.value}
               className={`flex cursor-pointer gap-3 border p-4 transition-colors ${
-                checked ? "border-[#012D76] bg-[#012D76]/[0.04]" : error ? "border-[#B42318]" : "hairline bg-white hover:border-[#012D76]/40"
+                checked ? "border-[#102C2B] bg-[#102C2B]/[0.04]" : error ? "border-[#B42318]" : "hairline bg-white hover:border-[#102C2B]/40"
               }`}
               data-testid={`option-${name}-${o.value}`}
             >
@@ -139,11 +139,11 @@ export function RadioCards({ name, label, value, onChange, error, required, opti
                 value={o.value}
                 checked={checked}
                 onChange={() => onChange(name, o.value)}
-                className="mt-1 h-4 w-4 shrink-0 accent-[#012D76]"
+                className="mt-1 h-4 w-4 shrink-0 accent-[#102C2B]"
               />
               <span>
-                <span className="block text-sm font-medium text-[#012D76]">{o.label}</span>
-                {o.sub && <span className="block text-xs text-[#6B7280] mt-0.5">{o.sub}</span>}
+                <span className="block text-sm font-medium text-[#102C2B]">{o.label}</span>
+                {o.sub && <span className="block text-xs text-[#5A6B68] mt-0.5">{o.sub}</span>}
               </span>
             </label>
           );
@@ -167,10 +167,10 @@ export function ConsentCheckbox({ name, checked, onChange, error, children }) {
           onChange={(e) => onChange(name, e.target.checked)}
           aria-invalid={error ? "true" : undefined}
           aria-describedby={error ? `${id}-error` : undefined}
-          className="mt-1 h-4 w-4 shrink-0 accent-[#012D76]"
+          className="mt-1 h-4 w-4 shrink-0 accent-[#102C2B]"
           data-testid={`field-${name}`}
         />
-        <span className="text-sm text-[#3A4759] leading-relaxed">
+        <span className="text-sm text-[#3D524F] leading-relaxed">
           {children}
           <span className="text-[#B42318]"> *</span>
         </span>

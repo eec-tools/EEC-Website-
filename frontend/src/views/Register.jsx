@@ -45,8 +45,8 @@ export default function Register() {
 
       <div className="w-full max-w-lg border hairline p-10 bg-surface">
         <div className="overline mb-3">Create account</div>
-        <h1 className="font-display text-3xl text-[#012D76] tracking-tight mb-2">Join EEC.</h1>
-        <p className="text-sm text-[#3A4759] mb-8">Buyers and suppliers. Choose your role.</p>
+        <h1 className="font-display text-3xl text-[#102C2B] tracking-tight mb-2">Join EEC.</h1>
+        <p className="text-sm text-[#3D524F] mb-8">Buyers and suppliers. Choose your role.</p>
 
         <div className="grid grid-cols-2 gap-2 mb-6">
           {[
@@ -59,7 +59,7 @@ export default function Register() {
               onClick={() => set("role", r.v)}
               data-testid={`register-role-${r.v}`}
               className={`py-3 text-xs uppercase tracking-widest border transition-colors ${
-                form.role === r.v ? "border-[#C9A23F] bg-[#C9A23F]/10 text-[#012D76]" : "border-[#E5EBF2] text-[#3A4759] hover:text-[#012D76]"
+                form.role === r.v ? "border-[#C8A04A] bg-[#C8A04A]/10 text-[#102C2B]" : "border-[#DFE5DA] text-[#3D524F] hover:text-[#102C2B]"
               }`}
             >
               {r.label}
@@ -71,25 +71,25 @@ export default function Register() {
           <div className="grid grid-cols-2 gap-4">
             <Field label="Name" testid="register-name">
               <input required value={form.name} onChange={(e) => set("name", e.target.value)}
-                className="mt-2 w-full bg-white border hairline px-4 py-3 text-[#012D76] focus:outline-none focus:border-[#C9A23F]/70" data-testid="register-name-input" />
+                className="mt-2 w-full bg-white border hairline px-4 py-3 text-[#102C2B] focus:outline-none focus:border-[#C8A04A]/70" data-testid="register-name-input" />
             </Field>
             <Field label="Company" testid="register-company">
               <input value={form.company} onChange={(e) => set("company", e.target.value)}
-                className="mt-2 w-full bg-white border hairline px-4 py-3 text-[#012D76] focus:outline-none focus:border-[#C9A23F]/70" data-testid="register-company-input" />
+                className="mt-2 w-full bg-white border hairline px-4 py-3 text-[#102C2B] focus:outline-none focus:border-[#C8A04A]/70" data-testid="register-company-input" />
             </Field>
           </div>
           <Field label="Email">
             <input required type="email" value={form.email} onChange={(e) => set("email", e.target.value)}
-              className="mt-2 w-full bg-white border hairline px-4 py-3 text-[#012D76] focus:outline-none focus:border-[#C9A23F]/70" data-testid="register-email-input" />
+              className="mt-2 w-full bg-white border hairline px-4 py-3 text-[#102C2B] focus:outline-none focus:border-[#C8A04A]/70" data-testid="register-email-input" />
           </Field>
           <Field label="Password">
             <div className="relative">
               <input required type={showPassword ? "text" : "password"} value={form.password} onChange={(e) => set("password", e.target.value)}
-                className="mt-2 w-full bg-white border hairline px-4 py-3 pr-12 text-[#012D76] focus:outline-none focus:border-[#C9A23F]/70" data-testid="register-password-input" minLength={6} />
+                className="mt-2 w-full bg-white border hairline px-4 py-3 pr-12 text-[#102C2B] focus:outline-none focus:border-[#C8A04A]/70" data-testid="register-password-input" minLength={6} />
               <button
                 type="button"
                 onClick={() => setShowPassword((v) => !v)}
-                className="absolute right-1 top-1/2 -translate-y-1/2 p-3.5 text-[#6B7280] hover:text-[#012D76]"
+                className="absolute right-1 top-1/2 -translate-y-1/2 p-3.5 text-[#5A6B68] hover:text-[#102C2B]"
                 aria-label={showPassword ? "Hide password" : "Show password"}
                 data-testid="register-password-toggle"
               >
@@ -102,15 +102,15 @@ export default function Register() {
           </button>
         </form>
 
-        <div className="my-6 flex items-center gap-4 text-xs text-[#012D76]/35 uppercase tracking-widest">
-          <span className="h-px flex-1 bg-[#012D76]/10" /> or <span className="h-px flex-1 bg-[#012D76]/10" />
+        <div className="my-6 flex items-center gap-4 text-xs text-[#102C2B]/35 uppercase tracking-widest">
+          <span className="h-px flex-1 bg-[#102C2B]/10" /> or <span className="h-px flex-1 bg-[#102C2B]/10" />
         </div>
         <button onClick={googleSignup} className="eec-btn-secondary w-full" data-testid="register-google">
           Sign up with Google
         </button>
 
-        <div className="mt-6 text-sm text-[#3A4759] text-center">
-          Already registered? <Link href="/login" className="text-[var(--eec-gold)] hover:text-[var(--eec-gold)]">Sign in</Link>
+        <div className="mt-6 text-sm text-[#3D524F] text-center">
+          Already registered? <Link href="/login" className="text-[#087F68] hover:text-[#087F68]">Sign in</Link>
         </div>
       </div>
     </div>
@@ -120,7 +120,7 @@ export default function Register() {
 function Field({ label, children }) {
   return (
     <label className="block">
-      <span className="overline text-[#3A4759]">{label}</span>
+      <span className="overline text-[#3D524F]">{label}</span>
       {children}
     </label>
   );

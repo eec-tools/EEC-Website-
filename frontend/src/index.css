@@ -6,33 +6,42 @@
 :root {
   --eec-bg: #FFFFFF;
   --eec-surface: #FFFFFF;
-  --eec-elevated: #F5F9FC;
-  --eec-secondary: #F5F9FC;
-  --eec-muted: #EFF4F9;
+  --eec-elevated: #F3F5EF;
+  --eec-secondary: #F3F5EF;
+  --eec-muted: #F3F5EF;
 
-  --eec-navy: #012D76;
-  --eec-navy-deep: #011F54;
-  --eec-navy-soft: #1B4A99;
+  --eec-navy: #102C2B;
+  --eec-navy-deep: #0B2120;
+  --eec-navy-soft: #2D6CDF;
 
-  --eec-blue: #0096D6;
-  --eec-blue-soft: #2BAEE8;
+  --eec-blue: #2D6CDF;
+  --eec-blue-soft: #2D6CDF;
 
-  --eec-gold: #A6831F;
-  --eec-gold-soft: #C9A23F;
-  --eec-gold-deep: #8A6A16;
-  --eec-gold-text: #7A5F10;
+  --eec-gold: #C8A04A;
+  --eec-gold-soft: #C8A04A;
+  --eec-gold-deep: #A98532;
+  --eec-gold-text: #087F68;
 
-  --eec-text: #012D76;
-  --eec-text-soft: #3A4759;
-  --eec-muted-fg: #6B7280;
+  --eec-text: #102C2B;
+  --eec-text-soft: #3D524F;
+  --eec-muted-fg: #5A6B68;
 
-  --eec-border: #E5EBF2;
-  --eec-border-soft: #EFF4F9;
+  --eec-border: #DFE5DA;
+  --eec-border-soft: #F3F5EF;
 
-  --eec-olive: #8B8548;
-  --eec-olive-soft: #A6A166;
-  --eec-cream: #F0EDE3;
-  --eec-cream-deep: #E8E4D5;
+  /* EEC brand palette (Dec 2026 brief) */
+  --eec-ink: #102C2B;        /* Deep Ink: dark sections, headings and text */
+  --eec-emerald: #087F68;    /* Emerald Teal: primary buttons, icons, accents */
+  --eec-emerald-deep: #066B58;
+  --eec-globe: #2D6CDF;      /* Global Blue: charts, infographics */
+  --eec-lime: #A5D65C;       /* Fresh Lime: highlights on dark backgrounds only */
+  --eec-mist: #F3F5EF;       /* Soft Mist: main light background */
+  --eec-gold-brand: #C8A04A; /* Muted Gold: small decorative accents only */
+
+  --eec-olive: #087F68;
+  --eec-olive-soft: #5E9C8C;
+  --eec-cream: #E6EBDF;
+  --eec-cream-deep: #DDE4D7;
 }
 
 html {
@@ -64,7 +73,7 @@ h1, h2, h3, h4, h5, h6, .font-display, .font-heading {
 }
 
 ::selection {
-  background: rgba(0, 150, 214, 0.22);
+  background: rgba(8, 127, 104, 0.2);
   color: var(--eec-navy);
 }
 
@@ -98,8 +107,8 @@ h1, h2, h3, h4, h5, h6, .font-display, .font-heading {
   align-items: center;
   gap: 0.5rem;
   padding: 0.35rem 0.75rem;
-  border: 1px solid rgba(1, 45, 118, 0.14);
-  background: rgba(1, 45, 118, 0.03);
+  border: 1px solid rgba(16, 44, 43, 0.14);
+  background: rgba(16, 44, 43, 0.03);
   font-family: 'Outfit', sans-serif;
   font-size: 0.68rem;
   letter-spacing: 0.22em;
@@ -125,7 +134,7 @@ h1, h2, h3, h4, h5, h6, .font-display, .font-heading {
   font-family: 'Playfair Display', Georgia, serif;
   font-style: italic;
   font-weight: 500;
-  color: var(--eec-navy);
+  color: var(--eec-ink);
   position: relative;
 }
 .gold-text::after {
@@ -135,7 +144,7 @@ h1, h2, h3, h4, h5, h6, .font-display, .font-heading {
   right: 0;
   bottom: -0.08em;
   height: 3px;
-  background: rgba(201, 162, 63, 0.45);
+  background: rgba(200, 160, 74, 0.45);
   z-index: -1;
 }
 
@@ -144,7 +153,7 @@ h1, h2, h3, h4, h5, h6, .font-display, .font-heading {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background: var(--eec-navy);
+  background: var(--eec-emerald);
   color: #FFFFFF;
   font-weight: 500;
   font-family: 'Outfit', sans-serif;
@@ -155,11 +164,12 @@ h1, h2, h3, h4, h5, h6, .font-display, .font-heading {
   transition: background-color 0.25s ease, transform 0.2s ease, box-shadow 0.2s ease;
   letter-spacing: 0.02em;
   font-size: 0.875rem;
-  border: 1px solid var(--eec-navy);
+  border: 1px solid var(--eec-emerald);
 }
 .eec-btn-primary:hover {
-  background: var(--eec-navy-deep);
-  box-shadow: 0 8px 24px rgba(1, 45, 118, 0.22);
+  background: var(--eec-emerald-deep);
+  border-color: var(--eec-emerald-deep);
+  box-shadow: 0 8px 24px rgba(8, 127, 104, 0.25);
 }
 .eec-btn-secondary {
   display: inline-flex;
@@ -167,8 +177,8 @@ h1, h2, h3, h4, h5, h6, .font-display, .font-heading {
   justify-content: center;
   gap: 0.5rem;
   background: transparent;
-  color: var(--eec-navy);
-  border: 1px solid rgba(1, 45, 118, 0.25);
+  color: var(--eec-ink);
+  border: 1px solid rgba(16, 44, 43, 0.3);
   font-weight: 500;
   font-family: 'Outfit', sans-serif;
   padding: 0.95rem 1.5rem;
@@ -180,56 +190,89 @@ h1, h2, h3, h4, h5, h6, .font-display, .font-heading {
   font-size: 0.875rem;
 }
 .eec-btn-secondary:hover {
-  background: rgba(1, 45, 118, 0.04);
-  border-color: var(--eec-navy);
+  background: rgba(16, 44, 43, 0.05);
+  border-color: var(--eec-ink);
 }
-.eec-btn-accent {
+/* Secondary button on Deep Ink: transparent with a Soft Mist border and text. */
+.eec-btn-secondary-dark {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background: var(--eec-gold);
-  color: var(--eec-navy);
+  background: transparent;
+  color: var(--eec-mist);
+  border: 1px solid var(--eec-mist);
+  font-weight: 500;
+  font-family: 'Outfit', sans-serif;
+  padding: 0.95rem 1.5rem;
+  min-height: 44px;
+  min-width: 44px;
+  border-radius: 0;
+  transition: background-color 0.25s ease, color 0.25s ease;
+  letter-spacing: 0.02em;
+  font-size: 0.875rem;
+}
+.eec-btn-secondary-dark:hover {
+  background: rgba(243, 245, 239, 0.12);
+}
+/* Button on an Emerald Teal band: white with Deep Ink text. */
+.eec-btn-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: #FFFFFF;
+  color: var(--eec-ink);
+  border: 1px solid #FFFFFF;
   font-weight: 600;
   font-family: 'Outfit', sans-serif;
   padding: 0.95rem 1.5rem;
+  min-height: 44px;
+  min-width: 44px;
   border-radius: 0;
   transition: background-color 0.25s ease, box-shadow 0.2s ease;
   letter-spacing: 0.02em;
   font-size: 0.875rem;
-  border: 1px solid var(--eec-gold);
 }
-.eec-btn-accent:hover {
-  background: var(--eec-gold-soft);
-  box-shadow: 0 8px 24px rgba(201, 162, 63, 0.3);
+.eec-btn-light:hover {
+  background: var(--eec-mist);
+  box-shadow: 0 8px 24px rgba(16, 44, 43, 0.25);
+}
+
+:focus-visible {
+  outline: 2px solid var(--eec-emerald);
+  outline-offset: 2px;
+}
+.on-dark :focus-visible {
+  outline-color: var(--eec-lime);
 }
 
 ::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-track { background: #FFFFFF; }
-::-webkit-scrollbar-thumb { background: #CED7E1; border-radius: 6px; }
-::-webkit-scrollbar-thumb:hover { background: #B4C0CF; }
+::-webkit-scrollbar-track { background: var(--eec-mist); }
+::-webkit-scrollbar-thumb { background: #CBD3C7; border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: #AEB9AB; }
 
 @layer base {
   :root {
     --background: 0 0% 100%;
-    --foreground: 215 98% 23%;
+    --foreground: 177 47% 12%;
     --card: 0 0% 100%;
-    --card-foreground: 215 98% 23%;
+    --card-foreground: 177 47% 12%;
     --popover: 0 0% 100%;
-    --popover-foreground: 215 98% 23%;
-    --primary: 215 98% 23%;
+    --popover-foreground: 177 47% 12%;
+    --primary: 168 88% 27%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 205 60% 96%;
-    --secondary-foreground: 215 98% 23%;
-    --muted: 205 55% 95%;
-    --muted-foreground: 220 9% 46%;
-    --accent: 43 53% 52%;
-    --accent-foreground: 215 98% 23%;
+    --secondary: 78 23% 95%;
+    --secondary-foreground: 177 47% 12%;
+    --muted: 78 23% 95%;
+    --muted-foreground: 172 8% 38%;
+    --accent: 40 53% 54%;
+    --accent-foreground: 177 47% 12%;
     --destructive: 0 65% 50%;
     --destructive-foreground: 0 0% 100%;
-    --border: 215 25% 92%;
-    --input: 215 25% 95%;
-    --ring: 199 100% 42%;
+    --border: 100 17% 87%;
+    --input: 78 23% 95%;
+    --ring: 168 88% 27%;
     --radius: 0;
   }
   * {
@@ -242,7 +285,7 @@ h1, h2, h3, h4, h5, h6, .font-display, .font-heading {
 }
 
 input::placeholder, textarea::placeholder {
-  color: rgba(1, 45, 118, 0.35);
+  color: rgba(16, 44, 43, 0.5);
 }
 
 @keyframes eec-fade-up {
@@ -292,254 +335,85 @@ input::placeholder, textarea::placeholder {
 
 
 /* ---------------------------------------------------------------------------
-   Homepage services intro (components/ServicesIntro.jsx)
-   Pure CSS timeline so it paints with the first frame (no flash of the page
-   underneath) and still clears itself if JavaScript never loads.
+   Opening banner (components/landing/HeroBanner.jsx)
+   World map animation: dotted map, a wave spreading out from India, arcs to buyers worldwide.
+   Pure CSS, so it paints with the first frame and needs no JavaScript.
    --------------------------------------------------------------------------- */
-.eec-intro {
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  overflow-x: hidden;
-  overflow-y: auto;
-  color: #fff;
-  background:
-    radial-gradient(ellipse at 50% -10%, rgba(201, 162, 63, 0.28), transparent 55%),
-    radial-gradient(ellipse at 50% 120%, rgba(0, 150, 214, 0.22), transparent 55%),
-    #012d76;
-  animation: eec-intro-out 0.9s var(--ease) 19s forwards;
-}
-.eec-intro[data-phase="leaving"] {
-  animation: eec-intro-out 0.6s var(--ease) 0s forwards;
-}
-@keyframes eec-intro-out {
-  0% { clip-path: inset(0 0 0 0); }
-  100% { clip-path: inset(0 0 100% 0); visibility: hidden; pointer-events: none; }
-}
-
-.eec-i-rise,
-.eec-i-pop,
-.eec-i-draw,
-.eec-i-mask > span,
-.eec-i-arc,
-.eec-i-dot,
-.eec-i-fade,
-.eec-i-wave,
-.eec-i-pulse {
+.eec-m-fade,
+.eec-m-arc,
+.eec-m-dot,
+.eec-m-wave,
+.eec-m-pulse,
+.eec-m-rise {
   animation-delay: var(--d, 0s);
   animation-fill-mode: both;
-  animation-timing-function: var(--ease);
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
-.eec-i-rise { animation-name: eec-i-rise; animation-duration: 0.9s; }
-@keyframes eec-i-rise {
-  from { opacity: 0; transform: translateY(36px); }
+.eec-m-rise { animation-name: eec-m-rise; animation-duration: 0.9s; }
+@keyframes eec-m-rise {
+  from { opacity: 0; transform: translateY(24px); }
   to { opacity: 1; transform: none; }
 }
-.eec-i-pop { animation-name: eec-i-pop; animation-duration: 0.7s; animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1); }
-@keyframes eec-i-pop {
-  from { opacity: 0; transform: scale(0.6); }
-  to { opacity: 1; transform: none; }
-}
-.eec-i-draw { transform-origin: left center; animation-name: eec-i-draw; animation-duration: 0.9s; }
-@keyframes eec-i-draw {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
-}
-.eec-i-mask { display: block; overflow: hidden; padding-bottom: 0.12em; }
-.eec-i-mask > span { display: block; animation-name: eec-i-mask; animation-duration: 1s; }
-@keyframes eec-i-mask {
-  from { transform: translateY(115%) rotate(2deg); }
-  to { transform: none; }
-}
-
-/* gold italic line with a light sweep after it lands */
-.eec-i-shine {
-  background: linear-gradient(100deg, #e7c873 30%, #fffbe9 48%, #e7c873 66%) 0 0 / 250% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: eec-i-mask 1s var(--ease) var(--d, 0s) both, eec-i-shine 2.4s ease-in-out 2s 1 both;
-}
-@keyframes eec-i-shine {
-  from { background-position: 100% 0; }
-  to { background-position: -50% 0; }
-}
-
-/* India -> the world: dotted map, spreading wave, arcs to buyers worldwide */
-.eec-i-arc {
+.eec-m-fade { animation-name: eec-m-fade; animation-duration: 0.8s; }
+@keyframes eec-m-fade { from { opacity: 0; } to { opacity: 1; } }
+.eec-m-arc {
   stroke-dasharray: 1;
-  animation-name: eec-i-arc;
-  animation-duration: 1.5s;
+  animation-name: eec-m-arc;
+  animation-duration: 1.6s;
   animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1);
 }
-@keyframes eec-i-arc {
+@keyframes eec-m-arc {
   from { stroke-dashoffset: 1; }
   to { stroke-dashoffset: 0; }
 }
-.eec-i-dot,
-.eec-i-wave,
-.eec-i-pulse { transform-box: fill-box; transform-origin: center; }
-.eec-i-dot { animation-name: eec-i-pop; animation-duration: 0.6s; }
-.eec-i-fade { animation-name: eec-i-fade; animation-duration: 0.5s; }
-@keyframes eec-i-fade { from { opacity: 0; } to { opacity: 1; } }
-.eec-i-wave {
-  animation-name: eec-i-wave;
+.eec-m-dot,
+.eec-m-wave,
+.eec-m-pulse { transform-box: fill-box; transform-origin: center; }
+.eec-m-dot { animation-name: eec-m-pop; animation-duration: 0.6s; animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1); }
+@keyframes eec-m-pop {
+  from { opacity: 0; transform: scale(0.6); }
+  to { opacity: 1; transform: none; }
+}
+.eec-m-wave {
+  animation-name: eec-m-wave;
   animation-duration: 5.2s;
   animation-timing-function: cubic-bezier(0.3, 0.1, 0.3, 1);
 }
-@keyframes eec-i-wave {
+@keyframes eec-m-wave {
   from { transform: scale(0); }
   to { transform: scale(1); }
 }
-.eec-i-pulse {
-  animation-name: eec-i-pulse;
-  animation-duration: 2.6s;
+.eec-m-pulse {
+  animation-name: eec-m-pulse;
+  animation-duration: 2.8s;
   animation-iteration-count: infinite;
   animation-timing-function: ease-out;
 }
-@keyframes eec-i-pulse {
+@keyframes eec-m-pulse {
   from { transform: scale(0.3); opacity: 0.9; }
   to { transform: scale(4); opacity: 0; }
 }
-/* keeps the headline legible over the map: dark on the text side, clear around India */
-.eec-i-scrim { background: rgba(1, 45, 118, 0.55); }
+/* Keeps the copy readable over the map: the map is dimmed behind the text and clear around India. */
+.eec-hero-scrim { background: rgba(16, 44, 43, 0.72); }
 @media (min-width: 1024px) {
-  .eec-i-scrim {
-    background: linear-gradient(90deg, rgba(1, 45, 118, 0.94) 0%, rgba(1, 45, 118, 0.8) 34%, rgba(1, 45, 118, 0.15) 66%, rgba(1, 45, 118, 0) 80%);
+  .eec-hero-scrim {
+    background: linear-gradient(90deg, rgba(16, 44, 43, 0.96) 0%, rgba(16, 44, 43, 0.86) 38%, rgba(16, 44, 43, 0.35) 68%, rgba(16, 44, 43, 0.1) 100%);
   }
 }
-.eec-i-label { font-family: 'Outfit', system-ui, sans-serif; }
+.eec-hero-label { font-family: 'Outfit', system-ui, sans-serif; }
 @media (max-width: 639px) {
-  .eec-i-label-city { display: none; }
+  .eec-hero-label-city { display: none; }
 }
 
-/* service cards: gold edge draws in, then a sheen passes over */
-.eec-i-card {
-  position: relative;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(6px);
-}
-.eec-i-card::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0;
-  height: 2px;
-  width: 100%;
-  background: #c9a23f;
-  transform-origin: left;
-  animation: eec-i-draw 0.9s var(--ease) calc(var(--d, 0s) + 0.35s) both;
-}
-.eec-i-card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.18) 50%, transparent 65%);
-  transform: translateX(-120%);
-  animation: eec-i-sheen 1.1s ease-out calc(var(--d, 0s) + 0.9s) both;
-  pointer-events: none;
-}
-@keyframes eec-i-sheen {
-  to { transform: translateX(120%); }
+/* Sourcing journey: a thin line runs behind the six numbered cards so they read as one path. */
+.eec-journey-card { transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
+.eec-journey-card:hover,
+.eec-journey-card:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--eec-emerald);
+  box-shadow: 0 18px 36px -24px rgba(16, 44, 43, 0.5);
 }
 
-.eec-i-progress {
-  transform-origin: left;
-  animation: eec-i-draw 19s linear both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .eec-intro { display: none; }
-}
-
-
-/* ---------------------------------------------------------------------------
-   Attention helpers for the new services (homepage hero pill, nav tag, section glow)
-   --------------------------------------------------------------------------- */
-@keyframes eec-new-blink {
-  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(201, 162, 63, 0.65); }
-  50% { opacity: 0.8; box-shadow: 0 0 0 7px rgba(201, 162, 63, 0); }
-}
-.eec-new-pulse { animation: eec-new-blink 1.6s ease-in-out infinite; }
-
-@keyframes eec-shimmer {
-  from { background-position: 100% 0; }
-  to { background-position: -100% 0; }
-}
-.eec-announce {
-  background: linear-gradient(100deg, #012d76 0%, #012d76 38%, #2a5cb0 50%, #012d76 62%, #012d76 100%);
-  background-size: 200% 100%;
-  animation: eec-shimmer 3.4s linear infinite;
-}
-
-@keyframes eec-glow-slide {
-  from { background-position: 0% 0; }
-  to { background-position: 300% 0; }
-}
-.eec-glow {
-  background: linear-gradient(115deg, #c9a23f, #f3db9b, #c9a23f, #012d76, #c9a23f);
-  background-size: 300% 100%;
-  animation: eec-glow-slide 7s linear infinite;
-  padding: 2px;
-  box-shadow: 0 18px 50px -20px rgba(201, 162, 63, 0.55);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .eec-new-pulse, .eec-announce, .eec-glow { animation: none; }
-}
-
-
-/* The "new service" card theme: gold frame on warm cream, used wherever the October 2026
-   services appear (homepage hero, buyer offers, supplier export support, services page). */
-.eec-new-card {
-  border: 2px solid #c9a23f;
-  background: rgba(253, 248, 238, 0.72);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-.eec-new-card:hover {
-  box-shadow: 0 18px 40px -22px rgba(166, 131, 31, 0.75);
-}
-.eec-new-card--lift:hover { transform: translateY(-3px); }
-
-/* Audience colour coding (Oct 2026): blue for international buyers, teal for manufacturers & exporters.
-   Gold stays reserved for the "New" badge. */
-.eec-buyer-card {
-  border: 2px solid #1b4a99;
-  background: #f2f6fc;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-.eec-buyer-card:hover { box-shadow: 0 18px 40px -22px rgba(1, 45, 118, 0.55); }
-.eec-supplier-card {
-  border: 2px solid #0f766e;
-  background: #eff8f6;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-.eec-supplier-card:hover { box-shadow: 0 18px 40px -22px rgba(15, 118, 110, 0.55); }
-.eec-card-lift:hover { transform: translateY(-3px); }
-.eec-btn-supplier {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  background: #0f766e;
-  color: #ffffff;
-  font-weight: 500;
-  font-family: 'Outfit', sans-serif;
-  padding: 0.95rem 1.5rem;
-  min-height: 44px;
-  border-radius: 0;
-  border: 1px solid #0f766e;
-  letter-spacing: 0.02em;
-  font-size: 0.875rem;
-  transition: background-color 0.25s ease, box-shadow 0.2s ease;
-}
-.eec-btn-supplier:hover {
-  background: #0b5e58;
-  box-shadow: 0 8px 24px rgba(15, 118, 110, 0.25);
-}
 
 /* Social Studio: an app, so headings use the body face (the greeting keeps the serif inline). */
 .eec-studio h1, .eec-studio h2, .eec-studio h3, .eec-studio h4 {

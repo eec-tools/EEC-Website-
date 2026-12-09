@@ -19,7 +19,7 @@ export default function ProtectedRoute({ children, role }) {
 
   if (loading || user === null || user === false || (role && user.role !== role && user.role !== "admin")) {
     return (
-      <div className="min-h-[60vh] flex items-center justify-center text-[#012D76]/40 text-sm tracking-widest uppercase">
+      <div className="min-h-[60vh] flex items-center justify-center text-[#102C2B]/40 text-sm tracking-widest uppercase">
         Verifying credentials…
       </div>
     );

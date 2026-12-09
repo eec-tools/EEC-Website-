@@ -29,7 +29,7 @@ const SOCIALS = [
 ];
 
 // Same cream background as the team section directly below it, so the two read as one block.
-const SECTION_BG = "#F5F3EC";
+const SECTION_BG = "#F3F5EF";
 
 export default function AboutMeFounderSection() {
   return (
@@ -41,7 +41,7 @@ export default function AboutMeFounderSection() {
       <div className="max-w-7xl mx-auto px-6 lg:px-8 text-center relative z-20">
         <div
           className="inline-block text-base sm:text-lg md:text-xl font-semibold uppercase tracking-[0.32em]"
-          style={{ color: "#8A8A3C", fontFamily: "'Outfit', sans-serif" }}
+          style={{ color: "#087F68", fontFamily: "'Outfit', sans-serif" }}
         >
           {FOUNDER_PROFILE.overline}
         </div>
@@ -56,7 +56,7 @@ export default function AboutMeFounderSection() {
       <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-0 mt-2">
         <h2
           className="font-display-condensed text-center select-none leading-[0.95]"
-          style={{ color: "#8A8A3C", fontSize: "clamp(34px, 7.5vw, 128px)" }}
+          style={{ color: "#087F68", fontSize: "clamp(34px, 7.5vw, 128px)" }}
         >
           {FOUNDER_PROFILE.headline}
         </h2>
@@ -96,23 +96,23 @@ export default function AboutMeFounderSection() {
                 </p>
               ))}
 
-              <p className="font-script text-4xl sm:text-5xl mt-4 text-right" style={{ color: "#3F2418" }}>
+              <p className="font-script text-4xl sm:text-5xl mt-4 text-right" style={{ color: "#102C2B" }}>
                 {FOUNDER_PROFILE.signature}
               </p>
 
               <div className="relative my-6">
-                <div className="h-px" style={{ background: "rgba(63,36,24,0.25)" }} />
+                <div className="h-px" style={{ background: "rgba(16, 44, 43,0.25)" }} />
                 <span
                   aria-hidden="true"
                   className="absolute left-1/2 top-1/2 w-2 h-2 rounded-full"
-                  style={{ background: "#3F2418", transform: "translate(-50%, -50%)" }}
+                  style={{ background: "#102C2B", transform: "translate(-50%, -50%)" }}
                 />
               </div>
 
               <div className="text-center pb-0">
                 <p
                   className="text-xs sm:text-sm tracking-[0.28em] uppercase font-semibold mb-4"
-                  style={{ color: "#8A8A3C" }}
+                  style={{ color: "#087F68" }}
                 >
                   {FOUNDER_PROFILE.connectLabel}
                 </p>
@@ -124,9 +124,9 @@ export default function AboutMeFounderSection() {
                       aria-label={label}
                       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                       className="w-10 h-10 flex items-center justify-center rounded-full border transition-transform hover:-translate-y-0.5"
-                      style={{ borderColor: "#8A8A3C" }}
+                      style={{ borderColor: "#087F68" }}
                     >
-                      <Icon size={16} style={{ color: "#8A8A3C" }} aria-hidden="true" />
+                      <Icon size={16} style={{ color: "#087F68" }} aria-hidden="true" />
                     </a>
                   ))}
                 </div>

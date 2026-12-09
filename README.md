@@ -38,6 +38,24 @@ Both apps read config from a local `.env` file in their own directory (`frontend
 `backend/.env`) — see `backend/.env.example` for every variable the backend expects
 (database, JWT, Google OAuth, AWS S3, SMTP).
 
+## Where to edit site content
+
+Wording from the December 2026 website brief lives in `frontend/src/constants/`:
+
+- `siteContent.js`: the six-stage sourcing journey, engagement models, homepage service cards, "why buyers trust EEC",
+  industry expertise, Insights copy, homepage FAQs, and the Contact form's service and industry options.
+- `serviceStages.js`: the Services page (one entry per stage, with its anchor, deliverable and enquiry button).
+- `insights.js`: Insights articles (add an entry to `ARTICLES`; the file explains each field).
+- `company.js`: company identity and contact details, as before.
+
+Brand colours are the CSS variables at the top of `frontend/src/index.css` (Deep Ink, Emerald Teal, Global Blue,
+Fresh Lime, Soft Mist, Muted Gold). Enquiry links such as `/contact?service=supplier-search` or
+`/contact?industry=home-textiles` preselect the matching option on the Contact form.
+
+EEC no longer offers services to suppliers: `/for-suppliers` redirects to the homepage and
+`/export-readiness-application` to `/services` (see `frontend/next.config.js`). The supplier portal and supplier
+onboarding (`/supplier`, `/supplier/apply`) are still there for operational use but are not linked from the public site.
+
 ## Public legal pages
 
 `/privacy-policy`, `/terms`, `/data-deletion` and `/contact` are public (no login). `/privacy` redirects to

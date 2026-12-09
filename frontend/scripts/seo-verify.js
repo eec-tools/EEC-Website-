@@ -9,20 +9,20 @@ const axios = require('axios');
 const TARGETS = [
   '/',
   '/for-buyers',
-  '/for-suppliers',
   '/about',
   '/services',
   '/contact',
+  '/insights',
   '/privacy-policy',
   '/terms',
   '/data-deletion',
   '/categories',
-  '/categories/food-commodities',
-  '/categories/processed-packaged-foods',
-  '/categories/fresh-agricultural',
-  '/categories/healthcare-hospital',
-  '/categories/home-textile-hospitality',
-  '/categories/eco-friendly-sustainable'
+  '/categories/food-ingredients',
+  '/categories/fresh-frozen-produce',
+  '/categories/home-textiles',
+  '/categories/apparel-textiles',
+  '/categories/seafood',
+  '/categories/other-consumer-products'
 ];
 
 const HOST = process.env.TEST_HOST || 'http://localhost:3000';

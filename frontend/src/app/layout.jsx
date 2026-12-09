@@ -4,15 +4,15 @@ import NextLayout from "@/components/NextLayout";
 import Script from "next/script";
 
 export const viewport = {
-  themeColor: "#012D76",
+  themeColor: "#102C2B",
   width: "device-width",
   initialScale: 1,
 };
 
 export const metadata = {
-  title: "Global Sourcing and Procurement Consultancy | Verified Suppliers | EEC",
-  description: "Elan Exports Consultancy (EEC) is a Singapore Headquartered sourcing consultancy connecting global buyers with verified manufacturers across India and Asia. Transparent quotations. Factory-audited suppliers. Incorporated January 2025.",
-  keywords: "India sourcing, Asia sourcing, export consultancy, supplier qualification, IEC GST verification, landed cost optimization, Singapore export firm, B2B sourcing",
+  title: "Elan Exports Consultancy | Sourcing & Advisory Services for Global Buyers",
+  description: "Elan Exports Consultancy (EEC) is a boutique, fee-based sourcing and advisory partner providing trusted trade intelligence and access to vetted suppliers for global buyers. Singapore headquartered.",
+  keywords: "sourcing advisory, trade intelligence, supplier evaluation, supplier search, India sourcing, procurement support, Singapore sourcing consultancy, global buyers",
   authors: [{ name: "Elan Exports Consultancy" }],
   alternates: {
     canonical: "https://eectrade.com/",
@@ -30,23 +30,23 @@ export const metadata = {
   openGraph: {
     type: "website",
     siteName: "Elan Exports Consultancy",
-    title: "Global Sourcing and Procurement Consultancy | Verified Suppliers | EEC",
-    description: "Singapore Headquartered sourcing consultancy connecting global buyers with verified manufacturers across India and Asia. Incorporated January 2025.",
+    title: "Elan Exports Consultancy | Sourcing & Advisory Services for Global Buyers",
+    description: "Trusted trade intelligence and access to vetted suppliers for global buyers. Experience. Confidentiality. Integrity.",
     url: "https://eectrade.com/",
     images: [
       {
         url: "https://eectrade.com/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Elan Exports Consultancy, Singapore Headquartered sourcing for India and Asia",
+        alt: "Elan Exports Consultancy, sourcing and advisory services for global buyers",
       }
     ],
     locale: "en_SG",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Global Sourcing and Procurement Consultancy | Verified Suppliers | EEC",
-    description: "Singapore Headquartered sourcing consultancy connecting global buyers with verified manufacturers across India and Asia. Incorporated January 2025.",
+    title: "Elan Exports Consultancy | Sourcing & Advisory Services for Global Buyers",
+    description: "Trusted trade intelligence and access to vetted suppliers for global buyers. Experience. Confidentiality. Integrity.",
     images: ["https://eectrade.com/og-image.png"],
   },
   robots: {
@@ -80,7 +80,7 @@ export default function RootLayout({ children }) {
               "url": "https://eectrade.com/",
               "logo": "https://eectrade.com/eec-logo.png",
               "image": "https://eectrade.com/og-image.png",
-              "description": "Elan Exports Consultancy (EEC) is a Singapore Headquartered sourcing consultancy connecting global buyers with verified manufacturers across India and Asia. Transparent quotations. Factory-audited suppliers. Incorporated January 2025.",
+              "description": "Elan Exports Consultancy (EEC) is a boutique, fee-based sourcing and advisory partner providing trusted trade intelligence and access to vetted suppliers for global buyers. Headquartered in Singapore.",
               "foundingDate": "2025-01-13",
               "areaServed": [
                 { "@type": "Place", "name": "North America" },
@@ -101,11 +101,11 @@ export default function RootLayout({ children }) {
               }],
               "knowsAbout": [
                 "International sourcing",
-                "Supplier qualification",
-                "Factory audits",
-                "Landed cost optimization",
-                "Export from India",
-                "Asia supply chain"
+                "Trade intelligence",
+                "Supplier search",
+                "Supplier evaluation",
+                "Procurement support",
+                "Sourcing from India"
               ],
               "sameAs": [
                 "https://www.linkedin.com/company/elan-exports/",

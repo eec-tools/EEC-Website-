@@ -4,8 +4,7 @@
     { "source": "/about", "destination": "/about/index.html" },
     { "source": "/services", "destination": "/services/index.html" },
     { "source": "/categories", "destination": "/categories/index.html" },
-    { "source": "/for-buyers", "destination": "/for-buyers/index.html" },
-    { "source": "/for-suppliers", "destination": "/for-suppliers/index.html" }
+    { "source": "/for-buyers", "destination": "/for-buyers/index.html" }
   ],
   "headers": [
     {

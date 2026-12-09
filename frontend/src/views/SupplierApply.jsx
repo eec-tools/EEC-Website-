@@ -134,21 +134,21 @@ export default function SupplierApply() {
   return (
     <div className="max-w-4xl mx-auto px-6 lg:px-8 py-16" data-testid="supplier-apply-page">
       <div className="overline mb-3">Supplier application</div>
-      <h1 className="font-display text-3xl sm:text-4xl text-[#012D76] tracking-tight font-light mb-3">
+      <h1 className="font-display text-3xl sm:text-4xl text-[#102C2B] tracking-tight font-light mb-3">
         Apply to the EEC supplier network.
       </h1>
-      <p className="text-[#3A4759] mb-10 max-w-2xl">
+      <p className="text-[#3D524F] mb-10 max-w-2xl">
         Upload your IEC, GST and any certifications. We review applications within 3-5 business days.
       </p>
 
       <div className="flex items-center gap-2 mb-12">
         {STEPS.map((s, i) => (
           <div key={s} className="flex-1 flex items-center gap-2" data-testid={`sapp-step-${i}`}>
-            <div className={`h-8 w-8 flex items-center justify-center border ${i <= step ? "border-[#C9A23F] text-[var(--eec-gold)]" : "border-[#E5EBF2] text-[#6B7280]"} text-xs`}>
+            <div className={`h-8 w-8 flex items-center justify-center border ${i <= step ? "border-[#C8A04A] text-[#087F68]" : "border-[#DFE5DA] text-[#5A6B68]"} text-xs`}>
               {i < step ? <Check size={14} /> : i + 1}
             </div>
-            <span className={`text-xs uppercase tracking-widest ${i <= step ? "text-[#012D76]" : "text-[#6B7280]"} hidden sm:block`}>{s}</span>
-            {i < STEPS.length - 1 && <div className="flex-1 h-px bg-[#012D76]/10 ml-2" />}
+            <span className={`text-xs uppercase tracking-widest ${i <= step ? "text-[#102C2B]" : "text-[#5A6B68]"} hidden sm:block`}>{s}</span>
+            {i < STEPS.length - 1 && <div className="flex-1 h-px bg-[#102C2B]/10 ml-2" />}
           </div>
         ))}
       </div>
@@ -168,7 +168,7 @@ export default function SupplierApply() {
             </div>
 
             <div>
-              <div className="overline text-[#3A4759] mb-3">Primary contact</div>
+              <div className="overline text-[#3D524F] mb-3">Primary contact</div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <Field label="Contact name *"><Input value={form.contact_name} onChange={(v) => set("contact_name", v)} testid="sapp-contact" /></Field>
                 <Field label="Position / Title *"><Input value={form.contact_position} onChange={(v) => set("contact_position", v)} testid="sapp-contact-position" /></Field>
@@ -178,7 +178,7 @@ export default function SupplierApply() {
             </div>
 
             <div>
-              <div className="overline text-[#3A4759] mb-3">Additional contact (optional)</div>
+              <div className="overline text-[#3D524F] mb-3">Additional contact (optional)</div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <Field label="Contact name"><Input value={form.additional_contact_name} onChange={(v) => set("additional_contact_name", v)} testid="sapp-add-contact" /></Field>
                 <Field label="Position / Title"><Input value={form.additional_contact_position} onChange={(v) => set("additional_contact_position", v)} testid="sapp-add-contact-position" /></Field>
@@ -193,7 +193,7 @@ export default function SupplierApply() {
           <div className="space-y-6" data-testid="sapp-step-1">
             <Field label="Brief company overview">
               <textarea value={form.company_overview} onChange={(e) => set("company_overview", e.target.value)} rows={3}
-                className="mt-2 w-full bg-[#FFFFFF] border hairline px-4 py-3 text-[#012D76] focus:outline-none focus:border-[#C9A23F]/70"
+                className="mt-2 w-full bg-[#FFFFFF] border hairline px-4 py-3 text-[#102C2B] focus:outline-none focus:border-[#C8A04A]/70"
                 data-testid="sapp-overview" />
             </Field>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -206,12 +206,12 @@ export default function SupplierApply() {
             </div>
             <Field label="Case studies or success stories">
               <textarea value={form.case_studies} onChange={(e) => set("case_studies", e.target.value)} rows={3}
-                className="mt-2 w-full bg-[#FFFFFF] border hairline px-4 py-3 text-[#012D76] focus:outline-none focus:border-[#C9A23F]/70"
+                className="mt-2 w-full bg-[#FFFFFF] border hairline px-4 py-3 text-[#102C2B] focus:outline-none focus:border-[#C8A04A]/70"
                 data-testid="sapp-case-studies" />
             </Field>
             <Field label="Special capabilities or technologies">
               <textarea value={form.special_capabilities} onChange={(e) => set("special_capabilities", e.target.value)} rows={3}
-                className="mt-2 w-full bg-[#FFFFFF] border hairline px-4 py-3 text-[#012D76] focus:outline-none focus:border-[#C9A23F]/70"
+                className="mt-2 w-full bg-[#FFFFFF] border hairline px-4 py-3 text-[#102C2B] focus:outline-none focus:border-[#C8A04A]/70"
                 data-testid="sapp-capabilities" />
             </Field>
           </div>
@@ -220,7 +220,7 @@ export default function SupplierApply() {
         {step === 2 && (
           <div className="space-y-6" data-testid="sapp-step-2">
             <div>
-              <div className="overline text-[#3A4759] mb-3">Product categories *</div>
+              <div className="overline text-[#3D524F] mb-3">Product categories *</div>
               <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
                 {ALL_CATEGORIES.map((c) => {
                   const active = form.product_categories.includes(c);
@@ -230,7 +230,7 @@ export default function SupplierApply() {
                       type="button"
                       onClick={() => toggleCategory(c)}
                       data-testid={`sapp-cat-${c}`}
-                      className={`text-left p-3 text-sm border transition-colors ${active ? "border-[#C9A23F] bg-[#C9A23F]/10 text-[#012D76]" : "border-[#E5EBF2] text-[#3A4759] hover:border-[#012D76]/35"}`}
+                      className={`text-left p-3 text-sm border transition-colors ${active ? "border-[#C8A04A] bg-[#C8A04A]/10 text-[#102C2B]" : "border-[#DFE5DA] text-[#3D524F] hover:border-[#102C2B]/35"}`}
                     >
                       {c}
                     </button>
@@ -240,14 +240,14 @@ export default function SupplierApply() {
             </div>
             <Field label="Product descriptions">
               <textarea value={form.product_description} onChange={(e) => set("product_description", e.target.value)} rows={3}
-                className="mt-2 w-full bg-[#FFFFFF] border hairline px-4 py-3 text-[#012D76] focus:outline-none focus:border-[#C9A23F]/70"
+                className="mt-2 w-full bg-[#FFFFFF] border hairline px-4 py-3 text-[#102C2B] focus:outline-none focus:border-[#C8A04A]/70"
                 data-testid="sapp-product-description" />
             </Field>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <Field label="Annual production capacity *"><Input value={form.annual_capacity} onChange={(v) => set("annual_capacity", v)} placeholder="e.g. 800,000 units / yr" testid="sapp-capacity" /></Field>
               <Field label="Export experience *">
                 <select value={form.export_experience} onChange={(e) => set("export_experience", e.target.value)}
-                  className="mt-2 w-full bg-[#FFFFFF] border hairline px-4 py-3 text-[#012D76] focus:outline-none focus:border-[#C9A23F]/70"
+                  className="mt-2 w-full bg-[#FFFFFF] border hairline px-4 py-3 text-[#102C2B] focus:outline-none focus:border-[#C8A04A]/70"
                   data-testid="sapp-experience">
                   <option value="">Select</option>
                   {EXPERIENCE.map((e) => <option key={e} value={e}>{e}</option>)}
@@ -262,14 +262,14 @@ export default function SupplierApply() {
 
         {step === 3 && (
           <div className="space-y-6" data-testid="sapp-step-3">
-            <p className="text-sm text-[#3A4759]">Upload PDF, JPG or PNG files. Max 10 MB each.</p>
+            <p className="text-sm text-[#3D524F]">Upload PDF, JPG or PNG files. Max 10 MB each.</p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {DOC_TYPES.map((d) => (
-                <label key={d.key} className="border hairline border-dashed p-6 flex flex-col items-start gap-3 cursor-pointer hover:border-[#C9A23F]/50 transition-colors" data-testid={`sapp-upload-${d.key}`}>
-                  <Upload size={18} className="text-[var(--eec-gold)]" />
+                <label key={d.key} className="border hairline border-dashed p-6 flex flex-col items-start gap-3 cursor-pointer hover:border-[#C8A04A]/50 transition-colors" data-testid={`sapp-upload-${d.key}`}>
+                  <Upload size={18} className="text-[#087F68]" />
                   <div>
-                    <div className="text-[#012D76] font-display">{d.label}</div>
-                    <div className="text-xs text-[#6B7280] mt-1">
+                    <div className="text-[#102C2B] font-display">{d.label}</div>
+                    <div className="text-xs text-[#5A6B68] mt-1">
                       {uploading === d.key ? "Uploading…" : "Click to upload"}
                     </div>
                   </div>
@@ -283,13 +283,13 @@ export default function SupplierApply() {
                 {form.documents.map((d) => (
                   <div key={d.file_id} className="p-4 flex items-center justify-between border-b hairline last:border-0">
                     <div className="flex items-center gap-3">
-                      <FileText size={16} className="text-[var(--eec-gold)]" />
+                      <FileText size={16} className="text-[#087F68]" />
                       <div>
-                        <div className="text-sm text-[#012D76]">{d.original_filename}</div>
-                        <div className="text-xs text-[#6B7280] uppercase tracking-widest">{d.doc_type}</div>
+                        <div className="text-sm text-[#102C2B]">{d.original_filename}</div>
+                        <div className="text-xs text-[#5A6B68] uppercase tracking-widest">{d.doc_type}</div>
                       </div>
                     </div>
-                    <button onClick={() => removeDoc(d.file_id)} className="text-[#6B7280] hover:text-[#012D76]" data-testid={`sapp-remove-${d.file_id}`}>
+                    <button onClick={() => removeDoc(d.file_id)} className="text-[#5A6B68] hover:text-[#102C2B]" data-testid={`sapp-remove-${d.file_id}`}>
                       <X size={16} />
                     </button>
                   </div>
@@ -302,7 +302,7 @@ export default function SupplierApply() {
         {step === 4 && (
           <div className="space-y-4" data-testid="sapp-step-4">
             <div className="overline">Review &amp; submit</div>
-            <h2 className="font-display text-2xl text-[#012D76]">Final review</h2>
+            <h2 className="font-display text-2xl text-[#102C2B]">Final review</h2>
             <div className="border hairline">
               {[
                 ["Company", form.company_name],
@@ -317,14 +317,14 @@ export default function SupplierApply() {
                 ["Documents", `${form.documents.length} uploaded`],
               ].map(([k, v], i) => (
                 <div key={k} className={`grid grid-cols-3 gap-4 p-4 ${i !== 0 ? "border-t hairline" : ""}`}>
-                  <div className="text-xs uppercase tracking-widest text-[#6B7280]">{k}</div>
-                  <div className="col-span-2 text-[#012D76]/95 text-sm">{v || <span className="text-[#012D76]/35">Not provided</span>}</div>
+                  <div className="text-xs uppercase tracking-widest text-[#5A6B68]">{k}</div>
+                  <div className="col-span-2 text-[#102C2B]/95 text-sm">{v || <span className="text-[#102C2B]/35">Not provided</span>}</div>
                 </div>
               ))}
             </div>
             <Field label="Anything else?">
               <textarea value={form.notes} onChange={(e) => set("notes", e.target.value)} rows={3}
-                className="mt-2 w-full bg-[#FFFFFF] border hairline px-4 py-3 text-[#012D76] focus:outline-none focus:border-[#C9A23F]/70"
+                className="mt-2 w-full bg-[#FFFFFF] border hairline px-4 py-3 text-[#102C2B] focus:outline-none focus:border-[#C8A04A]/70"
                 data-testid="sapp-notes" />
             </Field>
           </div>
@@ -350,13 +350,13 @@ export default function SupplierApply() {
 }
 
 function Field({ label, children }) {
-  return <label className="block"><span className="overline text-[#3A4759]">{label}</span>{children}</label>;
+  return <label className="block"><span className="overline text-[#3D524F]">{label}</span>{children}</label>;
 }
 function Input({ value, onChange, type = "text", placeholder, testid }) {
   return (
     <input
       type={type} value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder}
-      className="mt-2 w-full bg-[#FFFFFF] border hairline px-4 py-3 text-[#012D76] focus:outline-none focus:border-[#C9A23F]/70"
+      className="mt-2 w-full bg-[#FFFFFF] border hairline px-4 py-3 text-[#102C2B] focus:outline-none focus:border-[#C8A04A]/70"
       data-testid={testid}
     />
   );

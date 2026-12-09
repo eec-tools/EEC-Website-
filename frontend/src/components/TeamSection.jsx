@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useState, useCallback } from "react";
 import "./TeamSection.css";
 import { IMAGE_DIMENSIONS } from "@/constants/imageDimensions";
@@ -41,14 +43,14 @@ export default function TeamSection() {
       aria-label="Meet the EEC team"
       className="pt-20 lg:pt-28 pb-4 relative overflow-hidden"
       style={{
-        background: "#F5F3EC",
+        background: "#F3F5EF",
         backgroundImage:
           "repeating-linear-gradient(to bottom, transparent, transparent 159px, rgba(0,0,0,0.06) 159px, rgba(0,0,0,0.06) 160px)",
         backgroundPosition: "0 480px",
       }}
     >
       <div
-        className="absolute top-0 left-0 font-display leading-[0.88] text-[#012D76] pointer-events-none select-none"
+        className="absolute top-0 left-0 font-display leading-[0.88] text-[#102C2B] pointer-events-none select-none"
         style={{ opacity: 0.055 }}
         aria-hidden="true"
       >

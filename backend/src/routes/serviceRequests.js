@@ -1,15 +1,13 @@
 // Public enquiry forms from the October 2026 launch brief. No login required.
 //   POST /api/service-requests/buyer     Form A: Buyer Service Request (multipart, optional documents)
-//   POST /api/service-requests/supplier  Form B: Supplier Export Readiness Application (JSON)
+//   POST /api/service-requests/supplier  Form B: retired in December 2026 (answers 410 Gone). EEC no longer
+//                                        offers services to suppliers. Existing records are left as they are.
 const express = require("express");
 const multer = require("multer");
 const asyncHandler = require("../middleware/asyncHandler");
 const HttpError = require("../utils/httpError");
 const { MAX_UPLOAD_BYTES, MAX_UPLOAD_MB } = require("../config/uploadLimits");
-const {
-  buyerServiceRequestSchema,
-  supplierExportApplicationSchema,
-} = require("../validation/schemas");
+const { buyerServiceRequestSchema } = require("../validation/schemas");
 const { handleSubmission } = require("../services/serviceRequestService");
 
 const MAX_FILES = 3;
@@ -61,16 +59,12 @@ router.post(
   })
 );
 
-router.post(
-  "/service-requests/supplier",
-  asyncHandler(async (req, res) => {
-    if (isBot(req.body || {})) return res.json({ reference: null, ok: true });
-
-    const data = supplierExportApplicationSchema.parse(req.body || {});
-    const result = await handleSubmission("supplier", data);
-    failIfNothingReachedEec(result);
-    res.json({ ok: true, reference: result.reference, confirmation_sent: result.confirmationSent });
-  })
-);
+// The Supplier Export Readiness Application was retired with the supplier services. The endpoint stays so old
+// links and cached pages get a clear answer instead of a silent failure; nothing is stored or emailed.
+router.post("/service-requests/supplier", (req, res) => {
+  res.status(410).json({
+    detail: "EEC no longer offers this service. For sourcing enquiries, please email partners@eectrade.com.",
+  });
+});
 
 module.exports = router;

@@ -31,12 +31,12 @@ export default function Terms() {
     >
       <LegalSection id="acceptance" number={1} title="Acceptance of terms">
         <p>
-          These Terms &amp; Conditions apply to your use of {COMPANY.websiteUrl.replace("https://", "")} and the services provided by {COMPANY.legalName} ({COMPANY.registrationNumberLabel}: {COMPANY.registrationNumber}), a company incorporated in Singapore (&ldquo;EEC&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;). By accessing or using the website or our services you agree to be bound by these terms and by our <Link href="/privacy-policy" className="text-[#012D76] underline underline-offset-2">Privacy Policy</Link>. If you do not agree, please do not use them.
+          These Terms &amp; Conditions apply to your use of {COMPANY.websiteUrl.replace("https://", "")} and the services provided by {COMPANY.legalName} ({COMPANY.registrationNumberLabel}: {COMPANY.registrationNumber}), a company incorporated in Singapore (&ldquo;EEC&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;). By accessing or using the website or our services you agree to be bound by these terms and by our <Link href="/privacy-policy" className="text-[#102C2B] underline underline-offset-2">Privacy Policy</Link>. If you do not agree, please do not use them.
         </p>
       </LegalSection>
 
       <LegalSection id="services" number={2} title="Our services">
-        <p>EEC provides sourcing and procurement consultancy, including supplier discovery and qualification, factory assessments, landed-cost modelling, shipment coordination and export-readiness support. EEC is a consultancy. It is not a marketplace, and it does not act as purchasing agent for either buyers or suppliers. EEC does not guarantee purchase orders, contracts or specific sourcing outcomes. The scope and fees of each engagement are agreed with you before work begins.</p>
+        <p>EEC provides sourcing and procurement consultancy, including supplier discovery and qualification, factory assessments, landed-cost modelling and shipment coordination. EEC is a consultancy. It is not a marketplace, and it does not act as purchasing agent for either buyers or suppliers. EEC does not guarantee purchase orders, contracts or specific sourcing outcomes. The scope and fees of each engagement are agreed with you before work begins.</p>
       </LegalSection>
 
       <LegalSection id="permitted-use" number={3} title="Permitted use of the website">
@@ -123,7 +123,7 @@ export default function Terms() {
           <strong>{COMPANY.legalName}</strong><br />
           {COMPANY.addressFull}<br />
           <MailLink email={COMPANY.contactEmail} /><br />
-          <a href={COMPANY.phoneHref} className="text-[#012D76] underline underline-offset-2">{COMPANY.phone}</a>
+          <a href={COMPANY.phoneHref} className="text-[#102C2B] underline underline-offset-2">{COMPANY.phone}</a>
         </p>
       </LegalSection>
     </LegalPage>

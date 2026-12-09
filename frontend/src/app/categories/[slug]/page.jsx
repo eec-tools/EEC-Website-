@@ -1,210 +1,125 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { redirect } from "next/navigation";
 import { ArrowUpRight, ChevronRight } from "lucide-react";
-import { CertGrid } from "@/components/CertLogoMarquee";
-import { IMAGE_DIMENSIONS } from "@/constants/imageDimensions";
-import { fallbackCategories, FAQ, CERT_CARDS, REQS } from "@/constants/categoriesData";
-import FaqAccordion from "@/components/FaqAccordion";
+import { INDUSTRIES, contactHref } from "@/constants/siteContent";
+import { CheckList } from "@/components/PageHero";
 
-const GEOGRAPHY_NOTE =
-  "India is EEC's primary sourcing base for this category. EEC also maintains a smaller, audited manufacturer base across Vietnam, Bangladesh, Indonesia and Thailand, used selectively where a category requires specific technical capability.";
+// One page per industry, reached from Industry Expertise. Copy describes what EEC does for the buyer
+// (sourcing, evaluation and support), not products for sale. The earlier supplier-vetting and
+// certification-screening sections were removed pending a management accuracy review of those claims.
+
+const SUPPORT = (name) => [
+  `Trade intelligence on ${name.toLowerCase()}: market capabilities, key manufacturing regions, indicative pricing and sourcing feasibility.`,
+  "Supplier search and shortlisting against your product, quality and commercial requirements.",
+  "Supplier evaluation: business credentials, manufacturing capabilities, relevant certifications and export experience, separating verified information from supplier declarations.",
+  "Commercial and order support: quotation comparison, samples, supplier communication and order follow-up within the agreed scope.",
+];
 
 export async function generateStaticParams() {
-  return fallbackCategories.map((c) => ({
-    slug: c.slug || c.anchor || c.id,
-  }));
+  return INDUSTRIES.items.map((c) => ({ slug: c.slug }));
 }
 
 export async function generateMetadata(props) {
-  const params = await props.params;
-  const slug = params.slug;
-  const category = fallbackCategories.find((c) => (c.slug || c.anchor || c.id) === slug);
+  const { slug } = await props.params;
+  const category = INDUSTRIES.items.find((c) => c.slug === slug);
   if (!category) return {};
-
+  const title = `${category.name} Sourcing Expertise | EEC`;
+  const description = `${category.body} EEC combines local manufacturing knowledge with category-specific sourcing and supplier evaluation expertise for global buyers.`;
   return {
-    title: `${category.name} Sourcing | Verified Manufacturers | EEC`,
-    description: category.body,
-    alternates: {
-      canonical: `https://eectrade.com/categories/${slug}`,
-    },
-    openGraph: {
-      type: "website",
-      siteName: "Elan Exports Consultancy",
-      title: `${category.name} Sourcing | Verified Manufacturers | EEC`,
-      description: category.body,
-      url: `https://eectrade.com/categories/${slug}`,
-    },
+    title,
+    description,
+    alternates: { canonical: `https://eectrade.com/categories/${slug}` },
+    openGraph: { type: "website", siteName: "Elan Exports Consultancy", title, description, url: `https://eectrade.com/categories/${slug}` },
   };
 }
 
 export default async function CategoryPage(props) {
-  const params = await props.params;
-  const slug = params.slug;
-  const category = fallbackCategories.find((c) => (c.slug || c.anchor || c.id) === slug);
+  const { slug } = await props.params;
+  const category = INDUSTRIES.items.find((c) => c.slug === slug);
+  if (!category) redirect("/categories");
 
-  if (!category) {
-    redirect("/categories");
-  }
-
-  const certEntry = CERT_CARDS.find((c) => c.cat === category.name);
-  const related = fallbackCategories.filter((c) => c.id !== category.id).slice(0, 3);
+  const related = INDUSTRIES.items.filter((c) => c.slug !== slug).slice(0, 3);
   const canonical = `https://eectrade.com/categories/${slug}`;
 
   return (
     <div data-testid="category-page">
-      {/* BreadcrumbList, Service, and FAQ Schema */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "BreadcrumbList",
-            "itemListElement": [
+            itemListElement: [
               { "@type": "ListItem", position: 1, name: "Home", item: "https://eectrade.com" },
-              { "@type": "ListItem", position: 2, name: "Categories", item: "https://eectrade.com/categories" },
-              { "@type": "ListItem", position: 3, name: category.name, item: canonical }
-            ]
-          })
-        }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Service",
-            "name": `${category.name} Sourcing`,
-            "description": category.body,
-            "provider": { "@type": "Organization", "name": "Elan Exports Consultancy", "url": "https://eectrade.com" },
-            "areaServed": ["Europe", "United States", "Middle East", "Asia-Pacific"],
-            "url": canonical
-          })
-        }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            "mainEntity": FAQ.map(({ q, a }) => ({
-              "@type": "Question",
-              "name": q,
-              "acceptedAnswer": { "@type": "Answer", "text": a }
-            }))
-          })
+              { "@type": "ListItem", position: 2, name: "Industry Expertise", item: "https://eectrade.com/categories" },
+              { "@type": "ListItem", position: 3, name: category.name, item: canonical },
+            ],
+          }),
         }}
       />
 
-      <div className="border-b hairline">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 py-4 flex items-center gap-2 text-sm text-[#6B7280]">
-          <Link href="/" className="hover:text-[#012D76]">Home</Link>
+      <nav aria-label="Breadcrumb" className="border-b hairline bg-white">
+        <ol className="mx-auto flex max-w-7xl items-center gap-2 px-6 py-4 text-sm text-[#5A6B68] lg:px-10">
+          <li><Link href="/" className="hover:text-[#102C2B]">Home</Link></li>
           <ChevronRight size={14} aria-hidden="true" />
-          <Link href="/categories" className="hover:text-[#012D76]">Categories</Link>
+          <li><Link href="/categories" className="hover:text-[#102C2B]">Industry Expertise</Link></li>
           <ChevronRight size={14} aria-hidden="true" />
-          <span className="text-[#012D76] font-medium">{category.name}</span>
-        </div>
-      </div>
+          <li aria-current="page" className="font-medium text-[#102C2B]">{category.name}</li>
+        </ol>
+      </nav>
 
-      <section className="border-b hairline">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <section className="border-b hairline bg-[#F3F5EF]">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-16 lg:grid-cols-12 lg:px-10 lg:py-24">
           <div className="lg:col-span-7">
-            <div className="overline mb-4">Category</div>
-            <h1 className="font-display text-4xl sm:text-5xl tracking-tighter font-light text-[#012D76] mb-4">
-              {category.name}
-            </h1>
-            <p className="text-[#3A4759] text-lg leading-relaxed max-w-2xl">{category.tagline}</p>
-            <p className="mt-4 text-[#3A4759] leading-relaxed max-w-2xl">{category.body}</p>
-            <Link href="/buyer-service-request?service=custom-sourcing" className="eec-btn-primary mt-8 inline-flex" data-testid="category-cta-intake">
-              {category.cta || `Source ${category.name.toLowerCase()}`} <ArrowUpRight size={16} />
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-[#087F68]">Industry expertise</p>
+            <h1 className="font-display text-4xl leading-[1.1] tracking-tight text-[#102C2B] sm:text-5xl">{category.name}</h1>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#3D524F]">{category.body}</p>
+            <p className="mt-4 max-w-2xl leading-relaxed text-[#3D524F]">
+              EEC combines local manufacturing knowledge with category-specific sourcing and supplier evaluation expertise.
+            </p>
+            <Link href={contactHref({ industry: category.industry })} className="eec-btn-primary mt-8" data-testid="category-cta-intake">
+              Share your product requirements <ArrowUpRight size={16} aria-hidden="true" />
             </Link>
           </div>
           <div className="lg:col-span-5">
-            <img
-              src={category.image}
-              alt={category.alt || category.name}
-              loading="eager"
-              decoding="async"
-              width={IMAGE_DIMENSIONS[category.image]?.width || 1200}
-              height={IMAGE_DIMENSIONS[category.image]?.height || 900}
-              className="w-full h-[360px] object-cover"
-            />
-          </div>
-        </div>
-      </section>
-
-      <section className="py-16 lg:py-20 border-b hairline bg-surface">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="overline mb-3">Sourcing geography</div>
-          <h2 className="font-display text-2xl sm:text-3xl text-[#012D76] tracking-tight font-light mb-4">
-            Where EEC Sources {category.name}
-          </h2>
-          <p className="text-[#3A4759] leading-relaxed max-w-3xl">{GEOGRAPHY_NOTE}</p>
-        </div>
-      </section>
-
-      {certEntry && (
-        <section className="py-16 lg:py-20 border-b hairline">
-          <div className="max-w-7xl mx-auto px-6 lg:px-8">
-            <div className="overline mb-3">Certification requirements</div>
-            <h2 className="font-display text-2xl sm:text-3xl text-[#012D76] tracking-tight font-light mb-1">
-              What EEC Screens For in {category.name}
-            </h2>
-            {certEntry.note && <p className="text-sm text-[#6B7280] leading-relaxed mb-4">{certEntry.note}</p>}
-            <div className="mt-4">
-              <CertGrid names={certEntry.certs} />
+            <div className="relative aspect-[4/3] overflow-hidden bg-white">
+              <Image src={category.image} alt={category.alt} fill priority sizes="(max-width: 1024px) 100vw, 40vw" className="object-cover" />
             </div>
           </div>
-        </section>
-      )}
+        </div>
+      </section>
 
-      <section className="py-16 lg:py-20 border-b hairline bg-surface">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="overline mb-3">Supplier vetting</div>
-          <h2 className="font-display text-2xl sm:text-3xl text-[#012D76] tracking-tight font-light mb-6">
-            How EEC Qualifies {category.name} Suppliers
+      <section className="bg-white py-16 lg:py-20" aria-labelledby="support-heading">
+        <div className="mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-12 lg:px-10">
+          <h2 id="support-heading" className="font-display text-3xl tracking-tight text-[#102C2B] lg:col-span-4 lg:text-4xl">
+            How EEC supports buyers in {category.name.toLowerCase()}
           </h2>
-          <div className="border hairline">
-            {REQS.map((r, i) => (
-              <div key={r} className={`p-6 flex items-start gap-4 ${i !== 0 ? "border-t hairline" : ""}`}>
-                <span className="font-display text-[#8A6F2B] text-sm">0{i + 1}</span>
-                <span className="text-[#012D76]/90">{r}</span>
-              </div>
-            ))}
+          <div className="lg:col-span-8">
+            <CheckList items={SUPPORT(category.name)} />
+            <p className="mt-8 leading-relaxed text-[#3D524F]">
+              Services are agreed with you in advance, including scope, deliverables and professional fees.{" "}
+              <Link href="/services" className="font-medium text-[#087F68] underline underline-offset-4">See all services</Link>.
+            </p>
           </div>
         </div>
       </section>
 
-      <section className="py-16 lg:py-20 border-b hairline">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="overline mb-3">FAQ</div>
-          <h2 className="font-display text-2xl sm:text-3xl text-[#012D76] tracking-tight font-light mb-8">
-            Frequently asked questions about EEC sourcing categories
-          </h2>
-          <FaqAccordion idPrefix="category-faq" items={FAQ} />
-        </div>
-      </section>
-
-      <section className="py-16 lg:py-20">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="overline mb-3">Related categories</div>
-          <h2 className="font-display text-2xl sm:text-3xl text-[#012D76] tracking-tight font-light mb-8">
-            Explore Adjacent Sourcing Categories
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+      <section className="bg-[#F3F5EF] py-16 lg:py-20" aria-labelledby="related-heading">
+        <div className="mx-auto max-w-7xl px-6 lg:px-10">
+          <h2 id="related-heading" className="font-display text-3xl tracking-tight text-[#102C2B] lg:text-4xl">Other industries we support</h2>
+          <ul className="mt-8 grid gap-6 sm:grid-cols-3">
             {related.map((c) => (
-              <Link
-                key={c.id}
-                href={`/categories/${c.slug || c.anchor || c.id}`}
-                className="border hairline p-6 hover:border-[#8A6F2B]/60 transition-colors"
-                data-testid={`related-category-${c.id}`}
-              >
-                <div className="font-display text-lg text-[#012D76] tracking-tight mb-2">{c.name}</div>
-                <p className="text-sm text-[#3A4759] leading-relaxed">{c.tagline}</p>
-              </Link>
+              <li key={c.slug}>
+                <Link href={`/categories/${c.slug}`} className="block h-full border border-[#DFE5DA] bg-white p-6 transition-colors hover:border-[#087F68]" data-testid={`related-category-${c.slug}`}>
+                  <span className="font-display text-xl text-[#102C2B]">{c.name}</span>
+                  <span className="mt-2 block text-sm leading-relaxed text-[#3D524F]">{c.body}</span>
+                </Link>
+              </li>
             ))}
-          </div>
+          </ul>
+          <p className="mt-10 max-w-3xl leading-relaxed text-[#3D524F]">{INDUSTRIES.note}</p>
         </div>
       </section>
     </div>

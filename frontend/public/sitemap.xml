@@ -8,17 +8,12 @@
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://eectrade.com/og-image.png</image:loc>
-      <image:title>Global Sourcing and Procurement Consultancy | Verified Suppliers | EEC</image:title>
-      <image:caption>Singapore Headquartered sourcing consultancy connecting global buyers with verified manufacturers across India and Asia.</image:caption>
+      <image:title>Elan Exports Consultancy | Sourcing &amp; Advisory Services for Global Buyers</image:title>
+      <image:caption>A boutique, fee-based sourcing and advisory partner providing trusted trade intelligence and access to vetted suppliers for global buyers.</image:caption>
     </image:image>
   </url>
   <url>
     <loc>https://eectrade.com/for-buyers</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://eectrade.com/for-suppliers</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -28,32 +23,32 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://eectrade.com/categories/food-commodities</loc>
+    <loc>https://eectrade.com/categories/food-ingredients</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://eectrade.com/categories/processed-packaged-foods</loc>
+    <loc>https://eectrade.com/categories/fresh-frozen-produce</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://eectrade.com/categories/fresh-agricultural</loc>
+    <loc>https://eectrade.com/categories/home-textiles</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://eectrade.com/categories/healthcare-hospital</loc>
+    <loc>https://eectrade.com/categories/apparel-textiles</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://eectrade.com/categories/home-textile-hospitality</loc>
+    <loc>https://eectrade.com/categories/seafood</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://eectrade.com/categories/eco-friendly-sustainable</loc>
+    <loc>https://eectrade.com/categories/other-consumer-products</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -61,6 +56,11 @@
     <loc>https://eectrade.com/services</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://eectrade.com/insights</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://eectrade.com/about</loc>

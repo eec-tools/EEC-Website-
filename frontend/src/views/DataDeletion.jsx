@@ -51,7 +51,7 @@ export default function DataDeletion() {
             "Correspondence we hold with you, where we are not required to keep it.",
           ]}
         />
-        <p>You can ask for everything or only some of it. See <Link href="/privacy-policy" className="text-[#012D76] underline underline-offset-2">our Privacy Policy</Link> for how we use data.</p>
+        <p>You can ask for everything or only some of it. See <Link href="/privacy-policy" className="text-[#102C2B] underline underline-offset-2">our Privacy Policy</Link> for how we use data.</p>
       </LegalSection>
 
       <LegalSection id="how" number={2} title="How to submit a request">
@@ -66,7 +66,7 @@ export default function DataDeletion() {
           </a>
         </p>
         <p>
-          We do not currently have an automated self-service deletion tool. Every request is read and carried out by a member of our team. If you prefer, you can use the <Link href="/contact" className="text-[#012D76] underline underline-offset-2">contact form</Link> and mention &ldquo;data deletion request&rdquo;. Email is fastest.
+          We do not currently have an automated self-service deletion tool. Every request is read and carried out by a member of our team. If you prefer, you can use the <Link href="/contact" className="text-[#102C2B] underline underline-offset-2">contact form</Link> and mention &ldquo;data deletion request&rdquo;. Email is fastest.
         </p>
       </LegalSection>
 
@@ -129,7 +129,7 @@ export default function DataDeletion() {
         <p>
           Revoking access stops us from using the authorisation. It does not delete data we already stored, so also send us a deletion request as described in section 2 and mention &ldquo;LinkedIn&rdquo;. We will delete the stored authorisation token and LinkedIn-related data linked to you, subject to section 6.
         </p>
-        <p>Questions? Email {mail} or call <a href={COMPANY.phoneHref} className="text-[#012D76] underline underline-offset-2">{COMPANY.phone}</a>.</p>
+        <p>Questions? Email {mail} or call <a href={COMPANY.phoneHref} className="text-[#102C2B] underline underline-offset-2">{COMPANY.phone}</a>.</p>
       </LegalSection>
     </LegalPage>
   );

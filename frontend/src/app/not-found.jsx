@@ -17,10 +17,10 @@ export default function NotFound() {
       <section className="min-h-[60vh] flex items-center">
         <div className="max-w-4xl mx-auto px-6 lg:px-8 py-20 lg:py-24 text-center">
           <div className="overline mb-4 justify-center">404</div>
-          <h1 className="font-display text-4xl sm:text-5xl tracking-tighter font-light text-[#012D76]">
+          <h1 className="font-display text-4xl sm:text-5xl tracking-tighter font-light text-[#102C2B]">
             Page not found.
           </h1>
-          <p className="mt-4 text-[#3A4759] max-w-md mx-auto">
+          <p className="mt-4 text-[#3D524F] max-w-md mx-auto">
             The page you&apos;re looking for doesn&apos;t exist or may have moved.
           </p>
           <Link href="/" className="eec-btn-primary mt-8 inline-flex" data-testid="not-found-home-link">

@@ -26,10 +26,10 @@ export default function BuyerPortal() {
       <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-12 gap-6">
         <div>
           <div className="overline mb-2">Buyer portal</div>
-          <h1 className="font-display text-3xl sm:text-4xl text-[#012D76] tracking-tight font-light">
+          <h1 className="font-display text-3xl sm:text-4xl text-[#102C2B] tracking-tight font-light">
             Hello, {user?.name?.split(" ")[0] || "Buyer"}.
           </h1>
-          <p className="text-[#3A4759] mt-2">Your sourcing briefs and program activity.</p>
+          <p className="text-[#3D524F] mt-2">Your sourcing briefs and program activity.</p>
         </div>
         <Link href="/buyer/intake" className="eec-btn-primary self-start" data-testid="buyer-portal-new-brief">
           New sourcing brief <ArrowUpRight size={14} />
@@ -44,9 +44,9 @@ export default function BuyerPortal() {
           { icon: FileBarChart, label: "Status", value: intakes.length ? "Live" : "Idle" },
         ].map(({ icon: Icon, label, value }) => (
           <div key={label} className="border hairline bg-surface p-6">
-            <Icon size={18} className="text-[var(--eec-gold)]" />
-            <div className="font-display text-3xl text-[#012D76] mt-4">{value}</div>
-            <div className="text-xs text-[#6B7280] mt-2 tracking-widest uppercase">{label}</div>
+            <Icon size={18} className="text-[#087F68]" />
+            <div className="font-display text-3xl text-[#102C2B] mt-4">{value}</div>
+            <div className="text-xs text-[#5A6B68] mt-2 tracking-widest uppercase">{label}</div>
           </div>
         ))}
       </div>
@@ -54,13 +54,13 @@ export default function BuyerPortal() {
       <div className="border hairline bg-surface">
         <div className="px-6 py-4 border-b hairline flex items-center justify-between">
           <div className="overline">Your briefs</div>
-          <span className="text-xs text-[#6B7280]">{intakes.length} total</span>
+          <span className="text-xs text-[#5A6B68]">{intakes.length} total</span>
         </div>
         {loading ? (
-          <div className="p-10 text-[#6B7280] text-sm">Loading…</div>
+          <div className="p-10 text-[#5A6B68] text-sm">Loading…</div>
         ) : intakes.length === 0 ? (
           <div className="p-10 text-center">
-            <p className="text-[#3A4759] mb-4">No sourcing briefs submitted yet.</p>
+            <p className="text-[#3D524F] mb-4">No sourcing briefs submitted yet.</p>
              <Link href="/buyer/intake" className="eec-btn-primary" data-testid="buyer-portal-empty-cta">
               Submit your first brief <ArrowUpRight size={14} />
             </Link>
@@ -69,7 +69,7 @@ export default function BuyerPortal() {
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="text-xs uppercase tracking-widest text-[#6B7280] border-b hairline">
+                <tr className="text-xs uppercase tracking-widest text-[#5A6B68] border-b hairline">
                   <th className="text-left p-4">Company</th>
                   <th className="text-left p-4">Category</th>
                   <th className="text-left p-4">Country</th>
@@ -81,12 +81,12 @@ export default function BuyerPortal() {
               <tbody>
                 {intakes.map((it) => (
                   <tr key={it.intake_id} className="border-b hairline last:border-0">
-                    <td className="p-4 text-[#012D76]">{it.company_name}</td>
-                    <td className="p-4 text-[#3A4759]">{it.product_category}</td>
-                    <td className="p-4 text-[#3A4759]">{it.country}</td>
-                    <td className="p-4 text-[#3A4759]">{it.annual_volume}</td>
-                    <td className="p-4"><span className="text-[var(--eec-gold)] text-xs uppercase tracking-widest">{it.status}</span></td>
-                    <td className="p-4 text-[#6B7280]">{new Date(it.created_at).toLocaleDateString()}</td>
+                    <td className="p-4 text-[#102C2B]">{it.company_name}</td>
+                    <td className="p-4 text-[#3D524F]">{it.product_category}</td>
+                    <td className="p-4 text-[#3D524F]">{it.country}</td>
+                    <td className="p-4 text-[#3D524F]">{it.annual_volume}</td>
+                    <td className="p-4"><span className="text-[#087F68] text-xs uppercase tracking-widest">{it.status}</span></td>
+                    <td className="p-4 text-[#5A6B68]">{new Date(it.created_at).toLocaleDateString()}</td>
                   </tr>
                 ))}
               </tbody>

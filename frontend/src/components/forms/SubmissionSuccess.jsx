@@ -18,21 +18,21 @@ export default function SubmissionSuccess({ heading, reference, email, confirmat
       data-testid="submission-success"
     >
       <CheckCircle2 size={40} className="text-[#2E7D32]" aria-hidden="true" />
-      <h2 className="font-display text-2xl lg:text-3xl text-[#012D76] mt-5">{heading}</h2>
+      <h2 className="font-display text-2xl lg:text-3xl text-[#102C2B] mt-5">{heading}</h2>
       {reference && (
-        <p className="mt-4 text-[#012D76]">
+        <p className="mt-4 text-[#102C2B]">
           Your reference: <span className="font-semibold" data-testid="submission-reference">{reference}</span>
         </p>
       )}
-      <p className="mt-4 text-[#3A4759] leading-relaxed max-w-2xl">
+      <p className="mt-4 text-[#3D524F] leading-relaxed max-w-2xl">
         {confirmationSent
           ? `A confirmation email has been sent to ${email}. If you do not see it, please check your spam folder.`
           : `Our team will contact you at ${email}.`}
       </p>
-      <p className="mt-3 text-[#3A4759] leading-relaxed max-w-2xl">{nextSteps}</p>
-      <p className="mt-3 text-sm text-[#6B7280]">
+      <p className="mt-3 text-[#3D524F] leading-relaxed max-w-2xl">{nextSteps}</p>
+      <p className="mt-3 text-sm text-[#5A6B68]">
         Questions in the meantime? Email{" "}
-        <a href="mailto:partners@eectrade.com" className="underline text-[#012D76]">
+        <a href="mailto:partners@eectrade.com" className="underline text-[#102C2B]">
           partners@eectrade.com
         </a>
         .

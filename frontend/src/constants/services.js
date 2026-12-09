@@ -1,13 +1,11 @@
 // Launch offers (October 2026). Copy is the approved brief wording, so keep it verbatim.
 // Prices are intentionally not shown on the site for now (proposed: USD 195 / USD 295, pending EEC approval).
 
-// Form routes. The forms (Form A / Form B) are built separately; the `service` / `support`
-// query values below are what they should read to prefill the selected service.
+// Buyer service request form route. The `service` query value is what the form reads to prefill the
+// selected service. (EEC no longer offers services to suppliers, so there is no supplier form.)
 export const BUYER_REQUEST_PATH = "/buyer-service-request";
-export const SUPPLIER_REQUEST_PATH = "/export-readiness-application";
 
 export const buyerRequestHref = (service) => `${BUYER_REQUEST_PATH}?service=${service}`;
-export const supplierRequestHref = (support) => `${SUPPLIER_REQUEST_PATH}?support=${support}`;
 
 export const BUYER_OFFERS = [
   {
@@ -109,43 +107,6 @@ export const SERVICE_TERMS = [
   },
 ];
 
-export const SUPPLIER_ASSESSMENT_AREAS = [
-  "Company and export fundamentals.",
-  "Product and commercial readiness.",
-  "Export documentation and compliance readiness.",
-  "Buyer-facing presentation and responsiveness.",
-  "RFQ handling and operational readiness.",
-  "International market and buyer readiness.",
-];
-
-export const SUPPLIER_DELIVERABLES = [
-  "An EEC Export Readiness Score.",
-  "Assessment across key readiness categories.",
-  "Identification of important gaps and potential risks.",
-  "Priority improvement recommendations.",
-  "A practical 90-day improvement action plan.",
-];
-
-export const SUPPLIER_PILOT_TERMS = [
-  "Open to manufacturers and exporters, subject to EEC's eligibility assessment.",
-  "Limited to 10 accepted companies.",
-  "Each assessment covers one company and one principal product category.",
-  "Applicants must complete EEC's questionnaire and provide sufficient supporting information.",
-  "The diagnostic is a desk-based assessment, not a factory audit, certification or legal compliance approval.",
-  "Participation does not guarantee export orders or buyer introductions.",
-  "EEC may offer additional paid services following the assessment. There is no obligation to purchase.",
-];
-
-export const SUPPLIER_DIAGNOSTIC_CTA = {
-  label: "APPLY FOR COMPLIMENTARY DIAGNOSTIC",
-  href: supplierRequestHref("complimentary-diagnostic"),
-};
-
-export const SUPPLIER_PAID_CTA = {
-  label: "REQUEST PAID EXPORT SUPPORT",
-  href: supplierRequestHref("paid-export-support"),
-};
-
 // Form A / Form B options. Keep the ids in sync with backend/src/data/serviceRequests.js.
 export const PURCHASING_TIMELINES = [
   "Within 30 days",
@@ -154,18 +115,3 @@ export const PURCHASING_TIMELINES = [
   "6 to 12 months",
   "Not decided yet",
 ];
-
-export const SUPPLIER_SUPPORT_OPTIONS = [
-  {
-    value: "complimentary-diagnostic",
-    label: "Complimentary Diagnostic Pilot",
-    sub: "Limited to 10 accepted companies, subject to eligibility review",
-  },
-  {
-    value: "paid-export-support",
-    label: "Paid Export Support",
-    sub: "Proposed according to your business and requirements",
-  },
-];
-
-export const SUPPLIER_BUSINESS_TYPES = ["Manufacturer", "Exporter", "Trader", "Manufacturer and exporter"];

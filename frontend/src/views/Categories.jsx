@@ -1,82 +1,47 @@
-"use client";
-
-import React, { useEffect, useState } from "react";
+import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { api } from "@/lib/api";
-import { fallbackCategories, FAQ } from "@/constants/categoriesData";
-import FaqAccordion from "@/components/FaqAccordion";
+import { ArrowUpRight } from "lucide-react";
+import PageHero from "@/components/PageHero";
+import { INDUSTRIES, contactHref } from "@/constants/siteContent";
 
+// Industry Expertise (the page keeps its /categories URL). Six categories with the existing photographs.
 export default function Categories() {
-  const [categories, setCategories] = useState(fallbackCategories);
-  useEffect(() => {
-    api.get("/categories").then(({ data }) => {
-      if (Array.isArray(data) && data.length) setCategories(data);
-    }).catch(() => {
-      setCategories(fallbackCategories);
-    });
-  }, []);
-
+  const c = INDUSTRIES;
   return (
     <div data-testid="categories-page">
+      <PageHero title={c.pageHeading}>
+        <p>{c.intro}</p>
+      </PageHero>
 
-
-      <section className="border-b hairline">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 py-20 lg:py-24">
-          <div className="overline mb-4">Categories</div>
-          <h1 className="sr-only">India Sourcing Categories. Food, Textiles, Healthcare Textiles and More.</h1>
-          <p className="font-display text-4xl sm:text-5xl lg:text-6xl tracking-tighter font-light text-[#012D76] max-w-3xl" aria-hidden="true">
-            Active sourcing desks across <span className="gold-text">six categories.</span>
-          </p>
-          <p className="mt-6 text-[#3A4759] max-w-2xl">
-            We maintain <span className="text-[#8A6F2B] font-semibold">dedicated supplier benches</span> for each category. Click a category to see the products EEC sources, the certifications screened and the brief format we use.
-          </p>
-        </div>
-      </section>
-
-      <section className="py-20 lg:py-24">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-6">
-          {categories.map((c, i) => (
-            <div id={c.anchor || c.id} key={c.id} className="relative overflow-hidden border hairline bg-surface group" data-testid={`category-item-${c.id}`}>
-              <div className="grid grid-cols-1 md:grid-cols-2">
-                <div className="relative aspect-[4/5] md:aspect-auto md:self-stretch overflow-hidden">
-                  <Image
-                    src={c.image}
-                    alt={c.alt || c.name}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    className="object-cover opacity-70 group-hover:opacity-100 transition-all duration-700"
-                  />
-                </div>
-                <div className="p-8 flex flex-col justify-between">
-                  <div>
-                    <div className="overline mb-3">{(i + 1).toString().padStart(2, "0")}</div>
-                    <Link href={`/categories/${c.slug || c.anchor || c.id}`} className="font-display text-2xl text-[#012D76] tracking-tight mb-2 block hover:text-[#8A6F2B] transition-colors" data-testid={`category-link-${c.id}`}>
-                      {c.name}
-                    </Link>
-                    <p className="text-[#3A4759] text-sm leading-relaxed">{c.tagline}</p>
-                    <p className="text-[#3A4759] text-sm leading-relaxed mt-4">{c.body}</p>
-                  </div>
-                  <Link href="/buyer-service-request?service=custom-sourcing" className="inline-flex items-center gap-2 text-[#8A6F2B] hover:text-[#8A6F2B] text-sm tracking-wide mt-6 self-start" data-testid={`category-cta-${c.id}`}>
-                    {c.cta || `Source ${c.name.toLowerCase()}`} →
+      <section className="bg-white py-16 lg:py-24" aria-label="Industries">
+        <div className="mx-auto max-w-7xl px-6 lg:px-10">
+          <ul className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {c.items.map((item, i) => (
+              <li key={item.slug} id={item.slug} className="group flex scroll-mt-32 flex-col overflow-hidden border border-[#DFE5DA] bg-white" data-testid={`category-item-${item.slug}`}>
+                <Link href={`/categories/${item.slug}`} className="relative block aspect-[4/3] overflow-hidden bg-[#F3F5EF]" tabIndex={-1} aria-hidden="true">
+                  <Image src={item.image} alt="" fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+                </Link>
+                <div className="flex flex-1 flex-col p-7">
+                  <p className="font-display text-sm italic text-[#087F68]" aria-hidden="true">{String(i + 1).padStart(2, "0")}</p>
+                  <h2 className="mt-1 font-display text-2xl text-[#102C2B]">
+                    <Link href={`/categories/${item.slug}`} className="hover:text-[#087F68]" data-testid={`category-link-${item.slug}`}>{item.name}</Link>
+                  </h2>
+                  <p className="mt-3 flex-1 leading-relaxed text-[#3D524F]">{item.body}</p>
+                  <Link
+                    href={contactHref({ industry: item.industry })}
+                    className="eec-btn-primary mt-7 self-start"
+                    data-testid={`category-cta-${item.slug}`}
+                  >
+                    Share your product requirements <ArrowUpRight size={16} aria-hidden="true" />
                   </Link>
                 </div>
-              </div>
-            </div>
-          ))}
+              </li>
+            ))}
+          </ul>
+          <p className="mx-auto mt-12 max-w-3xl text-center text-lg leading-relaxed text-[#3D524F]">{c.note}</p>
         </div>
       </section>
-
-      <section className="py-20 lg:py-24 border-t hairline">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="overline mb-3">FAQ</div>
-          <h2 className="font-display text-3xl sm:text-4xl text-[#012D76] tracking-tight font-light mb-8">
-            Frequently asked questions about EEC sourcing categories
-          </h2>
-          <FaqAccordion idPrefix="categories-faq" items={FAQ} />
-        </div>
-      </section>
-
     </div>
   );
 }

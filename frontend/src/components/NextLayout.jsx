@@ -3,40 +3,42 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Menu, X, ArrowUpRight, Globe, Handshake, ShieldCheck, MapPin, ArrowRight, LinkedinIcon, InstagramIcon, FacebookIcon, Loader2, Mail, Phone } from "lucide-react";
-import { toast } from "sonner";
+import { Menu, X, LinkedinIcon, InstagramIcon, FacebookIcon, Mail, Phone, MapPin, LogIn } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
-import { api, formatApiErrorDetail } from "@/lib/api";
-import NewBadge from "@/components/NewBadge";
 import { COMPANY } from "@/constants/company";
 
+// Main navigation (December 2026 brief). There is no "For Suppliers" entry: EEC no longer offers
+// services to suppliers. Buyer Login sits beside the menu.
 const NAV = [
   { to: "/", label: "Home" },
   { to: "/for-buyers", label: "For Buyers" },
-  { to: "/for-suppliers", label: "For Suppliers" },
-  { to: "/categories", label: "Categories" },
-  { to: "/services", label: "Services", isNew: true },
-  { to: "/about", label: "About" },
-  { to: "/contact", label: "Contact" },
+  { to: "/services", label: "Services" },
+  { to: "/categories", label: "Industry Expertise" },
+  { to: "/insights", label: "Insights" },
+  { to: "/about", label: "About Us" },
+  { to: "/contact", label: "Contact Us" },
 ];
 
-// Required on every page: the public legal links shown in the footer.
+const FOOTER_QUICK_LINKS = NAV;
+
 const FOOTER_LEGAL_NAV = [
-  { to: "/", label: "Home" },
-  { to: "/about", label: "About Us" },
-  { to: "/services", label: "Services" },
-  { to: "/contact", label: "Contact Us" },
+  { to: "/login", label: "Buyer Login" },
   { to: "/privacy-policy", label: "Privacy Policy" },
   { to: "/terms", label: "Terms & Conditions" },
   { to: "/data-deletion", label: "Data Deletion" },
 ];
 
-function Logo({ size = "header" }) {
-  const heightClass = size === "footer"
-    ? "h-20 md:h-28 lg:h-36"
-    : "h-16 md:h-24 lg:h-32";
+const SOCIALS = [
+  { label: "LinkedIn", href: COMPANY.socialLinks[0], Icon: LinkedinIcon },
+  { label: "Instagram", href: COMPANY.socialLinks[1], Icon: InstagramIcon },
+  { label: "Facebook", href: COMPANY.socialLinks[2], Icon: FacebookIcon },
+];
+
+const slug = (label) => label.toLowerCase().replace(/\s+/g, "-");
+
+function Logo() {
   return (
-    <Link href="/" className="inline-flex items-center group" data-testid={size === "footer" ? "footer-brand-link" : "brand-link"}>
+    <Link href="/" className="inline-flex items-center group" data-testid="brand-link">
       <picture>
         <source srcSet="/images/EEC-logo-WBG.webp" type="image/webp" />
         <img
@@ -44,8 +46,8 @@ function Logo({ size = "header" }) {
           alt="Elan Exports Consultancy, Singapore Headquartered sourcing consultancy"
           width="1254"
           height="1254"
-          className={`${heightClass} w-auto select-none transition-transform duration-300 group-hover:scale-[1.03]`}
-          data-testid={size === "footer" ? "footer-logo" : "brand-logo"}
+          className="h-16 md:h-24 lg:h-32 w-auto select-none transition-transform duration-300 group-hover:scale-[1.03]"
+          data-testid="brand-logo"
           draggable="false"
         />
       </picture>
@@ -54,441 +56,207 @@ function Logo({ size = "header" }) {
   );
 }
 
-function CtaCard({ eyebrow, heading, description, primaryCta, secondaryCta, footnote }) {
+function FooterHeading({ children }) {
   return (
-    <div className="bg-white rounded-3xl px-8 md:px-10 py-5 md:py-6 mb-6 flex flex-col md:flex-row items-center justify-between gap-6 overflow-hidden">
-      <div className="flex flex-col gap-4 max-w-md">
-        <span className="text-sm text-[#6B7280] tracking-wide">{eyebrow}</span>
-        <h2 className="text-[28px] md:text-[32px] font-bold text-[#012D76] leading-tight">
-          {heading}
-        </h2>
-        {description && (
-          <p className="text-sm text-[#6B7280] leading-relaxed">{description}</p>
-        )}
-        <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-          <Link
-            href={primaryCta.href}
-            className="inline-flex items-center justify-center gap-2 whitespace-nowrap bg-[#012D76] hover:bg-[#011F54] text-white text-sm font-medium px-6 py-3 rounded-full w-fit transition-colors"
-          >
-            {primaryCta.label} <ArrowUpRight size={15} aria-hidden="true" />
-          </Link>
-          {secondaryCta && (
-            <Link
-              href={secondaryCta.href}
-              className="inline-flex items-center justify-center gap-2 whitespace-nowrap bg-transparent border border-[#012D76] text-[#012D76] hover:bg-[#012D76]/5 text-sm font-medium px-6 py-3 rounded-full w-fit transition-colors"
-            >
-              {secondaryCta.label}
-            </Link>
-          )}
-        </div>
-        {footnote && (
-          <p className="text-xs text-[#6B7280] tracking-wide">{footnote}</p>
-        )}
-      </div>
-      <div className="flex-shrink-0 w-52 h-52 md:w-64 md:h-64 hidden sm:block" aria-hidden="true">
-        <picture>
-          <source srcSet="/images/cta/cta-orbit.webp" type="image/webp" />
-          <img
-            src="/images/cta/cta-orbit.png"
-            alt=""
-            width="256"
-            height="256"
-            loading="lazy"
-            decoding="async"
-            className="w-full h-full object-contain select-none"
-            draggable="false"
-          />
-        </picture>
-      </div>
-    </div>
-  );
-}
-
-const CTA_CONFIG = {
-  "/for-buyers": {
-    eyebrow: "Get Started",
-    heading: "Start Your Sourcing Engagement with EEC",
-    description: "Response within two working days.",
-    primaryCta: { label: "Request a Buyer Service", href: "/buyer-service-request" },
-    secondaryCta: { label: "See buyer services", href: "/for-buyers#buyer-services" },
-    footnote: "Singapore HQ | Verified supplier network | India and Asia operations",
-  },
-  "/for-suppliers": {
-    eyebrow: "Ready to apply?",
-    heading: "Apply to Join the EEC Verified Supplier Network",
-    description: "Applications reviewed within 3 to 5 business days. No listing fees, ever. Manufacturers with active production facilities only.",
-    primaryCta: { label: "Join the Supplier Network", href: "/register?role=supplier" },
-    secondaryCta: { label: "Apply for Export Readiness Support", href: "/export-readiness-application" },
-    footnote: "Singapore HQ | No supplier listing fees | Active buyer programmes across Europe, US and Middle East",
-  },
-  "/categories": {
-    eyebrow: "Get started",
-    heading: "Ready to source from our global supplier network?",
-    primaryCta: { label: "Request a Buyer Service", href: "/buyer-service-request" },
-    secondaryCta: { label: "Explore Buyer Services", href: "/for-buyers#buyer-services" },
-  },
-  "/services": {
-    eyebrow: "Get Started",
-    heading: "Ready to scope your sourcing engagement?",
-    description: "No commitment required. Response within two working days.",
-    primaryCta: { label: "Request a Buyer Service", href: "/buyer-service-request" },
-    secondaryCta: { label: "Explore Buyer Services", href: "/for-buyers#buyer-services" },
-  },
-  "/about": {
-    eyebrow: "Get Started",
-    heading: "Ready to work with EEC?",
-    description: "No commitment required. Response within two working days.",
-    primaryCta: { label: "Request a Buyer Service", href: "/buyer-service-request" },
-    secondaryCta: { label: "Join the Supplier Network", href: "/register?role=supplier" },
-  },
-  "/": {
-    eyebrow: "Get Started",
-    heading: "Build Your Sourcing Advantage",
-    description: "From qualified suppliers to landed goods, one team, start to finish.",
-    primaryCta: { label: "Request a Buyer Service", href: "/buyer-service-request" },
-    secondaryCta: { label: "Join the Supplier Network", href: "/register?role=supplier" },
-    footnote: "Singapore HQ | Verified supplier network | India and Asia operations",
-  },
-};
-
-function FooterColHeader({ title }) {
-  return (
-    <div className="mb-4">
-      <div className="flex items-center gap-2 mb-1.5">
-        <span className="w-2 h-2 rounded-full bg-[#C9A23F] flex-shrink-0" aria-hidden="true" />
-        <span className="text-xs font-bold tracking-widest text-[#012D76]">{title}</span>
-      </div>
-      <div className="h-px w-6 bg-[#C9A23F]" aria-hidden="true" />
-    </div>
-  );
-}
-
-function FooterLink({ to, children }) {
-  return (
-    <li className="list-none">
-      <Link
-        href={to}
-        className="inline-flex items-center gap-1 text-[13px] text-[#3A4759] hover:text-[#012D76] hover:underline transition-colors whitespace-nowrap"
-      >
-        {children}
-        <ArrowUpRight size={12} className="opacity-60 flex-shrink-0" aria-hidden="true" />
-      </Link>
-    </li>
-  );
-}
-
-function FooterBadge({ icon, label1, label2 }) {
-  return (
-    <div className="flex items-center gap-2.5">
-      <div className="w-10 h-10 rounded-full bg-[#EFF4F9] flex items-center justify-center text-[#012D76] flex-shrink-0">
-        {icon}
-      </div>
-      <span className="text-[11px] font-semibold text-[#012D76] leading-tight">
-        {label1}<br />{label2}
-      </span>
+    <div className="mb-5">
+      <h2 className="text-xs font-semibold uppercase tracking-[0.22em] text-[#F3F5EF] font-sans">{children}</h2>
+      <div className="mt-2 h-px w-8 bg-[#C8A04A]" aria-hidden="true" />
     </div>
   );
 }
 
 export default function NextLayout({ children }) {
   const [open, setOpen] = useState(false);
-  const [newsletterEmail, setNewsletterEmail] = useState("");
-  const [newsletterSubmitting, setNewsletterSubmitting] = useState(false);
   const { user, logout } = useAuth();
   const router = useRouter();
   const pathname = usePathname();
-  const ctaConfig = CTA_CONFIG[pathname];
   // The Social Studio is an internal tool with its own frame: no site header, footer or WhatsApp button.
   const bare = pathname === "/studio" || pathname.startsWith("/studio/");
 
-  const onNewsletterSubmit = async (e) => {
-    e.preventDefault();
-    const email = newsletterEmail.trim();
-    if (!/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email)) {
-      toast.error("Enter a valid email address");
-      return;
-    }
-    setNewsletterSubmitting(true);
-    try {
-      await api.post("/newsletter/subscribe", { email, source_page: pathname });
-      toast.success("Subscribed. Thanks for staying updated.");
-      setNewsletterEmail("");
-    } catch (err) {
-      toast.error(formatApiErrorDetail(err.response?.data?.detail) || "Subscription failed");
-    } finally {
-      setNewsletterSubmitting(false);
-    }
-  };
-
   if (bare) return <>{children}</>;
+
+  const isActive = (to) => (to === "/" ? pathname === "/" : pathname.startsWith(to));
+  const portalHref = user?.role === "admin" ? "/admin" : user?.role === "supplier" ? "/supplier" : "/buyer";
+  const portalLabel = user?.role === "admin" ? "Admin console" : user?.role === "supplier" ? "Supplier portal" : "Buyer portal";
 
   return (
     <div className="min-h-screen flex flex-col bg-eec">
-      <header className="sticky top-0 z-50 backdrop-blur-md bg-[#FFFFFF]/90 border-b hairline">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 h-20 md:h-28 lg:h-32 flex items-center justify-between">
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-[#102C2B] focus:px-4 focus:py-3 focus:text-[#F3F5EF]">
+        Skip to content
+      </a>
+      <header className="sticky top-0 z-50 border-b hairline bg-[#F3F5EF]/[0.985] backdrop-blur-md">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 h-20 md:h-28 lg:h-32 flex items-center justify-between gap-6">
           <Logo />
 
-          <nav className="hidden md:flex items-center gap-5 lg:gap-8">
-            {NAV.map((n) => {
-              const isActive = n.to === "/" ? pathname === "/" : pathname.startsWith(n.to);
-              return (
-                <Link
-                  key={n.to}
-                  href={n.to}
-                  data-testid={`nav-${n.label.toLowerCase().replace(/\s+/g, "-")}`}
-                  className={`text-sm tracking-wide pb-1 border-b-2 transition-colors ${
-                    isActive
-                      ? "text-[#012D76] font-semibold border-[#C9A23F]"
-                      : "text-[#3A4759] border-transparent hover:text-[#012D76]"
-                  }`}
-                >
-                  {n.label}
-                  {n.isNew && <NewBadge className="eec-new-pulse ml-2 align-middle" />}
-                </Link>
-              );
-            })}
+          <nav aria-label="Main" className="hidden md:flex items-center gap-4 lg:gap-7">
+            {NAV.map((n) => (
+              <Link
+                key={n.to}
+                href={n.to}
+                aria-current={isActive(n.to) ? "page" : undefined}
+                data-testid={`nav-${slug(n.label)}`}
+                className={`text-sm tracking-wide pb-1 border-b-2 whitespace-nowrap transition-colors ${
+                  isActive(n.to)
+                    ? "text-[#102C2B] font-semibold border-[#087F68]"
+                    : "text-[#3D524F] border-transparent hover:text-[#102C2B]"
+                }`}
+              >
+                {n.label}
+              </Link>
+            ))}
           </nav>
 
           <div className="hidden md:flex items-center gap-4">
             {user && user.user_id ? (
               <>
-                <Link
-                  href={user.role === "admin" ? "/admin" : user.role === "supplier" ? "/supplier" : "/buyer"}
-                  className="text-sm text-[#3A4759] hover:text-[#012D76] tracking-wide"
-                  data-testid="nav-portal"
-                >
-                  {user.role === "admin" ? "Admin console" : user.role === "supplier" ? "Supplier portal" : "Buyer portal"}
+                <Link href={portalHref} className="text-sm text-[#3D524F] hover:text-[#102C2B] tracking-wide" data-testid="nav-portal">
+                  {portalLabel}
                 </Link>
                 <button
                   onClick={async () => { await logout(); router.push("/"); }}
-                  className="text-sm text-[#6B7280] hover:text-[#012D76] tracking-wide"
+                  className="text-sm text-[#5A6B68] hover:text-[#102C2B] tracking-wide"
                   data-testid="nav-logout"
                 >
                   Logout
                 </button>
               </>
             ) : (
-              <>
-                <Link href="/login" className="text-sm text-[#3A4759] hover:text-[#012D76] tracking-wide" data-testid="nav-login">
-                  Sign in
-                </Link>
-                <Link href="/services" className="eec-btn-primary text-xs h-10 px-5" data-testid="nav-apply">
-                  Get Started <ArrowUpRight size={14} />
-                </Link>
-              </>
+              <Link href="/login" className="eec-btn-secondary text-xs h-10 px-4 py-0 whitespace-nowrap" data-testid="nav-login">
+                <LogIn size={14} aria-hidden="true" /> Buyer Login
+              </Link>
             )}
           </div>
 
           <button
-            className="md:hidden text-[#012D76] p-2.5 -m-2.5"
+            className="md:hidden text-[#102C2B] p-2.5 -m-2.5"
             onClick={() => setOpen(!open)}
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
+            aria-controls="mobile-menu"
             data-testid="mobile-menu-toggle"
           >
             {open ? <X /> : <Menu />}
           </button>
         </div>
         {open && (
-          <div className="md:hidden border-t hairline bg-[#FFFFFF]">
-            <div className="px-5 py-4 flex flex-col gap-3">
-              {NAV.map((n) => {
-                const isActive = n.to === "/" ? pathname === "/" : pathname.startsWith(n.to);
-                return (
-                  <Link
-                    key={n.to}
-                    href={n.to}
-                    onClick={() => setOpen(false)}
-                    className={`text-sm py-2 pl-3 border-l-2 ${
-                      isActive ? "text-[#012D76] font-semibold border-[#C9A23F]" : "text-[#012D76] border-transparent"
-                    }`}
-                    data-testid={`mobile-nav-${n.label.toLowerCase().replace(/\s+/g, "-")}`}
-                  >
-                    {n.label}
-                    {n.isNew && <NewBadge className="eec-new-pulse ml-2 align-middle" />}
-                  </Link>
-                );
-              })}
-              {user && user.user_id ? (
-                <>
-                  <Link href={user.role === "admin" ? "/admin" : user.role === "supplier" ? "/supplier" : "/buyer"} className="text-[#012D76] py-2" onClick={() => setOpen(false)}>
-                    {user.role === "admin" ? "Admin Console" : "My Portal"}
-                  </Link>
-                  <button onClick={async () => { await logout(); setOpen(false); router.push("/"); }} className="text-left text-[#3A4759] py-2">
-                    Logout
-                  </button>
-                </>
-              ) : (
-                <>
-                  <Link href="/login" className="text-[#012D76] py-2" onClick={() => setOpen(false)}>Sign in</Link>
-                  <Link href="/services" className="eec-btn-primary" onClick={() => setOpen(false)}>Get Started</Link>
-                </>
-              )}
-            </div>
+          <div id="mobile-menu" className="md:hidden border-t hairline bg-[#F3F5EF]">
+            <nav aria-label="Mobile" className="px-5 py-4 flex flex-col gap-1">
+              {NAV.map((n) => (
+                <Link
+                  key={n.to}
+                  href={n.to}
+                  onClick={() => setOpen(false)}
+                  aria-current={isActive(n.to) ? "page" : undefined}
+                  className={`text-base py-3 pl-3 border-l-2 ${
+                    isActive(n.to) ? "text-[#102C2B] font-semibold border-[#087F68]" : "text-[#102C2B] border-transparent"
+                  }`}
+                  data-testid={`mobile-nav-${slug(n.label)}`}
+                >
+                  {n.label}
+                </Link>
+              ))}
+              <div className="mt-3 border-t hairline pt-4 flex flex-col gap-3">
+                {user && user.user_id ? (
+                  <>
+                    <Link href={portalHref} className="text-[#102C2B] py-2" onClick={() => setOpen(false)}>{portalLabel}</Link>
+                    <button onClick={async () => { await logout(); setOpen(false); router.push("/"); }} className="text-left text-[#3D524F] py-2">
+                      Logout
+                    </button>
+                  </>
+                ) : (
+                  <Link href="/login" className="eec-btn-secondary" onClick={() => setOpen(false)}>Buyer Login</Link>
+                )}
+              </div>
+            </nav>
           </div>
         )}
       </header>
 
-      <main className="flex-1">{children}</main>
+      <main id="main" className="flex-1">{children}</main>
 
-      <footer className="mt-20 bg-white px-6 lg:px-8 pb-10" aria-label="Site footer">
-        <div className="max-w-7xl mx-auto bg-[#F5F5F7] rounded-3xl shadow-sm px-8 md:px-12 lg:px-14 pt-4 pb-4">
-
-          {ctaConfig && <CtaCard {...ctaConfig} />}
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[2.4fr_1.2fr_1.2fr_1.2fr_3.4fr] gap-10 lg:gap-8">
-
-            <div className="flex flex-col gap-5 min-w-0">
-              <Link href="/" aria-label="Elan Exports Consultancy home" data-testid="footer-brand-link">
-                <picture>
-                  <source srcSet="/eec-logo-wbg.webp" type="image/webp" />
-                  <img
-                    src="/eec-logo-wbg.png"
-                    alt="Elan Exports Consultancy, Singapore Headquartered Sourcing Consultancy"
-                    className="w-56 lg:w-60 h-auto select-none"
-                    width="240"
-                    height="240"
-                    loading="lazy"
-                    decoding="async"
-                    data-testid="footer-logo"
-                    draggable="false"
-                  />
-                </picture>
+      <footer className="on-dark bg-[#102C2B] text-[#F3F5EF]" aria-label="Site footer">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 pt-16 pb-8">
+          <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1.4fr]">
+            <div className="flex flex-col gap-6 min-w-0">
+              <Link href="/" aria-label="Elan Exports Consultancy home" data-testid="footer-brand-link" className="inline-block w-fit">
+                <span className="block bg-white p-1">
+                  <picture>
+                    <source srcSet="/eec-logo-wbg.webp" type="image/webp" />
+                    <img
+                      src="/eec-logo-wbg.png"
+                      alt="Elan Exports Consultancy, Singapore Headquartered Sourcing Consultancy"
+                      className="w-40 lg:w-44 h-auto select-none"
+                      width="240"
+                      height="240"
+                      loading="lazy"
+                      decoding="async"
+                      data-testid="footer-logo"
+                      draggable="false"
+                    />
+                  </picture>
+                </span>
               </Link>
-              <p className="text-sm text-[#616873] leading-relaxed max-w-[300px]">
-                Singapore-headquartered sourcing consultancy. Embedded procurement support for global buyers sourcing from India and Asia.
+              <p className="max-w-md text-sm leading-relaxed text-[#F3F5EF]/90">
+                EEC is a Singapore-headquartered, fee-based sourcing and advisory partner supporting global buyers with trusted trade intelligence and access to vetted suppliers.
               </p>
-              <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
-                <FooterBadge icon={<Globe size={17} />} label1="Global" label2="Network" />
-                <FooterBadge icon={<Handshake size={17} />} label1="Trusted" label2="Partnerships" />
-                <FooterBadge icon={<ShieldCheck size={17} />} label1="Reliable" label2="Sourcing" />
-              </div>
-            </div>
-
-            <div className="lg:pl-6 min-w-0">
-              <FooterColHeader title="BUYERS" />
-              <ul className="space-y-3">
-                <FooterLink to="/for-buyers">For Buyers</FooterLink>
-                <FooterLink to="/buyer-service-request">Request a Buyer Service</FooterLink>
-                <FooterLink to="/services">Services</FooterLink>
-                <FooterLink to="/categories">Categories</FooterLink>
-              </ul>
-            </div>
-
-            <div className="lg:pl-6 min-w-0">
-              <FooterColHeader title="SUPPLIERS" />
-              <ul className="space-y-3">
-                <FooterLink to="/for-suppliers">For Suppliers</FooterLink>
-                <FooterLink to="/register?role=supplier">Join the Supplier Network</FooterLink>
-                <FooterLink to="/export-readiness-application">Export Readiness Support</FooterLink>
-                <FooterLink to="/about">About Us</FooterLink>
-              </ul>
-            </div>
-
-            <div className="lg:pl-6 min-w-0">
-              <FooterColHeader title="COMPANY" />
-              <ul className="space-y-3">
-                <FooterLink to="/login">Sign In</FooterLink>
-                <FooterLink to="/register">Register</FooterLink>
-                <li className="list-none">
-                  <a href={`mailto:${COMPANY.contactEmail}`} className="inline-flex items-center gap-1 text-[13px] text-[#3A4759] hover:text-[#012D76] hover:underline transition-colors whitespace-nowrap">
-                    {COMPANY.contactEmail} <ArrowUpRight size={12} className="opacity-60 flex-shrink-0" aria-hidden="true" />
+              <div className="flex items-center gap-3" aria-label="Social media">
+                {SOCIALS.map(({ label, href, Icon }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    className="flex h-10 w-10 items-center justify-center rounded-full border border-[#F3F5EF]/40 text-[#F3F5EF] transition-colors hover:border-[#A5D65C] hover:text-[#A5D65C]"
+                  >
+                    <Icon size={16} aria-hidden="true" />
                   </a>
-                </li>
-                <FooterLink to="/contact">Contact Us</FooterLink>
-                <FooterLink to="/privacy-policy">Privacy Policy</FooterLink>
-                <FooterLink to="/terms">Terms &amp; Conditions</FooterLink>
-                <FooterLink to="/data-deletion">Data Deletion</FooterLink>
-              </ul>
+                ))}
+              </div>
             </div>
 
-            <div className="sm:col-span-2 lg:col-span-1 lg:pl-6 min-w-0">
-              <FooterColHeader title="STAY UPDATED" />
-              <p className="text-sm text-[#616873] leading-relaxed mb-4">
-                Receive product updates, news, exclusive discounts and early access.
-              </p>
+            <nav aria-label="Quick links" className="min-w-0">
+              <FooterHeading>Quick links</FooterHeading>
+              <ul className="space-y-3">
+                {FOOTER_QUICK_LINKS.map((l) => (
+                  <li key={l.to}>
+                    <Link href={l.to} className="text-sm text-[#F3F5EF]/90 transition-colors hover:text-[#A5D65C] hover:underline underline-offset-4">
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
 
-              <form
-                onSubmit={onNewsletterSubmit}
-                className="relative mb-4"
-                aria-label="Newsletter signup"
-              >
-                <label htmlFor="footer-email" className="sr-only">Email address</label>
-                <input
-                  id="footer-email"
-                  type="email"
-                  value={newsletterEmail}
-                  onChange={(e) => setNewsletterEmail(e.target.value)}
-                  placeholder="Enter your email..."
-                  disabled={newsletterSubmitting}
-                  className="w-full rounded-full bg-white border border-[#E5EBF2] px-5 py-3 pr-[52px] text-sm text-[#012D76] placeholder-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#012D76]/20 focus:border-[#012D76] transition disabled:opacity-60"
-                  data-testid="newsletter-email-input"
-                />
-                <button
-                  type="submit"
-                  aria-label="Subscribe"
-                  disabled={newsletterSubmitting}
-                  className="absolute right-1.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[#012D76] hover:bg-[#011F54] flex items-center justify-center transition-colors disabled:opacity-60"
-                  data-testid="newsletter-submit"
-                >
-                  {newsletterSubmitting ? (
-                    <Loader2 size={15} className="text-white animate-spin" aria-hidden="true" />
-                  ) : (
-                    <ArrowRight size={15} className="text-white" aria-hidden="true" />
-                  )}
-                </button>
-              </form>
-
-              <div
-                className="rounded-2xl w-full max-w-full sm:max-w-[420px] lg:max-w-none px-6 py-3 overflow-hidden bg-cover bg-no-repeat"
-                style={{ backgroundImage: "url(/images/footer/location-card-bg.png)", backgroundPosition: "right center" }}
-              >
-                <div className="flex flex-col items-start text-left">
-                  <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-10 h-10 rounded-full bg-[#EFF4F9] flex items-center justify-center flex-shrink-0">
-                      <MapPin size={17} className="text-[#012D76]" aria-hidden="true" />
-                    </div>
-                    <p className="text-base font-bold text-[#012D76] leading-snug whitespace-nowrap">Singapore HQ</p>
-                  </div>
-                  <p className="text-sm text-[#616873] leading-relaxed mt-3 text-left">India &amp; Asia Operations<br/>Sourcing Network</p>
-                  <address className="not-italic text-xs text-[#616873] leading-relaxed mt-3 text-left">
-                    {COMPANY.legalName}<br />
-                    {COMPANY.addressFull}<br />
-                    <a href={COMPANY.phoneHref} className="inline-flex items-center gap-1.5 hover:text-[#012D76] hover:underline mt-1"><Phone size={12} aria-hidden="true" />{COMPANY.phone}</a><br />
-                    <a href={`mailto:${COMPANY.contactEmail}`} className="inline-flex items-center gap-1.5 hover:text-[#012D76] hover:underline"><Mail size={12} aria-hidden="true" />{COMPANY.contactEmail}</a>
-                  </address>
-                </div>
-              </div>
+            <div className="min-w-0">
+              <FooterHeading>Contact details</FooterHeading>
+              <address className="not-italic space-y-4 text-sm leading-relaxed text-[#F3F5EF]/90">
+                <a href={`mailto:${COMPANY.contactEmail}`} className="flex items-start gap-3 hover:text-[#A5D65C] hover:underline underline-offset-4" data-testid="footer-email">
+                  <Mail size={16} className="mt-0.5 shrink-0" aria-hidden="true" /> {COMPANY.contactEmail}
+                </a>
+                <a href={COMPANY.phoneHref} className="flex items-start gap-3 hover:text-[#A5D65C] hover:underline underline-offset-4" data-testid="footer-phone">
+                  <Phone size={16} className="mt-0.5 shrink-0" aria-hidden="true" /> {COMPANY.phone}
+                </a>
+                <p className="flex items-start gap-3">
+                  <MapPin size={16} className="mt-0.5 shrink-0" aria-hidden="true" /> {COMPANY.addressFull}
+                </p>
+                <p className="pl-7 text-[#F3F5EF]/80">{COMPANY.registrationNumberLabel}: {COMPANY.registrationNumber}</p>
+              </address>
             </div>
           </div>
 
-          <div className="border-t border-[#E5EBF2] mt-10 pt-5">
-            <nav aria-label="Footer" className="flex flex-wrap justify-center gap-x-6 gap-y-2 mb-5" data-testid="footer-legal-nav">
+          <div className="mt-14 border-t border-[#F3F5EF]/20 pt-6">
+            <nav aria-label="Footer" className="mb-5 flex flex-wrap justify-center gap-x-7 gap-y-2" data-testid="footer-legal-nav">
               {FOOTER_LEGAL_NAV.map((l) => (
-                <Link key={l.to} href={l.to} className="text-xs text-[#3A4759] hover:text-[#012D76] hover:underline">
+                <Link key={l.to} href={l.to} className="text-xs text-[#F3F5EF]/90 hover:text-[#A5D65C] hover:underline underline-offset-4">
                   {l.label}
                 </Link>
               ))}
             </nav>
-          </div>
-          <div className="pb-1 flex flex-col md:flex-row justify-between items-center gap-4">
-            <span className="text-xs text-[#616873] text-center md:text-left" data-testid="footer-legal-name">
+            <p className="text-center text-xs text-[#F3F5EF]/80" data-testid="footer-legal-name">
               © {new Date().getFullYear()} {COMPANY.legalName} ({COMPANY.registrationNumberLabel} {COMPANY.registrationNumber}). All rights reserved.
-            </span>
-            <div className="flex items-center gap-2.5 flex-nowrap justify-center">
-              <span className="text-xs text-[#616873] whitespace-nowrap">Follow Us</span>
-              <a href="https://www.linkedin.com/company/elan-exports/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="w-9 h-9 rounded-full bg-[#012D76] hover:bg-[#011F54] flex items-center justify-center transition-colors flex-shrink-0">
-                <LinkedinIcon size={15} className="text-white" aria-hidden="true" />
-              </a>
-              <a href="https://www.instagram.com/elan_exports_consultancy/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="w-9 h-9 rounded-full bg-[#012D76] hover:bg-[#011F54] flex items-center justify-center transition-colors flex-shrink-0">
-                <InstagramIcon size={15} className="text-white" aria-hidden="true" />
-              </a>
-              <a href="https://www.facebook.com/profile.php?id=61591749456757" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="w-9 h-9 rounded-full bg-[#012D76] hover:bg-[#011F54] flex items-center justify-center transition-colors flex-shrink-0">
-                <FacebookIcon size={15} className="text-white" aria-hidden="true" />
-              </a>
-            </div>
+            </p>
           </div>
-
         </div>
       </footer>
       <a href="https://wa.me/6586784216" target="_blank" rel="noopener noreferrer" style={{ right: "calc(1.5rem + var(--eec-sbw, 0px))" }} className="fixed bottom-6 right-6 z-50 flex items-center justify-center w-14 h-14 rounded-full bg-[#25D366] shadow-lg hover:scale-110 transition-transform duration-200" aria-label="Chat on WhatsApp">

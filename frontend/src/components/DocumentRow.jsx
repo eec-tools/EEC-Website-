@@ -16,7 +16,7 @@ export default function DocumentRow({ doc, compact = false }) {
     if (tab) {
       tab.document.write(
         '<!doctype html><meta charset="utf-8"><title>Loading document…</title>' +
-        '<style>body{font:14px system-ui;color:#3A4759;background:#FFFFFF;display:flex;' +
+        '<style>body{font:14px system-ui;color:#3D524F;background:#FFFFFF;display:flex;' +
         'align-items:center;justify-content:center;height:100vh;margin:0}</style>' +
         '<p>Loading document from secure storage…</p>'
       );
@@ -40,16 +40,16 @@ export default function DocumentRow({ doc, compact = false }) {
 
   return (
     <div
-      className={`flex items-center justify-between gap-4 ${compact ? "py-2 px-3" : "py-3 px-4"} border hairline bg-[#F5F9FC]`}
+      className={`flex items-center justify-between gap-4 ${compact ? "py-2 px-3" : "py-3 px-4"} border hairline bg-[#F3F5EF]`}
       data-testid={`doc-row-${doc.file_id || doc.path}`}
     >
       <div className="flex items-center gap-3 min-w-0">
-        <FileText size={compact ? 14 : 16} className="text-[var(--eec-gold)] shrink-0" />
+        <FileText size={compact ? 14 : 16} className="text-[#087F68] shrink-0" />
         <div className="min-w-0">
-          <div className={`${compact ? "text-xs" : "text-sm"} text-[#012D76] truncate`}>
+          <div className={`${compact ? "text-xs" : "text-sm"} text-[#102C2B] truncate`}>
             {doc.original_filename || doc.path?.split("/").pop()}
           </div>
-          <div className="text-[10px] uppercase tracking-[0.2em] text-[#6B7280] mt-0.5">
+          <div className="text-[10px] uppercase tracking-[0.2em] text-[#5A6B68] mt-0.5">
             {doc.doc_type || "document"}
           </div>
         </div>
@@ -57,7 +57,7 @@ export default function DocumentRow({ doc, compact = false }) {
       <button
         onClick={onView}
         disabled={loading || !doc.file_id}
-        className={`inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.15em] font-medium text-[#012D76] border border-[#012D76]/25 hover:border-[#012D76] hover:bg-[#012D76]/5 disabled:opacity-40 disabled:cursor-not-allowed ${compact ? "px-2.5 py-1" : "px-3 py-1.5"} transition-colors shrink-0`}
+        className={`inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.15em] font-medium text-[#102C2B] border border-[#102C2B]/25 hover:border-[#102C2B] hover:bg-[#102C2B]/5 disabled:opacity-40 disabled:cursor-not-allowed ${compact ? "px-2.5 py-1" : "px-3 py-1.5"} transition-colors shrink-0`}
         data-testid={`doc-view-${doc.file_id || doc.path}`}
       >
         {loading ? <Loader2 size={12} className="animate-spin" /> : <Eye size={12} />}
