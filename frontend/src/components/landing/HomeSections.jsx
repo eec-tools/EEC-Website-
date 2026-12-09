@@ -86,9 +86,9 @@ export function HomeIndustries() {
     <section id="industry-expertise" className="scroll-mt-24 bg-white py-16 lg:py-24" aria-labelledby="industry-heading" data-testid="categories-section">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <SectionHeading id="industry-heading" title={c.heading} />
-        <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-12 flex flex-wrap justify-center gap-6">
           {c.items.map((item) => (
-            <li key={item.slug} className="group overflow-hidden border border-[#DFE5DA] bg-white" data-testid={`landing-category-${item.slug}`}>
+            <li key={item.slug} className="group w-full overflow-hidden sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] border border-[#DFE5DA] bg-white" data-testid={`landing-category-${item.slug}`}>
               <div className="relative aspect-[4/3] overflow-hidden bg-[#F3F5EF]">
                 <Image src={item.image} alt={item.alt} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
               </div>

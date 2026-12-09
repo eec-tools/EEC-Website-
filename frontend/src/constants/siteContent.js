@@ -175,9 +175,7 @@ export const WHY = {
 };
 
 // ---------- Industry expertise ----------
-// The six industry photographs are the ones already on the homepage (public/images/home).
-// Brief note: the brief says "six" but names five, so the sixth, Seafood, is the existing homepage
-// category retained with its photograph. Its enquiry button preselects "Other".
+// The industry photographs are the ones already on the homepage (public/images/home).
 export const INDUSTRIES = {
   heading: "Our industry expertise",
   pageHeading: "Our industry expertise.",
@@ -221,15 +219,6 @@ export const INDUSTRIES = {
       alt: "Machinist at a sewing line inside a garment factory",
       icon: "Shirt",
       industry: "apparel-textiles",
-    },
-    {
-      slug: "seafood",
-      name: "Seafood",
-      body: "Sourcing requirements across shrimp, fish and frozen seafood.",
-      image: "/images/home/seafood.jpg",
-      alt: "Shrimp, fish and shellfish laid out on crushed ice",
-      icon: "Fish",
-      industry: "other",
     },
     {
       slug: "other-consumer-products",

@@ -21,7 +21,6 @@ const TARGETS = [
   '/categories/fresh-frozen-produce',
   '/categories/home-textiles',
   '/categories/apparel-textiles',
-  '/categories/seafood',
   '/categories/other-consumer-products'
 ];
 

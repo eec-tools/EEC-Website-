@@ -5,7 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import { INDUSTRIES, contactHref } from "@/constants/siteContent";
 
-// Industry Expertise (the page keeps its /categories URL). Six categories with the existing photographs.
+// Industry Expertise (the page keeps its /categories URL). Five categories with the existing photographs.
 export default function Categories() {
   const c = INDUSTRIES;
   return (
@@ -16,9 +16,9 @@ export default function Categories() {
 
       <section className="bg-white py-16 lg:py-24" aria-label="Industries">
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
-          <ul className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="flex flex-wrap justify-center gap-8">
             {c.items.map((item, i) => (
-              <li key={item.slug} id={item.slug} className="group flex scroll-mt-32 flex-col overflow-hidden border border-[#DFE5DA] bg-white" data-testid={`category-item-${item.slug}`}>
+              <li key={item.slug} id={item.slug} className="group flex w-full scroll-mt-32 flex-col overflow-hidden sm:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.34rem)] border border-[#DFE5DA] bg-white" data-testid={`category-item-${item.slug}`}>
                 <Link href={`/categories/${item.slug}`} className="relative block aspect-[4/3] overflow-hidden bg-[#F3F5EF]" tabIndex={-1} aria-hidden="true">
                   <Image src={item.image} alt="" fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
                 </Link>
