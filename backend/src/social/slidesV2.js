@@ -1,8 +1,11 @@
-// The human post layouts (November 2026), designed with the core team: cream background, olive and
-// yellow accents, the EEC emblem with the company name, big plain-language headlines.
+// The human post layouts (November 2026), restyled to the EEC Marketing Brain (December 2026):
+// only the six brand colours, in four themes that rotate per channel; Newsreader headlines with an
+// italic accent line, IBM Plex Mono for small labels and sources, Outfit for body text and numbers;
+// the EEC emblem (cut from the master logo, never recoloured) placed inside the layout; no DM
+// button; "Created using AI" on every generated photo.
 //
-// Every post follows five beats: the mistake the reader recognises, what it cost them, why it
-// happens (explained simply), the exact fix, and a reason to save the post or send a keyword.
+// Every post follows the beats: the mistake the reader recognises, what it cost them, why it
+// happens (explained simply), the exact fix, and a plain takeaway.
 //
 // Carousel slides
 //   photo_cover      { kicker (a question to the reader), title, photo, cta? }          photo full-bleed
@@ -11,33 +14,76 @@
 //   check            { step ("1 of 5"), name, icon?, title (the pain), body (why, in plain words),
 //                      table? [{label, value}] | big? {value, caption} | swatches? [{color, label, note}] | good/bad?,
 //                      ask_label?, ask }
-//   saver            { kicker?, title, items, offer?, keyword? }
+//   saver            { kicker?, title, items }                                           plain takeaway
 // Single images
-//   mistake          { kicker, title, accent?, got_label?, got [..], why?, ask_label?, items [..], keyword?, photo? }
-//   ready            { kicker, title, accent?, intro?, items [..], keyword?, photo? }
-//   update           { badge, title, value (the date or number), meaning, source?, keyword? }
-//   quotes           { kicker, title, accent?, columns [a, b]?, rows [{label}], close, keyword? }
-//   goodbad          { kicker, title, accent?, good {title, text}, bad {title, text}, intro?, items?, keyword?, photo? }
-// Any slide: audience pill ("For buyers" / "For suppliers") comes from the post.
+//   mistake          { kicker, title, accent?, got_label?, got [..], why?, ask_label?, items [..], photo? }
+//   ready            { kicker, title, accent?, intro?, items [..], photo? }
+//   update           { badge, title, value (the date or number), meaning, source? }
+//   quotes           { kicker, title, accent?, columns [a, b]?, rows [{label}], close }
+//   goodbad          { kicker, title, accent?, good {title, text}, bad {title, text}, intro?, items?, photo? }
+// Any slide: audience pill ("For buyers") comes from the post; theme (see THEMES) is set by the
+// server when the post is saved, so each post looks different from the channel's previous one.
+// Older slides may still carry keyword and offer: they are no longer drawn.
 
 const fs = require("fs");
 const path = require("path");
 
 const W = 1080;
 const H = 1350;
-const C = {
-  bg: "#F7F3E6",
-  ink: "#1B2547",
-  sub: "#4A5068",
-  dark: "#465C1E",
-  soft: "#E4E9CF",
-  acc: "#F2C230",
-  line: "#E3DCC6",
-  badge: "#DCE5C1",
-  bad: "#B5532E",
-  badSoft: "#F1E3DA",
-  white: "#FFFFFF",
+// The six EEC brand colours. Nothing else is used (tints are these colours with transparency).
+const BRAND = {
+  deepInk: "#102C2B",
+  emeraldTeal: "#087F68",
+  globalBlue: "#2D6CDF",
+  freshLime: "#A5D65C",
+  softMist: "#F3F5EF",
+  mutedGold: "#C8A04A",
 };
+const tint = (hex, a) => `rgba(${parseInt(hex.slice(1, 3), 16)},${parseInt(hex.slice(3, 5), 16)},${parseInt(hex.slice(5, 7), 16)},${a})`;
+// Roles: bg page; ink main text; sub second text; accent kicker, accent line, steps and big numbers;
+// dark the strong boxes, with white as their text and label as their small labels; acc buttons and
+// highlights, with ink text on them (accInk); soft / badSoft the good and bad panels; badge number
+// and icon circles; bad the cross circles (badGlyph inside) and badText for "wrong" labels; line rules.
+// logo: where the emblem sits ("top" header, or "bottom" brand strip).
+const B = BRAND;
+const THEMES = {
+  mist: {
+    name: "Light on Soft Mist",
+    bg: B.softMist, ink: B.deepInk, sub: tint(B.deepInk, 0.74), accent: B.emeraldTeal, dark: B.deepInk, white: B.softMist, label: B.freshLime,
+    acc: B.freshLime, accInk: B.deepInk, soft: tint(B.emeraldTeal, 0.1), badSoft: tint(B.mutedGold, 0.18), badge: tint(B.freshLime, 0.42), badgeInk: B.deepInk,
+    bad: B.mutedGold, badGlyph: B.deepInk, badText: B.deepInk, okMark: B.emeraldTeal, okGlyph: B.softMist, line: tint(B.deepInk, 0.14), panel: B.softMist, logo: "top",
+  },
+  ink: {
+    name: "Dark on Deep Ink",
+    bg: B.deepInk, ink: B.softMist, sub: tint(B.softMist, 0.78), accent: B.freshLime, dark: B.softMist, white: B.deepInk, label: B.emeraldTeal,
+    acc: B.freshLime, accInk: B.deepInk, soft: tint(B.softMist, 0.08), badSoft: tint(B.mutedGold, 0.16), badge: tint(B.freshLime, 0.22), badgeInk: B.freshLime,
+    bad: B.mutedGold, badGlyph: B.deepInk, badText: B.mutedGold, okMark: B.freshLime, okGlyph: B.deepInk, line: tint(B.softMist, 0.18), panel: B.deepInk, logo: "bottom",
+  },
+  blue: {
+    name: "Blue-led on Soft Mist",
+    bg: B.softMist, ink: B.deepInk, sub: tint(B.deepInk, 0.74), accent: B.globalBlue, dark: B.globalBlue, white: B.softMist, label: tint(B.softMist, 0.86),
+    acc: B.freshLime, accInk: B.deepInk, soft: tint(B.globalBlue, 0.09), badSoft: tint(B.mutedGold, 0.18), badge: tint(B.globalBlue, 0.14), badgeInk: B.globalBlue,
+    bad: B.mutedGold, badGlyph: B.deepInk, badText: B.deepInk, okMark: B.globalBlue, okGlyph: B.softMist, line: tint(B.deepInk, 0.14), panel: B.softMist, logo: "bottom",
+  },
+  teal: {
+    name: "Teal-led on Soft Mist",
+    bg: B.softMist, ink: B.deepInk, sub: tint(B.deepInk, 0.74), accent: B.emeraldTeal, dark: B.emeraldTeal, white: B.softMist, label: tint(B.softMist, 0.86),
+    acc: B.mutedGold, accInk: B.deepInk, soft: tint(B.emeraldTeal, 0.1), badSoft: tint(B.mutedGold, 0.18), badge: tint(B.emeraldTeal, 0.14), badgeInk: B.emeraldTeal,
+    bad: B.mutedGold, badGlyph: B.deepInk, badText: B.deepInk, okMark: B.emeraldTeal, okGlyph: B.softMist, line: tint(B.deepInk, 0.14), panel: B.softMist, logo: "top",
+  },
+};
+const THEME_KEYS = Object.keys(THEMES);
+const DEFAULT_THEME = "mist";
+// The next theme after the channel's previous one, so two posts in a row never look the same.
+function nextTheme(previous) {
+  const i = THEME_KEYS.indexOf(previous);
+  return THEME_KEYS[(i + 1) % THEME_KEYS.length];
+}
+const themeOf = (slides) => ((slides || []).find((x) => x && THEMES[x.theme]) || {}).theme || null;
+// The palette in use. tree() sets it for each slide before the layout is built (synchronously).
+let C = THEMES[DEFAULT_THEME];
+const SERIF = "Newsreader";
+const MONO = "IBM Plex Mono";
 const TYPES = ["photo_cover", "statement_cover", "why", "check", "saver", "mistake", "ready", "update", "quotes", "goodbad"];
 const SINGLE = ["mistake", "ready", "update", "quotes", "goodbad"];
 
@@ -72,7 +118,14 @@ let fonts = null;
 function loadFonts() {
   if (fonts) return fonts;
   const dir = path.join(__dirname, "assets");
-  fonts = [400, 500, 600, 700, 800].map((w) => ({ name: "Outfit", data: fs.readFileSync(path.join(dir, `outfit-latin-${w}-normal.woff`)), weight: w, style: "normal" }));
+  const font = (name, file, weight, style = "normal") => ({ name, data: fs.readFileSync(path.join(dir, file)), weight, style });
+  fonts = [
+    ...[400, 500, 600, 700, 800].map((w) => font("Outfit", `outfit-latin-${w}-normal.woff`, w)),
+    font(SERIF, "newsreader-latin-500-normal.woff", 500),
+    font(SERIF, "newsreader-latin-400-italic.woff", 400, "italic"),
+    font(SERIF, "newsreader-latin-500-italic.woff", 500, "italic"),
+    font(MONO, "ibm-plex-mono-latin-400-normal.woff", 400),
+  ];
   return fonts;
 }
 
@@ -88,41 +141,69 @@ function sizeFor(text, steps) {
 }
 
 // ---------- parts ----------
-function lockup({ onPhoto = false } = {}) {
+// The emblem with the company name. It always sits inside the layout (the header, or a brand strip
+// at the foot of the page), never as a floating white badge. On a dark page the strip is Soft Mist,
+// so the emblem keeps its own colours.
+function lockup({ ink = C.ink, line = C.line, size = 76 } = {}) {
   return h(
     "div",
-    { alignItems: "center", ...(onPhoto ? { backgroundColor: "rgba(255,255,255,0.94)", borderRadius: 60, padding: "12px 28px 12px 16px" } : {}) },
-    img(emblemUri(), 76, 72),
+    { alignItems: "center" },
+    img(emblemUri(), size, size),
     h(
       "div",
-      { flexDirection: "column", marginLeft: 16, paddingLeft: 16, borderLeft: onPhoto ? "none" : `2px solid ${C.line}`, fontSize: 25, fontWeight: 700, color: C.ink, lineHeight: 1.15 },
+      { flexDirection: "column", marginLeft: 16, paddingLeft: 16, borderLeft: `2px solid ${line}`, fontSize: 25, fontWeight: 700, color: ink, lineHeight: 1.15 },
       h("div", {}, "Élan Exports"),
       h("div", {}, "Consultancy")
     )
   );
 }
-const pill = (text) => h("div", { backgroundColor: C.dark, color: C.white, fontSize: 24, fontWeight: 800, letterSpacing: 3, textTransform: "uppercase", padding: "12px 22px", borderRadius: 40 }, text);
-const kicker = (text, style = {}) => (text ? h("div", { fontSize: 28, fontWeight: 800, letterSpacing: 3, textTransform: "uppercase", color: C.dark, ...style }, text) : null);
+// The foot of the page: the emblem when the theme puts it at the bottom, and the website.
+function brandStrip({ site = true, style = {} } = {}) {
+  const darkPage = C.bg === BRAND.deepInk;
+  const siteText = site ? h("div", { fontSize: 28, color: darkPage ? tint(BRAND.deepInk, 0.74) : C.sub }, "More at ", h("div", { fontWeight: 800, color: darkPage ? BRAND.deepInk : C.ink, marginLeft: 8 }, "eectrade.com")) : h("div", {});
+  if (C.logo !== "bottom") return site ? h("div", { marginTop: "auto", justifyContent: "flex-end", borderTop: `2px solid ${C.line}`, paddingTop: 28, ...style }, siteText) : null;
+  return h(
+    "div",
+    {
+      marginTop: "auto",
+      alignItems: "center",
+      justifyContent: "space-between",
+      ...(darkPage ? { backgroundColor: BRAND.softMist, borderRadius: 24, padding: "18px 28px" } : { borderTop: `2px solid ${C.line}`, paddingTop: 26 }),
+      ...style,
+    },
+    lockup(darkPage ? { ink: BRAND.deepInk, line: tint(BRAND.deepInk, 0.14), size: 68 } : { size: 68 }),
+    siteText
+  );
+}
+const pill = (text) => h("div", { backgroundColor: C.dark, color: C.white, fontFamily: MONO, fontSize: 22, fontWeight: 400, letterSpacing: 3, textTransform: "uppercase", padding: "12px 22px", borderRadius: 40 }, text);
+const kicker = (text, style = {}) => (text ? h("div", { fontFamily: MONO, fontSize: 26, fontWeight: 400, letterSpacing: 3, textTransform: "uppercase", color: C.accent, ...style }, text) : null);
+// Headlines in Newsreader 500; the accent line in Newsreader italic.
 function headline(title, accent, { big = [[30, 96], [50, 86], [80, 76], [999, 66]], style = {} } = {}) {
   const size = sizeFor(`${title || ""} ${accent || ""}`, big);
   return h(
     "div",
-    { flexDirection: "column", fontSize: size, fontWeight: 800, lineHeight: 1.04, letterSpacing: -2, color: C.ink, ...style },
+    { flexDirection: "column", fontFamily: SERIF, fontSize: size, fontWeight: 500, lineHeight: 1.06, letterSpacing: -1, color: C.ink, ...style },
     h("div", { flexDirection: "column" }, ...lines(title)),
-    accent ? h("div", { flexDirection: "column", color: C.dark }, ...lines(accent)) : null
+    accent ? h("div", { flexDirection: "column", color: C.accent, fontStyle: "italic" }, ...lines(accent)) : null
   );
 }
+// Small uppercase labels in IBM Plex Mono.
+const label = (text, style = {}) => h("div", { fontFamily: MONO, fontSize: 22, fontWeight: 400, letterSpacing: 3, textTransform: "uppercase", ...style }, text);
+// Every generated photo carries this label (EEC Marketing Brain, December 2026).
+const AI_LABEL = "Created using AI";
+const aiTag = (style = {}) =>
+  h("div", { position: "absolute", right: 18, bottom: 18, backgroundColor: tint(BRAND.deepInk, 0.78), color: BRAND.softMist, fontFamily: MONO, fontSize: 20, letterSpacing: 1, padding: "8px 14px", borderRadius: 10, ...style }, AI_LABEL);
 const subText = (text, style = {}) => (text ? h("div", { fontSize: sizeFor(text, [[90, 40], [160, 36], [999, 32]]), lineHeight: 1.3, color: C.sub, fontWeight: 500, ...style }, text) : null);
-function askBox(label, text, style = {}) {
+function askBox(boxLabel, text, style = {}) {
   if (!text) return null;
   return h(
     "div",
     { flexDirection: "column", backgroundColor: C.dark, color: C.white, borderRadius: 28, padding: "34px 42px", ...style },
-    h("div", { fontSize: 24, letterSpacing: 4, textTransform: "uppercase", fontWeight: 800, color: C.acc, marginBottom: 10 }, label || "Ask for"),
+    label(boxLabel || "Ask for", { color: C.label, marginBottom: 12 }),
     h("div", { fontSize: sizeFor(text, [[50, 42], [100, 38], [999, 34]]), lineHeight: 1.25, fontWeight: 600 }, text)
   );
 }
-function numbered(items, { size = 38, numBg = C.badge, numInk = C.dark } = {}) {
+function numbered(items, { size = 38, numBg = C.badge, numInk = C.badgeInk } = {}) {
   return h(
     "div",
     { flexDirection: "column", width: "100%", flexShrink: 1 },
@@ -140,7 +221,7 @@ function glyph(name, color, size) {
   return img(svgUri(GLYPH[name].replace("<path", '<path stroke-width="3"'), color), size, size);
 }
 function mark(ok, size = 54) {
-  return h("div", { width: size, height: size, borderRadius: size / 2, backgroundColor: ok ? C.dark : C.bad, alignItems: "center", justifyContent: "center", flexShrink: 0 }, glyph(ok ? "tick" : "cross", C.white, Math.round(size * 0.55)));
+  return h("div", { width: size, height: size, borderRadius: size / 2, backgroundColor: ok ? C.okMark : C.bad, alignItems: "center", justifyContent: "center", flexShrink: 0 }, glyph(ok ? "tick" : "cross", ok ? C.okGlyph : C.badGlyph, Math.round(size * 0.55)));
 }
 // "\n" in a title starts a new line where the writer wants it.
 const lines = (t) => String(t || "").split(/\n/).map((x) => h("div", {}, x.trim()));
@@ -155,24 +236,20 @@ function panels(good, bad, { text = true } = {}) {
     );
   return h("div", { width: "100%" }, panel(true, good), panel(false, bad));
 }
-function ctaRow(keyword) {
-  return h(
-    "div",
-    { marginTop: "auto", alignItems: "center", justifyContent: "space-between", borderTop: `2px solid ${C.line}`, paddingTop: 32 },
-    keyword ? h("div", { backgroundColor: C.acc, color: C.ink, fontSize: 40, fontWeight: 800, letterSpacing: 1, padding: "22px 46px", borderRadius: 60 }, `DM ${keyword}`) : h("div", {}),
-    h("div", { fontSize: 30, color: C.sub }, "More at ", h("div", { fontWeight: 800, color: C.ink, marginLeft: 8 }, "eectrade.com"))
-  );
+// The foot of a one-image card: no DM button (retired December 2026), only the brand strip.
+function ctaRow() {
+  return brandStrip({ style: { marginTop: "auto" } });
 }
 function dots(index, total) {
   return h(
     "div",
     { justifyContent: "center", marginTop: 30 },
-    ...Array.from({ length: total }, (_, k) => h("div", { width: k === index ? 34 : 12, height: 12, borderRadius: 6, backgroundColor: k === index ? C.dark : C.line, marginLeft: 5, marginRight: 5 }))
+    ...Array.from({ length: total }, (_, k) => h("div", { width: k === index ? 34 : 12, height: 12, borderRadius: 6, backgroundColor: k === index ? C.accent : C.line, marginLeft: 5, marginRight: 5 }))
   );
 }
 function photoBand(src, height, ctx) {
   const w = (ctx.w || W) - 168;
-  return src ? h("div", { width: "100%", height, borderRadius: 26, overflow: "hidden", marginTop: 34 }, img(src, w, height, { objectFit: "cover", width: w, height })) : null;
+  return src ? h("div", { width: "100%", height, borderRadius: 26, overflow: "hidden", marginTop: 34, position: "relative" }, img(src, w, height, { objectFit: "cover", width: w, height }), aiTag()) : null;
 }
 // The same words twice in a row read as a mistake: drop a default label the headline already says.
 const same = (a, b) => {
@@ -184,38 +261,53 @@ const same = (a, b) => {
 // ctx.w / ctx.h: the size the slide is laid out at (larger than 1080x1350 when the text is scaled
 // down to fit). ctx.measure: height follows the content, so the renderer can see whether it fits.
 function page(children, { index, total, audience, single, w = W, h: ht = H, measure }) {
-  const right = single || total <= 1 ? (audience ? pill(audience) : null) : h("div", { fontSize: 24, fontWeight: 700, color: C.sub, letterSpacing: 2 }, `${index + 1} / ${total}`);
+  const right = single || total <= 1 ? (audience ? pill(audience) : null) : h("div", { fontFamily: MONO, fontSize: 24, color: C.sub, letterSpacing: 2 }, `${index + 1} / ${total}`);
+  const top = C.logo !== "bottom";
   return h(
     "div",
     { width: w, ...(measure ? {} : { height: ht }), flexDirection: "column", backgroundColor: C.bg, fontFamily: "Outfit", color: C.ink, padding: "72px 84px 70px" },
-    h("div", { alignItems: "center", justifyContent: "space-between" }, lockup(), right),
+    h("div", { alignItems: "center", justifyContent: top ? "space-between" : "flex-end", minHeight: 76 }, top ? lockup() : null, right),
     h("div", { flexDirection: "column", flexGrow: measure ? 0 : 1, flexShrink: measure ? 0 : 1 }, ...children),
+    // Carousel pages: the brand strip sits above the dots when the theme puts the emblem at the bottom.
+    !single && !top ? brandStrip({ site: false, style: { marginTop: 28 } }) : null,
     !single && total > 1 ? dots(index, total) : null
   );
 }
 
 function photoCover(s, ctx) {
-  const shade = "linear-gradient(180deg, rgba(18,40,14,0.80) 0%, rgba(18,40,14,0.74) 30%, rgba(18,40,14,0) 62%)";
+  const shade = `linear-gradient(180deg, ${tint(BRAND.deepInk, 0.82)} 0%, ${tint(BRAND.deepInk, 0.74)} 30%, ${tint(BRAND.deepInk, 0)} 62%)`;
   const w = ctx.w || W;
   const ht = ctx.h || H;
   return h(
     "div",
-    { width: w, height: ht, position: "relative", backgroundColor: C.dark, fontFamily: "Outfit" },
+    { width: w, height: ht, position: "relative", backgroundColor: BRAND.deepInk, fontFamily: "Outfit" },
     ctx.photo ? img(ctx.photo, w, ht, { position: "absolute", left: 0, top: 0, objectFit: "cover", width: w, height: ht }) : null,
     h("div", { position: "absolute", left: 0, top: 0, width: w, height: ht, backgroundImage: shade }),
     h(
       "div",
-      { position: "absolute", left: 0, top: 0, width: w, height: ht, flexDirection: "column", padding: "72px 84px 76px" },
-      h("div", { alignItems: "center", justifyContent: "space-between" }, lockup({ onPhoto: true }), ctx.audience ? pill(ctx.audience) : null),
-      s.kicker ? h("div", { marginTop: 54 }, h("div", { backgroundColor: C.acc, color: C.ink, fontSize: 44, fontWeight: 800, letterSpacing: 1, textTransform: "uppercase", padding: "12px 24px" }, s.kicker)) : null,
-      h("div", { marginTop: 28, color: C.white, fontSize: sizeFor(`${s.title || ""} ${s.accent || ""}`, [[40, 96], [60, 88], [90, 76], [999, 66]]), fontWeight: 800, lineHeight: 1.02, letterSpacing: -2, maxWidth: w - 168, flexDirection: "column" }, ...lines(s.title), s.accent ? h("div", { flexDirection: "column", color: C.acc }, ...lines(s.accent)) : null),
-      h("div", { width: 120, height: 6, backgroundColor: C.acc, marginTop: 34, borderRadius: 3 }),
+      { position: "absolute", left: 0, top: 0, width: w, height: ht, flexDirection: "column", padding: "72px 84px 0" },
+      h("div", { alignItems: "center", justifyContent: "flex-end", minHeight: 60 }, ctx.audience ? pill(ctx.audience) : null),
+      s.kicker ? h("div", { marginTop: 40 }, h("div", { backgroundColor: C.acc, color: C.accInk, fontFamily: MONO, fontSize: 34, letterSpacing: 2, textTransform: "uppercase", padding: "12px 24px" }, s.kicker)) : null,
+      h(
+        "div",
+        { marginTop: 28, color: BRAND.softMist, fontFamily: SERIF, fontSize: sizeFor(`${s.title || ""} ${s.accent || ""}`, [[40, 96], [60, 88], [90, 76], [999, 66]]), fontWeight: 500, lineHeight: 1.04, letterSpacing: -1, maxWidth: w - 168, flexDirection: "column" },
+        ...lines(s.title),
+        s.accent ? h("div", { flexDirection: "column", color: BRAND.freshLime, fontStyle: "italic" }, ...lines(s.accent)) : null
+      ),
+      h("div", { width: 120, height: 6, backgroundColor: C.acc, marginTop: 34, borderRadius: 3 })
+    ),
+    ctx.photo ? aiTag({ right: 24, bottom: 172 }) : null,
+    // Brand strip across the foot of the photo: the emblem on Soft Mist, and the swipe prompt.
+    h(
+      "div",
+      { position: "absolute", left: 0, bottom: 0, width: w, height: 150, backgroundColor: BRAND.softMist, alignItems: "center", justifyContent: "space-between", padding: "0 84px" },
+      lockup({ ink: BRAND.deepInk, line: tint(BRAND.deepInk, 0.14), size: 80 }),
       ctx.total > 1
         ? h(
             "div",
-            { marginTop: "auto", alignItems: "center", color: C.white, fontSize: 28, fontWeight: 800, letterSpacing: 4, textTransform: "uppercase" },
-            h("div", { width: 76, height: 76, borderRadius: 38, backgroundColor: C.acc, color: C.ink, alignItems: "center", justifyContent: "center", fontSize: 38, marginRight: 16 }, glyph("arrow", C.ink, 38)),
-            s.cta || "Swipe"
+            { alignItems: "center", color: BRAND.deepInk, fontFamily: MONO, fontSize: 24, letterSpacing: 3, textTransform: "uppercase" },
+            s.cta || "Swipe",
+            h("div", { width: 68, height: 68, borderRadius: 34, backgroundColor: C.acc, alignItems: "center", justifyContent: "center", marginLeft: 16 }, glyph("arrow", C.accInk, 34))
           )
         : null
     )
@@ -230,8 +322,8 @@ function statementCover(s, ctx) {
       ctx.total > 1
         ? h(
             "div",
-            { marginTop: "auto", alignItems: "center", fontSize: 30, fontWeight: 800, letterSpacing: 4, textTransform: "uppercase", color: C.ink },
-            h("div", { width: 76, height: 76, borderRadius: 38, backgroundColor: C.acc, alignItems: "center", justifyContent: "center", fontSize: 38, marginRight: 18 }, glyph("arrow", C.ink, 38)),
+            { marginTop: "auto", alignItems: "center", fontFamily: MONO, fontSize: 26, letterSpacing: 3, textTransform: "uppercase", color: C.ink },
+            h("div", { width: 76, height: 76, borderRadius: 38, backgroundColor: C.acc, alignItems: "center", justifyContent: "center", fontSize: 38, marginRight: 18 }, glyph("arrow", C.accInk, 38)),
             s.cta || "Swipe"
           )
         : null,
@@ -265,7 +357,7 @@ function visual(s) {
     return h(
       "div",
       { alignItems: "flex-end", marginTop: 20 },
-      h("div", { fontSize: sizeFor(s.big.value, [[4, 230], [7, 180], [999, 130]]), fontWeight: 800, letterSpacing: -8, color: C.dark, lineHeight: 1 }, s.big.value),
+      h("div", { fontSize: sizeFor(s.big.value, [[4, 230], [7, 180], [999, 130]]), fontWeight: 800, letterSpacing: -8, color: C.accent, lineHeight: 1 }, s.big.value),
       s.big.caption ? h("div", { fontSize: 34, color: C.sub, fontWeight: 500, marginLeft: 24, marginBottom: 24, maxWidth: 360, lineHeight: 1.2 }, s.big.caption) : null
     );
   if (Array.isArray(s.swatches) && s.swatches.length)
@@ -300,7 +392,7 @@ function visual(s) {
               ? h(
                   "div",
                   { flexDirection: "column", marginLeft: 22, flexShrink: 1 },
-                  h("div", { fontSize: 24, fontWeight: 800, letterSpacing: 3, textTransform: "uppercase", color: ok ? C.dark : C.bad }, p.title),
+                  label(p.title, { color: ok ? C.accent : C.badText }),
                   h("div", { marginTop: 6, lineHeight: 1.25 }, p.text)
                 )
               : h("div", { marginLeft: 22, flexShrink: 1 }, p.text || p.title || "")
@@ -311,7 +403,7 @@ function visual(s) {
 }
 
 function check(s, ctx) {
-  const icon = ICONS[s.icon] ? svgUri(ICONS[s.icon], C.dark) : null;
+  const icon = ICONS[s.icon] ? svgUri(ICONS[s.icon], C.badgeInk) : null;
   return page(
     [
       h(
@@ -321,11 +413,11 @@ function check(s, ctx) {
         h(
           "div",
           { flexDirection: "column" },
-          s.step ? h("div", { fontSize: 28, fontWeight: 800, letterSpacing: 3, textTransform: "uppercase", color: C.dark }, `Check ${s.step}`) : null,
-          s.name ? h("div", { fontSize: 46, fontWeight: 700, color: C.dark, lineHeight: 1.1 }, s.name) : null
+          s.step ? label(`Check ${s.step}`, { fontSize: 24, color: C.accent }) : null,
+          s.name ? h("div", { fontSize: 46, fontWeight: 700, color: C.accent, lineHeight: 1.1 }, s.name) : null
         )
       ),
-      h("div", { marginTop: 40, fontSize: sizeFor(s.title, [[28, 84], [45, 74], [999, 64]]), fontWeight: 800, lineHeight: 1.02, letterSpacing: -2, color: C.ink, flexDirection: "column" }, ...lines(s.title)),
+      h("div", { marginTop: 40, fontFamily: SERIF, fontSize: sizeFor(s.title, [[28, 84], [45, 74], [999, 64]]), fontWeight: 500, lineHeight: 1.06, letterSpacing: -1, color: C.ink, flexDirection: "column" }, ...lines(s.title)),
       subText(s.body, { marginTop: 22 }),
       visual(s),
       askBox(s.ask_label || "Ask for", s.ask, { marginTop: "auto" }),
@@ -337,24 +429,21 @@ function check(s, ctx) {
 function saver(s, ctx) {
   return page(
     [
-      kicker(s.kicker || (/^save this/i.test(s.title || "") ? null : "Save this for your next order"), { marginTop: 100 }),
+      kicker(s.kicker || (/^(save this|the takeaway)/i.test(s.title || "") ? null : "The takeaway"), { marginTop: 100 }),
       h(
         "div",
         { flexDirection: "column", marginTop: 36, backgroundColor: C.dark, borderRadius: 32, padding: "52px 50px", color: C.white },
-        h("div", { fontSize: sizeFor(s.title, [[30, 62], [60, 54], [999, 46]]), fontWeight: 800, lineHeight: 1.15 }, s.title || ""),
+        h("div", { fontFamily: SERIF, fontSize: sizeFor(s.title, [[30, 62], [60, 54], [999, 46]]), fontWeight: 500, lineHeight: 1.15 }, s.title || ""),
         h(
           "div",
           { flexDirection: "column", marginTop: 20 },
-          ...(s.items || []).slice(0, 5).map((t, i) => h("div", { fontSize: sizeFor(t, [[30, 44], [60, 38], [999, 34]]), lineHeight: 1.55, fontWeight: 600 }, h("div", { color: C.acc, marginRight: 18 }, String(i + 1)), h("div", { flexShrink: 1 }, t)))
+          ...(s.items || []).slice(0, 5).map((t, i) => h("div", { fontSize: sizeFor(t, [[30, 44], [60, 38], [999, 34]]), lineHeight: 1.55, fontWeight: 600 }, h("div", { color: C.label, marginRight: 18 }, String(i + 1)), h("div", { flexShrink: 1 }, t)))
         )
       ),
-      h(
-        "div",
-        { marginTop: "auto", flexDirection: "column", alignItems: "center" },
-        s.offer ? h("div", { fontSize: 36, color: C.sub, fontWeight: 500, marginBottom: 22 }, s.offer) : null,
-        s.keyword ? h("div", { backgroundColor: C.acc, color: C.ink, fontSize: 48, fontWeight: 800, letterSpacing: 1, padding: "28px 70px", borderRadius: 60 }, `DM ${s.keyword}`) : null,
-        h("div", { fontSize: 30, color: C.sub, marginTop: 22 }, "More at ", h("div", { fontWeight: 800, color: C.ink, marginLeft: 8 }, "eectrade.com"))
-      ),
+      // A plain takeaway: no DM button, keyword or offer (EEC Marketing Brain, December 2026).
+      C.logo === "bottom"
+        ? null
+        : h("div", { marginTop: "auto", justifyContent: "center" }, h("div", { fontSize: 30, color: C.sub }, "More at ", h("div", { fontWeight: 800, color: C.ink, marginLeft: 8 }, "eectrade.com"))),
     ],
     ctx
   );
@@ -370,7 +459,7 @@ function mistake(s, ctx) {
         ? h(
             "div",
             { flexDirection: "column", marginTop: 30, backgroundColor: C.badSoft, borderRadius: 26, padding: "26px 34px" },
-            h("div", { fontSize: 24, fontWeight: 800, letterSpacing: 3, color: C.bad, textTransform: "uppercase" }, s.got_label || "What you got"),
+            label(s.got_label || "What you got", { color: C.badText }),
             ...s.got.slice(0, ctx.photo ? 2 : 3).map((t) => h("div", { alignItems: "center", padding: "8px 0", fontSize: 36, fontWeight: 600 }, mark(false, 48), h("div", { marginLeft: 20, flexShrink: 1 }, t)))
           )
         : null,
@@ -379,11 +468,11 @@ function mistake(s, ctx) {
         ? h(
             "div",
             { flexDirection: "column", marginTop: 22, backgroundColor: C.dark, borderRadius: 26, padding: "28px 34px", color: C.white },
-            h("div", { fontSize: 24, fontWeight: 800, letterSpacing: 3, color: C.acc, textTransform: "uppercase" }, s.ask_label || "Do this instead"),
+            label(s.ask_label || "Do this instead", { color: C.label }),
             ...s.items.slice(0, 3).map((t, i) => h("div", { fontSize: 36, fontWeight: 600, lineHeight: 1.5 }, h("div", { marginRight: 14 }, String(i + 1)), h("div", { flexShrink: 1 }, t)))
           )
         : null,
-      ctaRow(s.keyword),
+      ctaRow(),
     ],
     { ...ctx, single: true }
   );
@@ -397,7 +486,7 @@ function ready(s, ctx) {
       ctx.photo ? photoBand(ctx.photo, 340, ctx) : null,
       subText(s.intro, { marginTop: 40 }),
       h("div", { marginTop: 14 }, numbered((s.items || []).slice(0, ctx.photo ? 3 : 4))),
-      ctaRow(s.keyword),
+      ctaRow(),
     ],
     { ...ctx, single: true }
   );
@@ -406,12 +495,12 @@ function ready(s, ctx) {
 function update(s, ctx) {
   return page(
     [
-      h("div", { marginTop: 70 }, h("div", { backgroundColor: C.acc, color: C.ink, fontSize: 26, fontWeight: 800, letterSpacing: 3, textTransform: "uppercase", padding: "12px 24px", borderRadius: 12 }, s.badge || "Official update")),
-      h("div", { marginTop: 34, fontSize: sizeFor(s.title, [[40, 88], [70, 76], [999, 64]]), fontWeight: 800, lineHeight: 1.04, letterSpacing: -2 }, s.title || ""),
-      s.value ? h("div", { fontSize: sizeFor(s.value, [[7, 200], [10, 160], [999, 120]]), fontWeight: 800, letterSpacing: -8, lineHeight: 1, color: C.dark, marginTop: 6 }, s.value) : null,
+      h("div", { marginTop: 70 }, h("div", { backgroundColor: C.acc, color: C.accInk, fontFamily: MONO, fontSize: 24, letterSpacing: 3, textTransform: "uppercase", padding: "12px 24px", borderRadius: 12 }, s.badge || "Official update")),
+      h("div", { marginTop: 34, fontFamily: SERIF, fontSize: sizeFor(s.title, [[40, 88], [70, 76], [999, 64]]), fontWeight: 500, lineHeight: 1.06, letterSpacing: -1 }, s.title || ""),
+      s.value ? h("div", { fontSize: sizeFor(s.value, [[7, 200], [10, 160], [999, 120]]), fontWeight: 800, letterSpacing: -8, lineHeight: 1, color: C.accent, marginTop: 6 }, s.value) : null,
       askBox("What it means for you", s.meaning, { marginTop: 40 }),
-      s.source ? h("div", { fontSize: 24, color: C.sub, marginTop: 22 }, `Source: ${s.source}`) : null,
-      ctaRow(s.keyword),
+      s.source ? h("div", { fontFamily: MONO, fontSize: 22, color: C.sub, marginTop: 22 }, `Source: ${s.source}`) : null,
+      ctaRow(),
     ],
     { ...ctx, single: true }
   );
@@ -421,18 +510,18 @@ function quotes(s, ctx) {
   const cols = (s.columns && s.columns.length === 2 ? s.columns : ["Quote A", "Quote B"]).slice(0, 2);
   const rows = (s.rows || []).slice(0, 4).map((r) => (typeof r === "string" ? r : r.label));
   const cell = (child, style = {}) => h("div", { width: 190, flexShrink: 0, justifyContent: "center", alignItems: "center", ...style }, child);
-  const q = h("div", { width: 52, height: 52, borderRadius: 26, backgroundColor: C.badSoft, color: C.bad, fontSize: 32, fontWeight: 800, alignItems: "center", justifyContent: "center" }, "?");
+  const q = h("div", { width: 52, height: 52, borderRadius: 26, backgroundColor: C.badSoft, color: C.badText, fontSize: 32, fontWeight: 800, alignItems: "center", justifyContent: "center" }, "?");
   return page(
     [
       kicker(s.kicker, { marginTop: 80 }),
       headline(s.title, s.accent, { big: [[40, 88], [70, 80], [999, 70]], style: { marginTop: 20 } }),
       h(
         "div",
-        { flexDirection: "column", marginTop: 48, backgroundColor: C.white, border: `2px solid ${C.line}`, borderRadius: 26, padding: "18px 30px" },
+        { flexDirection: "column", marginTop: 48, backgroundColor: C.panel, border: `2px solid ${C.line}`, borderRadius: 26, padding: "18px 30px" },
         h(
           "div",
           { alignItems: "center", padding: "14px 0" },
-          h("div", { flexGrow: 1, flexShrink: 1, fontSize: 26, fontWeight: 800, letterSpacing: 2, textTransform: "uppercase", color: C.sub }, "Ask both for"),
+          label("Ask both for", { flexGrow: 1, flexShrink: 1, color: C.sub }),
           ...cols.map((c) => cell(c, { fontSize: 30, fontWeight: 800, textAlign: "center" }))
         ),
         ...rows.map((r) =>
@@ -446,7 +535,7 @@ function quotes(s, ctx) {
         )
       ),
       s.close ? h("div", { marginTop: 34, fontSize: 38, lineHeight: 1.3, color: C.sub, fontWeight: 500 }, s.close) : null,
-      ctaRow(s.keyword),
+      ctaRow(),
     ],
     { ...ctx, single: true }
   );
@@ -461,7 +550,7 @@ function goodbad(s, ctx) {
       h("div", { marginTop: 44 }, panels(s.good, s.bad)),
       subText(s.intro, { marginTop: 40 }),
       (s.items || []).length ? h("div", { marginTop: 10 }, numbered(s.items.slice(0, ctx.photo ? 2 : 3), { size: 36 })) : null,
-      ctaRow(s.keyword),
+      ctaRow(),
     ],
     { ...ctx, single: true }
   );
@@ -470,7 +559,8 @@ function goodbad(s, ctx) {
 const RENDER = { photo_cover: photoCover, statement_cover: statementCover, why, check, saver, mistake, ready, update, quotes, goodbad };
 
 function tree(s, ctx) {
+  C = THEMES[ctx.theme] || THEMES[s.theme] || THEMES[DEFAULT_THEME];
   return RENDER[s.type](s, ctx);
 }
 
-module.exports = { TYPES, SINGLE, ICON_KEYS, tree, loadFonts, W, H, C };
+module.exports = { TYPES, SINGLE, ICON_KEYS, THEMES, THEME_KEYS, BRAND, AI_LABEL, nextTheme, themeOf, tree, loadFonts, W, H };

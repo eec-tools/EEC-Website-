@@ -6,10 +6,11 @@
 // hookMax: characters visible before "see more" / "more" on a phone.
 // tagCap: hard platform limit (Instagram allows 5 hashtags per post since December 2025).
 const CHANNEL_RULES = {
-  linkedin_shirali: { maxChars: 3000, softMax: 2000, tags: [3, 5], signOff: true, needsMedia: false, hookMax: 200 },
-  linkedin_company: { maxChars: 3000, softMax: 2000, tags: [3, 5], signOff: true, needsMedia: false, hookMax: 200 },
-  instagram: { maxChars: 2200, softMax: 1300, tags: [3, 5], tagCap: 5, signOff: false, needsMedia: true, hookMax: 125 },
-  facebook: { maxChars: 5000, softMax: 1000, tags: [1, 3], signOff: false, needsMedia: false, hookMax: 125 },
+// softMax (warning only) follows the EEC Marketing Brain, December 2026.
+  linkedin_shirali: { maxChars: 3000, softMax: 1300, tags: [3, 5], signOff: true, needsMedia: false, hookMax: 200 },
+  linkedin_company: { maxChars: 3000, softMax: 1300, tags: [3, 5], signOff: true, needsMedia: false, hookMax: 200 },
+  instagram: { maxChars: 2200, softMax: 600, tags: [3, 5], tagCap: 5, signOff: false, needsMedia: true, hookMax: 125 },
+  facebook: { maxChars: 5000, softMax: 600, tags: [1, 3], signOff: false, needsMedia: false, hookMax: 125 },
 };
 
 // Engagement bait: asking for a comment word, a tag, a like or a share to push reach.
@@ -18,22 +19,62 @@ const COMMENT_KEYWORD = /\b(?:[Cc]omment|[Tt]ype|[Dd]rop|[Rr]eply)\s+(?:with\s+)
 const BAIT = /\b(?:like|share|repost|tag)\s+(?:this|if\b|someone|a friend|a colleague|\d+|two|three)|\bagree\s*\?|\bcomment\s+below\b|\bdrop\s+an?\s+emoji\b/i;
 
 const SCORE_MIN = { stop: 8, useful: 8, true: 10, human: 8, ours: 9, clean: 10 };
-const SIGN_OFF = "EEC | Your India Sourcing Office";
+// Either sign-off is accepted (EEC Marketing Brain, December 2026). SIGN_OFF stays the default.
+const SIGN_OFFS = ["EEC | Your India Sourcing Office", "EEC | Trusted Trade Intelligence. Your Sourcing Partner in Asia."];
+const SIGN_OFF = SIGN_OFFS[0];
+const RETIRED_SIGN_OFF = /your global sourcing partner|your asia sourcing partner/gi;
 
 const CONTRACTION =
   /\b(?:\w+n['’]t|I['’](?:m|ve|ll|d)|(?:you|we|they|who|what|where|there|that|it|he|she|let|here|how)['’](?:re|ve|ll|d|s))\b/gi;
-const OUT_OF_SCOPE = /\b(furniture|timber|wooden decor|wood decor|pharmaceutical|pharma|medical devices?)\b/gi;
+const OUT_OF_SCOPE =
+  /\b(furniture|timber|wooden decor|wood decor|pharmaceutical|pharma|medical devices?|seafood|shrimps?|prawns?|fish|glucose syrup|canola|home decor|footwear|personal care|handicrafts?)\b/gi;
+// Calls to action and claims the EEC Marketing Brain does not allow (December 2026): no DM or
+// chat-app routes, no sales calls or free consultations, no commission claims, and the company
+// name always in full. EEC's contact route in posts is email or the website.
+const BANNED_PHRASES = [
+  [/\bDMs?\b|\bdm\s+(?:us|me)\b/g, "DM"],
+  [/\bmessage\s+us\b/gi, "message us"],
+  [/\binbox\s+us\b/gi, "inbox us"],
+  [/\bbook\s+a\s+call\b/gi, "book a call"],
+  [/\bfree\s+consultations?\b/gi, "free consultation"],
+  [/\bwhats\s?app\b/gi, "WhatsApp"],
+  [/\+?\s?65[\s-]*8678[\s-]*4216/g, "+65 8678 4216"],
+  [/\bcommission[- ]free\b/gi, "commission-free"],
+  [/\bno\s+commissions?\b/gi, "no commission"],
+  [/\bexclusively\s+fee[- ]based\b/gi, "exclusively fee-based"],
+  [/\bElan\s+Exports\b(?!\s+Consultancy)/gi, '"Elan Exports" without "Consultancy"'],
+];
 const BAD_LOCATION = /\b(mumbai[- ]based|india[- ]headquartered|singapore[- ]registered|headquartered in mumbai|headquartered in india)\b/gi;
 const ABSOLUTE = /\b(all (?:our |of our )?suppliers (?:are|hold|have)|fully certified suppliers|100% (?:verified|compliant|guaranteed))\b/gi;
 const GUARANTEE = /\bguarantee(?:d|s)?\b/gi;
 const { FORMAT_KEYS, FORMAT_SLIDES } = require("./formats");
 // Words that make a post read as advertising rather than a serious B2B note.
-const HYPE = /\b(game[- ]?changer|unlock|secret|hack|skyrocket|supercharge|revolutioni[sz]e|don't miss|must[- ]have|mind[- ]blowing|insane|crushing it|10x)\b/i;
-// Mathematical bold / sans-serif bold letters (no longer used for hooks).
+// "leading" counts only as an adjective ("a leading supplier"), not in "leading to" or "leading up to".
+const HYPE =
+  /\b(game[- ]?changer|unlock|secret|hack|skyrocket|supercharge|revolutioni[sz]e|revolutionary|don't miss|must[- ]have|mind[- ]blowing|insane|crushing it|10x|world[- ]class|best[- ]in[- ]class|leading(?!\s+(?:to|up)\b)|cutting[- ]edge|seamless(?:ly)?|unparalleled|one[- ]stop[- ]shop|unbeatable|risk[- ]free|hassle[- ]free|lowest\s+prices?|exclusive\s+access|verified\s+at\s+every\s+step|guaranteed\s+savings)\b/gi;
+// Mathematical bold / sans-serif bold letters. Allowed only on short heading lines.
 const UNICODE_BOLD = /[\u{1D400}-\u{1D7FF}]/u;
+const UNICODE_BOLD_DIGIT = /[\u{1D7CE}-\u{1D7FF}]/u;
+const BOLD_HEADING_MAX = 60;
+// The only emojis the brand allows (EEC Marketing Brain, December 2026). Variation selectors are ignored.
+const ALLOWED_EMOJI = ["\u2713", "\u{1F539}", "\u{1F4CA}", "\u{1F310}", "\u{1F4CC}", "\u{1F4C8}", "\u{1F4A1}", "\u26A0"];
+const EMOJI = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu;
 
 function hashtags(text) {
   return (text.match(/(^|\s)#[\p{L}\p{N}_]+/gu) || []).map((t) => t.trim());
+}
+
+// All words on the slides, for the checks that apply to text anywhere in the post.
+function slidesText(slides) {
+  const panel = (p) => (p ? [p.title, p.text, ...(p.items || [])] : []);
+  return (slides || [])
+    .flatMap((s) => [
+      s.kicker, s.title, s.accent, s.body, s.cta, ...(s.items || []), s.value, s.label, s.name, s.ask, s.ask_label, s.rule, s.rule_label, s.offer, s.keyword, s.why,
+      s.intro, s.close, s.badge, s.meaning, s.source, s.got_label, ...(s.got || []), ...(s.table || []).flatMap((r) => [r.label, r.value]), s.big && s.big.value,
+      s.big && s.big.caption, ...panel(s.good), ...panel(s.bad), ...(s.columns || []), ...(s.rows || []).flatMap((r) => [r.label, typeof r.a === "string" ? r.a : "", typeof r.b === "string" ? r.b : ""]),
+    ])
+    .filter(Boolean)
+    .join("\n");
 }
 
 function lintPost(post) {
@@ -56,8 +97,17 @@ function lintPost(post) {
 
   const loc = body.match(BAD_LOCATION);
   if (loc) add("error", "location", `EEC is Singapore-headquartered with an India procurement and operations team. Found: ${[...new Set(loc)].join(", ")}`);
-  const scope = body.match(OUT_OF_SCOPE);
+  const allText = `${body}\n${slidesText(post.slides)}`;
+  const scope = allText.match(OUT_OF_SCOPE);
   if (scope) add("error", "scope", `Outside EEC's categories (needs Shirali's confirmation first): ${[...new Set(scope.map((s) => s.toLowerCase()))].join(", ")}`);
+  const banned = BANNED_PHRASES.filter(([re]) => {
+    re.lastIndex = 0;
+    return re.test(allText);
+  }).map(([, label]) => label);
+  if (banned.length)
+    add("error", "banned_phrase", `Not used in EEC posts: ${banned.join(", ")}. Point readers to partners@eectrade.com or eectrade.com instead.`);
+  const retired = allText.match(RETIRED_SIGN_OFF);
+  if (retired) add("error", "retired_sign_off", `Retired sign-off "${retired[0]}". Use "${SIGN_OFFS[0]}" or "${SIGN_OFFS[1]}".`);
   const abs = body.match(ABSOLUTE);
   if (abs) add("error", "absolute_claim", `Absolute certification or verification language: ${[...new Set(abs)].join(", ")}`);
   if (GUARANTEE.test(body)) add("warn", "guarantee", "Mentions a guarantee. EEC never guarantees delivery, savings or results.");
@@ -72,22 +122,27 @@ function lintPost(post) {
     add("warn", "hook_length", `The opening line is ${[...firstLine].length} characters; only about ${rules.hookMax} show before "more" on a phone. Put the most useful point first and keep it shorter.`);
 
   if (COMMENT_KEYWORD.test(body))
-    add(post.channel === "instagram" ? "error" : "warn", "engagement_bait", 'Asks for a comment keyword ("Comment RICE"). Platforms treat this as engagement bait and may stop recommending the post. Ask people to message us or email instead.');
+    add(post.channel === "instagram" ? "error" : "warn", "engagement_bait", 'Asks for a comment keyword ("Comment RICE"). Platforms treat this as engagement bait and may stop recommending the post. Point readers to partners@eectrade.com or eectrade.com instead.');
   else if (BAIT.test(body)) add("warn", "engagement_bait", "Asks for likes, shares, tags or agreement. Ask a genuine question or give one clear next step instead.");
 
+  // Links are allowed on LinkedIn and Facebook (EEC Marketing Brain, December 2026). Instagram captions
+  // cannot be clicked, so a note only.
   const links = body.match(/https?:\/\/\S+/g) || [];
-  if (post.channel === "facebook" && links.length)
-    add("warn", "link_in_body", "Facebook is testing a limit of 2 link posts a month for Pages without Meta Verified. Write eectrade.com in the text instead of a full link.");
-  if (post.channel.startsWith("linkedin") && links.length)
-    add("warn", "link_in_body", "LinkedIn posts with links get less engagement. Give the full value in the post and end with a message or email call to action.");
+  if (post.channel === "instagram" && links.length)
+    add("warn", "link_in_body", "Links in Instagram captions cannot be clicked. Write eectrade.com in the text instead.");
 
-  if (rules.signOff && !body.includes(SIGN_OFF)) add("warn", "sign_off", `Missing the sign-off line "${SIGN_OFF}".`);
-  if (UNICODE_BOLD.test(body))
-    add("warn", "unicode_bold", "Bold Unicode letters look like advertising and screen readers cannot read them. Use a plain first line.");
-  const hype = body.match(HYPE);
-  if (hype) add("warn", "hype", `"${hype[0]}" reads as hype. Keep the tone serious and specific.`);
-  if (/!/.test(body.replace(/https?:\/\/\S+/g, ""))) add("warn", "exclamation", "No exclamation marks: keep the tone measured.");
-  if (/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(body)) add("warn", "emoji", "No emojis: keep the tone professional.");
+  if (rules.signOff && !SIGN_OFFS.some((so) => body.includes(so))) add("warn", "sign_off", `Missing a sign-off line: "${SIGN_OFFS[0]}" or "${SIGN_OFFS[1]}".`);
+  const boldLines = body.split("\n").filter((l) => UNICODE_BOLD.test(l));
+  const badBold = boldLines.filter((l) => [...l.trim()].length > BOLD_HEADING_MAX || UNICODE_BOLD_DIGIT.test(l) || /https?:\/\/|www\.|(^|\s)#\S/.test(l));
+  if (badBold.length)
+    add("warn", "unicode_bold", `Bold Unicode letters are only for short heading lines (up to about ${BOLD_HEADING_MAX} characters), never on figures, dates, links or hashtags.`);
+  const hype = [...new Set((body.match(HYPE) || []).map((h) => h.toLowerCase()))];
+  if (hype.length) add("warn", "hype", `${hype.map((h) => `"${h}"`).join(", ")} ${hype.length > 1 ? "read" : "reads"} as hype. Keep the tone serious and specific.`);
+  if (/!/.test(allText.replace(/https?:\/\/\S+/g, ""))) add("error", "exclamation", "No exclamation marks: keep the tone measured.");
+  let stripped = body.replace(/\uFE0F/g, "");
+  for (const e of ALLOWED_EMOJI) stripped = stripped.split(e).join("");
+  const otherEmoji = [...new Set(stripped.match(EMOJI) || [])];
+  if (otherEmoji.length) add("warn", "emoji", `Only these emojis are used: ${ALLOWED_EMOJI.join(" ")} (\u26A0\uFE0F). Found: ${otherEmoji.join(" ")}`);
   if (post.format && !FORMAT_KEYS.includes(post.format)) add("error", "format", `Unknown format "${post.format}".`);
 
   const imageCount = (post.slides || []).length || (post.media || []).length;
@@ -205,4 +260,4 @@ function ideaKey(topic) {
     .slice(0, 80);
 }
 
-module.exports = { lintPost, hasErrors, addUtm, ideaKey, hashtags, SCORE_MIN, CHANNEL_RULES, SIGN_OFF };
+module.exports = { lintPost, hasErrors, addUtm, ideaKey, hashtags, SCORE_MIN, CHANNEL_RULES, SIGN_OFF, SIGN_OFFS };

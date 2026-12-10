@@ -10,7 +10,7 @@ const { getSettings, audit } = require("./settings");
 const service = require("./service");
 const notify = require("./notify");
 const { mondayOf, addDays, localParts, cadenceSlots, zonedToUtc } = require("./time");
-const { FORMATS, FORMAT_KEYS, SEGMENTS, SEGMENT_KEYS, CURRENT_FORMATS } = require("./formats");
+const { FORMATS, FORMAT_KEYS, SEGMENTS, SEGMENT_KEYS, CURRENT_FORMATS, PILLARS } = require("./formats");
 const { ICON_KEYS } = require("./slidesV2");
 const learning = require("./learning");
 const competitorWatch = require("./competitorWatch");
@@ -41,9 +41,9 @@ const POST_SCHEMA = S.obj(
     kind: { type: "string", enum: ["text", "image", "carousel", "reel", "document"], description: "document = LinkedIn PDF carousel built from the slides (LinkedIn only, 3 to 12 pages)" },
     format: { type: "string", enum: CURRENT_FORMATS, description: "checks_carousel, mistake_carousel (carousel on Instagram/Facebook, document on LinkedIn) or a one-image format: mistake_card, ready_list, official_update, quote_compare, good_bad" },
     segment: { type: "string", enum: SEGMENT_KEYS, description: "The reader this post is written for" },
-    audience: { type: "string", enum: ["buyer", "supplier", "both"] },
+    audience: { type: "string", enum: ["buyer"], description: "Posts are for buyers only" },
     market: S.str("Target market, e.g. UK, EU, GCC"),
-    pillar: S.str("One of: Food and ingredients, Agricultural commodities, Seafood, Apparel, Home textiles (or a cross-category pillar named in the plan)"),
+    pillar: { type: "string", enum: PILLARS, description: "One of the five EEC pillars. The product goes in the topic, not the pillar." },
     series: S.str("Optional series name and number"),
     topic: S.str("One-line topic"),
     idea_key: S.str("Optional short stable key for the idea; posts with the same key on the same channel are rejected as repeats"),
@@ -77,9 +77,7 @@ const POST_SCHEMA = S.obj(
         ask: S.str("check (required): the exact words to put in an enquiry or say to the supplier (max 20 words)"),
         rule_label: S.str("why: label, default 'The rule'"),
         rule: S.str("why: the one rule that fixes it"),
-        items: S.arr(S.str(""), "saver, mistake, ready, goodbad: up to 5 short lines (max 10 words each)"),
-        offer: S.str("saver: what the keyword gets them, e.g. 'Get our 1-page towel checklist'"),
-        keyword: S.str("Saver and one-image posts: the DM keyword in capitals, e.g. TOWELS"),
+        items: S.arr(S.str(""), "saver (the plain takeaway, no DM keyword), mistake, ready, goodbad: up to 5 short lines (max 10 words each)"),
         got_label: S.str("mistake: default 'What you got'"),
         got: S.arr(S.str(""), "mistake: up to 3 things that went wrong"),
         why: S.str("mistake: why it happens, one line"),
@@ -92,7 +90,7 @@ const POST_SCHEMA = S.obj(
         rows: S.arr(S.obj({ label: S.str("") }, ["label"]), "quotes: the 3 or 4 numbers that differ"),
         close: S.str("quotes: what to do, e.g. 'Ask both for these 3 numbers. Then compare the price.'"),
       }),
-      "The slides. The server draws them in the team's design (cream, green, yellow, EEC emblem)."
+      "The slides. The server draws them in the EEC brand design (the six brand colours in four themes that rotate per channel, Newsreader headlines, the EEC emblem, 'Created using AI' on generated photos). There is no DM button or keyword."
     ),
     media: S.arr(S.str(""), "Public image or video URLs, only when not using slides (reels need an .mp4)"),
     alt: S.arr(S.str(""), "Alt text per image, same order as slides/media"),
@@ -287,6 +285,7 @@ async function getContext({ view = "plan" } = {}) {
       ["linkedin_company", "instagram", "facebook"].map((ch) => [ch, shown.filter((p) => p.channel === ch).slice(0, 12).map((p) => p.format || "not set")])
     ),
     segments: Object.fromEntries(Object.entries(SEGMENTS).map(([k, v]) => [k, v.label])),
+    pillars: PILLARS,
     segment_history: shown.filter((p) => p.channel === "linkedin_company").slice(0, 12).map((p) => p.segment || "not set"),
     competitor_posts: (await store.list("social_competitor_posts", { order: ["created_at", "desc"], limit: 12 }).catch(() => []))
       .filter((c) => c.why_it_works)
@@ -510,7 +509,7 @@ const TOOLS = {
     inputSchema: S.obj({
       post_id: S.str("A saved post"),
       slides: { type: "array", items: { type: "object" }, description: "Draft slides, same shape as in submit_batch (photo links are downloaded and kept)" },
-      audience: { type: "string", enum: ["buyer", "supplier", "both"] },
+      audience: { type: "string", enum: ["buyer"] },
     }),
     run: async ({ post_id, slides, audience }) => {
       const { renderSlideInfo } = require("./slides");

@@ -13,7 +13,7 @@ const NEW_TYPES = { photo_cover: "Photo cover", statement_cover: "Cover", why: "
 const NEW_FIELDS = [
   ["kicker", "Small line above the headline"],
   ["title", "Headline"],
-  ["accent", "Second headline line (green)"],
+  ["accent", "Second headline line (italic)"],
   ["body", "Explanation"],
   ["ask", "Ask for"],
   ["rule", "The rule"],
@@ -21,8 +21,6 @@ const NEW_FIELDS = [
   ["intro", "Line above the list"],
   ["meaning", "What it means for you"],
   ["close", "Closing line"],
-  ["offer", "What the keyword gets them"],
-  ["keyword", "DM keyword"],
 ];
 
 function NewSlideFields({ s, i, set, field }) {

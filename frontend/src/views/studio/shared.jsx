@@ -87,8 +87,13 @@ export const FORMATS = {
 export const SEGMENTS = {
   importer_distributor: "Importers and distributors",
   retail_chain: "Retail and supermarket chains",
-  small_store: "Small and independent stores",
   private_label: "Private-label brands and procurement",
+  food_manufacturer: "Food manufacturers buying ingredients",
+  brand: "Clothing and home textile brands",
+  hospitality_healthcare: "Hotels and hospital linen buyers",
+  institutional: "Government buyers, buying groups and trading companies",
+  // Retired December 2026; kept so earlier posts still show their reader.
+  small_store: "Small and independent stores",
   manufacturer: "Manufacturers and exporters",
 };
 

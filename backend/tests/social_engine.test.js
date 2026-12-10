@@ -79,6 +79,9 @@ async function fresh({ dryRun = false } = {}) {
   sentMail.length = 0;
   for (const [key, value] of seed.config) await store.insert("social_config", { key, value });
   await store.upsert("social_config", { key: "dry_run", value: dryRun });
+  // The scheduling tests below were written for a fixed test cadence (LinkedIn Mon, Wed, Fri 09:30;
+  // Instagram and Facebook Tue, Thu, Sat 18:30). They test the mechanics, not the live posting days.
+  await store.upsert("social_config", { key: "cadence", value: TEST_CADENCE });
   await store.upsert("social_config", {
     key: "buffer_channels",
     value: { linkedin_company: "ch_li", instagram: "ch_ig", facebook: "ch_fb", linkedin_shirali: "" },
@@ -91,6 +94,12 @@ async function fresh({ dryRun = false } = {}) {
     await store.insert("social_members", { email, name, role, active: true });
 }
 
+const TEST_CADENCE = {
+  linkedin_company: { days: ["mon", "wed", "fri"], time: "09:30", max_per_week: 3 },
+  instagram: { days: ["tue", "thu", "sat"], time: "18:30", max_per_week: 3 },
+  facebook: { days: ["tue", "thu", "sat"], time: "18:30", max_per_week: 3 },
+  linkedin_shirali: { days: [], time: "09:30", max_per_week: 0 },
+};
 const approver = { email: "shirali@eectrade.com", name: "Shirali", role: "approver" };
 const editor = { email: "harshp.eec@gmail.com", name: "Harsh", role: "editor" };
 const viewer = { email: "partners@eectrade.com", name: "Mohita", role: "viewer" };
@@ -98,8 +107,8 @@ const viewer = { email: "partners@eectrade.com", name: "Mohita", role: "viewer" 
 const goodScores = { stop: 9, useful: 9, true: 10, human: 9, ours: 9, clean: 10 };
 const src = [{ title: "IREF", url: "https://example.org/iref", date: "2026-10-20", claim: "prices" }];
 const liBody = (topic) =>
-  `𝗜𝗻𝗱𝗶𝗮'𝘀 ${topic} market is opening new options for buyers.\n\nCompare landed cost, specifications and supplier capability before you commit.\n\nAt EEC, we help buyers compare offers through our paid Supplier Background Check.\n\nDM "SPICE" or visit https://www.eectrade.com/services.\n\nEEC | Your India Sourcing Office\n\n#IndiaSourcing #Procurement #SupplyChain #FoodIngredients #InternationalTrade`;
-const igBody = `A clear specification makes Indian spice quotes comparable.\n\nSwipe for the four points to put in your next enquiry.\n\nMessage us SPICE and we will send the checklist.\n\neectrade.com\n\n#Sourcing #Procurement #Spices #SupplyChain #FoodIngredients`;
+  `𝗜𝗻𝗱𝗶𝗮'𝘀 ${topic} market is opening new options for buyers.\n\nCompare landed cost, specifications and supplier capability before you commit.\n\nAt EEC, we help buyers compare offers through our paid Supplier Background Check.\n\nEmail partners@eectrade.com or visit https://www.eectrade.com/services.\n\nEEC | Your India Sourcing Office\n\n#IndiaSourcing #Procurement #SupplyChain #FoodIngredients #InternationalTrade`;
+const igBody = `A clear specification makes Indian spice quotes comparable.\n\nSwipe for the four points to put in your next enquiry.\n\nEmail partners@eectrade.com for the checklist.\n\neectrade.com\n\n#Sourcing #Procurement #Spices #SupplyChain #FoodIngredients`;
 const slides = [
   { type: "statement_cover", kicker: "Buying spices?", title: "Two quotes. Same spice name.", accent: "Not the same spice.", cta: "2 checks that stop this" },
   { type: "check", step: "1 of 2", name: "Moisture", icon: "moisture", title: "Wet spice arrives mouldy.", body: "Dry spice keeps its colour at sea.", big: { value: "11%", caption: "moisture, at most" }, ask: "Moisture limit, tested before loading" },
@@ -446,8 +455,10 @@ test("lint: platform rules (hashtag cap, hook length, engagement bait, links)", 
   assert.ok(codes(ig("Short hook.\n\nComment RICE and we will send it.\n\n#A #B #C")).includes("error:engagement_bait"));
   assert.ok(!codes(ig("Short hook.\n\nMessage us RICE and we will send it.\n\n#A #B #C")).some((c) => c.endsWith("engagement_bait")));
   assert.ok(codes(ig(`${"x".repeat(130)}\n\n#A #B #C`)).includes("warn:hook_length"));
+  // Links are allowed on Facebook and LinkedIn; Instagram captions get a note because links cannot be clicked there.
   const fb = rules.lintPost({ channel: "facebook", kind: "text", body: "Hook.\n\nSee https://www.eectrade.com/services\n\n#Sourcing" });
-  assert.ok(codes(fb).includes("warn:link_in_body"));
+  assert.ok(!codes(fb).includes("warn:link_in_body"));
+  assert.ok(codes(ig("Short hook.\n\nSee https://www.eectrade.com/services\n\n#A #B #C")).includes("warn:link_in_body"));
   const li = rules.lintPost({ channel: "linkedin_company", kind: "text", body: "Hook.\n\nAgree?\n\nEEC | Your India Sourcing Office\n\n#A #B #C" });
   assert.ok(codes(li).includes("warn:engagement_bait"));
 });
@@ -664,7 +675,7 @@ test("LinkedIn document posts: PDF built from the slides and sent as a document"
       { type: "cover", title: "Five details that make spice quotes comparable" },
       { type: "compare", title: "What FOB includes and landed cost adds", columns: ["FOB", "Landed"], rows: [{ label: "Product cost", a: true, b: true }, { label: "Ocean freight", a: false, b: true }] },
       { type: "question", title: "Can a small store order a mixed container?", body: "Often, yes. Ask each supplier for minimum orders per product." },
-      { type: "cta", title: "Sourcing spices from India?", cta: "Message us SPICE" },
+      { type: "cta", title: "Sourcing spices from India?", cta: "Email partners@eectrade.com" },
     ],
     scores: goodScores,
   };
@@ -694,8 +705,47 @@ test("LinkedIn document posts: PDF built from the slides and sent as a document"
 });
 
 test("tone checks: bold Unicode, hype, exclamation marks", () => {
-  const codes = rules.lintPost({ channel: "linkedin_company", kind: "text", body: liBody("spice").replace("before you commit.", "before you commit. Unlock savings now!") }).map((l) => l.code);
-  for (const c of ["unicode_bold", "hype", "exclamation"]) assert.ok(codes.includes(c), c);
+  const lint = (body) => rules.lintPost({ channel: "linkedin_company", kind: "text", body });
+  const codes = lint(liBody("spice").replace("before you commit.", "before you commit. Unlock savings now!")).map((l) => `${l.level}:${l.code}`);
+  for (const c of ["warn:hype", "error:exclamation"]) assert.ok(codes.includes(c), c);
+  // Bold Unicode is fine on a short heading line, not in a long line or on figures.
+  assert.ok(!codes.includes("warn:unicode_bold"), "a short bold heading line is allowed");
+  const longBold = liBody("spice").replace("Compare landed cost", "𝗖𝗼𝗺𝗽𝗮𝗿𝗲 𝗹𝗮𝗻𝗱𝗲𝗱 𝗰𝗼𝘀𝘁");
+  assert.ok(lint(longBold).some((l) => l.code === "unicode_bold"), "bold in a long line warns");
+  assert.ok(lint(liBody("spice").replace("market is", "market is 𝟭𝟮%")).some((l) => l.code === "unicode_bold"), "bold figures warn");
+  // Only the brand's emojis.
+  assert.ok(!lint(liBody("spice").replace("before you commit.", "before you commit. 📈 ⚠️ ✓")).some((l) => l.code === "emoji"));
+  assert.ok(lint(liBody("spice").replace("before you commit.", "before you commit. 🚀")).some((l) => l.code === "emoji"));
+  // More hype words; "leading to" is ordinary English.
+  assert.ok(lint(liBody("spice").replace("before you commit.", "A world-class, one-stop shop.")).some((l) => l.code === "hype"));
+  assert.ok(!lint(liBody("spice").replace("before you commit.", "Delays are leading to higher costs.")).some((l) => l.code === "hype"));
+});
+
+test("EEC Marketing Brain checks (Dec 2026): out of scope, banned calls to action, sign-offs, lengths", () => {
+  const lint = (body, channel = "linkedin_company") => rules.lintPost({ channel, kind: "text", body, scores: goodScores });
+  const errs = (l) => l.filter((x) => x.level === "error").map((x) => x.code);
+  const end = "\n\nEEC | Your India Sourcing Office\n\n#Procurement #SupplyChain #Sourcing";
+  // How to check it is done, point 1: seafood, "DM us" and the retired sign-off are blocked.
+  assert.ok(errs(lint(`Buying seafood from India?${end}`)).includes("scope"));
+  assert.ok(errs(lint(`Want the list? DM us.${end}`)).includes("banned_phrase"));
+  assert.ok(errs(lint("Plain post.\n\nEEC | Your Global Sourcing Partner\n\n#Procurement #SupplyChain #Sourcing")).includes("retired_sign_off"));
+  assert.ok(errs(lint("Plain post.\n\nEEC | Your Asia Sourcing Partner\n\n#Procurement #SupplyChain #Sourcing")).includes("retired_sign_off"));
+  // Point 2: a LinkedIn draft with a website link and the new sign-off passes without warnings.
+  const ok = lint("Read the guide at https://www.eectrade.com/guides\n\nEEC | Trusted Trade Intelligence. Your Sourcing Partner in Asia.\n\n#Procurement #SupplyChain #Sourcing");
+  assert.deepEqual(ok, [], JSON.stringify(ok));
+  // The other out-of-scope products and banned phrases.
+  for (const w of ["shrimp", "prawns", "fish", "glucose syrup", "canola", "home decor", "footwear", "personal care", "handicrafts"])
+    assert.ok(errs(lint(`About ${w} sourcing.${end}`)).includes("scope"), w);
+  for (const w of ["Message us RICE.", "Inbox us.", "Book a call today.", "Free consultation.", "Chat on WhatsApp.", "Call +65 8678 4216.", "We are commission-free.", "No commission.", "We are exclusively fee-based.", "Elan Exports can help."])
+    assert.ok(errs(lint(`${w}${end}`)).includes("banned_phrase"), w);
+  assert.ok(!errs(lint(`Elan Exports Consultancy can help.${end}`)).includes("banned_phrase"));
+  assert.ok(!errs(lint(`Prices rose 12% in the DMCC zone.${end}`)).includes("banned_phrase"), "DMCC is not DM");
+  // A DM keyword on a slide is caught too.
+  const withSlide = rules.lintPost({ channel: "instagram", kind: "image", body: "Short hook.\n\n#A #B #C", slides: [{ type: "mistake", title: "t", keyword: "RICE", items: ["DM RICE for the list"] }], alt: ["a"] });
+  assert.ok(errs(withSlide).includes("banned_phrase"));
+  // New length targets (warnings only).
+  assert.ok(lint(`${"Word ".repeat(270)}${end}`).some((l) => l.code === "long" && l.level === "warn"), "LinkedIn over 1300");
+  assert.ok(lint(`${"Word ".repeat(125)}\n\n#A`, "facebook").some((l) => l.code === "long"), "Facebook over 600");
 });
 
 test("competitors, enquiries, engagers and the run log", async () => {
@@ -1129,7 +1179,7 @@ test("preview_post shows the slides as images and says when text had to shrink",
 
   const long = "Fabric fibre content and weight in grams per square metre, with an allowed range checked on bulk";
   const crowded = await rpcRaw("preview_post", {
-    slides: [{ type: "ready", kicker: "Selling T-shirts to Europe?", title: "You sent your price.\nThe buyer never replied.\nThey needed details.", accent: "Send these with every price.", intro: "Have these ready:", items: [long, long, long, long, long], keyword: "TSHIRTS" }],
+    slides: [{ type: "ready", kicker: "Selling T-shirts to Europe?", title: "You sent your price.\nThe buyer never replied.\nThey needed the details\nbefore they could order.", accent: "Send these with every price.", intro: "Have these ready, every time:", items: [long, long, long, long, long] }],
   });
   const crowdedInfo = JSON.parse(crowded.content[0].text);
   assert.ok(crowdedInfo.slides[0].text_scale < 1, "crowded card shrinks to fit");
@@ -1137,4 +1187,46 @@ test("preview_post shows the slides as images and says when text had to shrink",
 
   const none = await rpc("preview_post", { post_id: "P-none" });
   assert.equal(none.ok, false);
+});
+
+test("slides: brand themes rotate per channel, no DM button, buyers-only readers (Dec 2026)", async () => {
+  const v2 = require("../src/social/slidesV2");
+  const { SEGMENTS, PILLARS } = require("../src/social/formats");
+  // Only the six brand colours, never the old navy or gold.
+  const allowed = new Set(Object.values(v2.BRAND).map((c) => c.toLowerCase()));
+  for (const t of Object.values(v2.THEMES))
+    for (const [k, v] of Object.entries(t)) if (/^#/.test(String(v))) assert.ok(allowed.has(String(v).toLowerCase()), `${t.name}: ${k} ${v}`);
+  assert.equal(v2.THEME_KEYS.length, 4);
+  for (const k of v2.THEME_KEYS) assert.notEqual(v2.nextTheme(k), k);
+  // The planning view's readers are buyers only; the five pillars are offered.
+  assert.ok(!("small_store" in SEGMENTS) && !("manufacturer" in SEGMENTS));
+  assert.ok(Object.values(SEGMENTS).every((s) => s.audience === "buyer"));
+  assert.equal(PILLARS.length, 5);
+  assert.ok(!seed.config.find((c) => c[0] === "services")[1].some((s) => /pre-shipment/i.test(s)));
+  assert.ok(!seed.config.find((c) => c[0] === "content_scope")[1].some((s) => /seafood/i.test(s)));
+
+  // Two posts in a row on a channel get different themes; a keyword sent by the writer is dropped.
+  setNow("2026-11-06T05:00:00Z");
+  await fresh();
+  const card = (day, topic) => ({
+    channel: "linkedin_company", date: day, kind: "image", format: "mistake_card", segment: "importer_distributor", audience: "buyer", pillar: "Commercial Decision-Making", topic,
+    body: `Plain opening line about ${topic}.\n\nEEC | Your India Sourcing Office\n\n#Procurement #SupplyChain #Sourcing`,
+    slides: [{ type: "mistake", kicker: "Buying rice?", title: "You picked the cheaper quote.", got: ["Lower grade"], items: ["The grade in writing"], keyword: "RICE" }],
+    alt: ["a"], scores: goodScores,
+  });
+  const res = await service.submitBatch({ week_start: "2026-11-09", kind: "fast_lane", posts: [card("2026-11-09", "Rice grade one"), card("2026-11-11", "Rice grade two")] });
+  assert.equal(res.ok, true, JSON.stringify(res));
+  const [a, b] = await Promise.all(res.posts.map((p) => store.get("social_posts", p.post_id)));
+  assert.ok(v2.themeOf(a.slides) && v2.themeOf(b.slides));
+  assert.notEqual(v2.themeOf(a.slides), v2.themeOf(b.slides));
+  assert.equal(a.slides[0].keyword, undefined, "keyword field is dropped");
+  // New posts can no longer be written for suppliers.
+  let refused = false;
+  try {
+    const r = await service.submitBatch({ week_start: "2026-11-09", kind: "fast_lane", posts: [{ ...card("2026-11-13", "Rice grade three"), audience: "supplier" }] });
+    refused = r.ok === false;
+  } catch (e) {
+    refused = /audience/.test(e.message);
+  }
+  assert.ok(refused, "a supplier post is refused");
 });
