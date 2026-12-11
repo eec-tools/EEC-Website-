@@ -713,6 +713,12 @@ test("tone checks: bold Unicode, hype, exclamation marks", () => {
   const longBold = liBody("spice").replace("Compare landed cost", "𝗖𝗼𝗺𝗽𝗮𝗿𝗲 𝗹𝗮𝗻𝗱𝗲𝗱 𝗰𝗼𝘀𝘁");
   assert.ok(lint(longBold).some((l) => l.code === "unicode_bold"), "bold in a long line warns");
   assert.ok(lint(liBody("spice").replace("market is", "market is 𝟭𝟮%")).some((l) => l.code === "unicode_bold"), "bold figures warn");
+  const boldOn = (t) => lint(`${t}\n\n${liBody("spice")}`).some((l) => l.code === "unicode_bold");
+  assert.ok(!boldOn("𝗪𝗵𝗮𝘁 𝗯𝘂𝘆𝗲𝗿𝘀 𝘀𝗵𝗼𝘂𝗹𝗱 𝗰𝗵𝗲𝗰𝗸"), "short bold heading is fine");
+  assert.ok(boldOn("𝗙𝗿𝗼𝗺 𝟯𝟬 𝗗𝗲𝗰𝗲𝗺𝗯𝗲𝗿"), "bold date");
+  assert.ok(boldOn("𝗗𝗲𝗮𝗱𝗹𝗶𝗻𝗲 𝗶𝗻 𝗗𝗲𝗰𝗲𝗺𝗯𝗲𝗿"), "bold month name");
+  assert.ok(boldOn("See 𝗲𝗲𝗰𝘁𝗿𝗮𝗱𝗲.𝗰𝗼𝗺"), "bold link");
+  assert.ok(boldOn("Tags #𝗦𝗼𝘂𝗿𝗰𝗶𝗻𝗴"), "bold hashtag");
   // Only the brand's emojis.
   assert.ok(!lint(liBody("spice").replace("before you commit.", "before you commit. 📈 ⚠️ ✓")).some((l) => l.code === "emoji"));
   assert.ok(lint(liBody("spice").replace("before you commit.", "before you commit. 🚀")).some((l) => l.code === "emoji"));

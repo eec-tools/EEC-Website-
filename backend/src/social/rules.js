@@ -54,8 +54,27 @@ const HYPE =
   /\b(game[- ]?changer|unlock|secret|hack|skyrocket|supercharge|revolutioni[sz]e|revolutionary|don't miss|must[- ]have|mind[- ]blowing|insane|crushing it|10x|world[- ]class|best[- ]in[- ]class|leading(?!\s+(?:to|up)\b)|cutting[- ]edge|seamless(?:ly)?|unparalleled|one[- ]stop[- ]shop|unbeatable|risk[- ]free|hassle[- ]free|lowest\s+prices?|exclusive\s+access|verified\s+at\s+every\s+step|guaranteed\s+savings)\b/gi;
 // Mathematical bold / sans-serif bold letters. Allowed only on short heading lines.
 const UNICODE_BOLD = /[\u{1D400}-\u{1D7FF}]/u;
-const UNICODE_BOLD_DIGIT = /[\u{1D7CE}-\u{1D7FF}]/u;
 const BOLD_HEADING_MAX = 60;
+// A run of bold letters (with the spaces and punctuation between them), read back as plain text
+// with NFKC so dates, figures, links and hashtags written in bold can be spotted.
+const BOLD_RUN = /[\u{1D400}-\u{1D7FF}](?:[\u{1D400}-\u{1D7FF}\s'\u2019.,:%\/&()-]*[\u{1D400}-\u{1D7FF}])?/gu;
+const MONTH = /\b(jan(uary)?|feb(ruary)?|mar(ch)?|apr(il)?|may|june?|july?|aug(ust)?|sep(t(ember)?)?|oct(ober)?|nov(ember)?|dec(ember)?)\b/i;
+function boldProblems(body) {
+  const found = new Set();
+  for (const line of body.split("\n")) {
+    if (!UNICODE_BOLD.test(line)) continue;
+    if ([...line.trim()].length > BOLD_HEADING_MAX) found.add(`a line over ${BOLD_HEADING_MAX} characters`);
+    for (const m of line.matchAll(BOLD_RUN)) {
+      const plain = m[0].normalize("NFKC");
+      const before = line.slice(0, m.index).slice(-1);
+      if (/\d/.test(plain)) found.add("figures");
+      if (MONTH.test(plain)) found.add("dates");
+      if (/https?:|www\.|\.(com|org|net|in|sg)\b/i.test(plain)) found.add("links");
+      if (before === "#") found.add("hashtags");
+    }
+  }
+  return [...found];
+}
 // The only emojis the brand allows (EEC Marketing Brain, December 2026). Variation selectors are ignored.
 const ALLOWED_EMOJI = ["\u2713", "\u{1F539}", "\u{1F4CA}", "\u{1F310}", "\u{1F4CC}", "\u{1F4C8}", "\u{1F4A1}", "\u26A0"];
 const EMOJI = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu;
@@ -132,10 +151,13 @@ function lintPost(post) {
     add("warn", "link_in_body", "Links in Instagram captions cannot be clicked. Write eectrade.com in the text instead.");
 
   if (rules.signOff && !SIGN_OFFS.some((so) => body.includes(so))) add("warn", "sign_off", `Missing a sign-off line: "${SIGN_OFFS[0]}" or "${SIGN_OFFS[1]}".`);
-  const boldLines = body.split("\n").filter((l) => UNICODE_BOLD.test(l));
-  const badBold = boldLines.filter((l) => [...l.trim()].length > BOLD_HEADING_MAX || UNICODE_BOLD_DIGIT.test(l) || /https?:\/\/|www\.|(^|\s)#\S/.test(l));
+  const badBold = boldProblems(body);
   if (badBold.length)
-    add("warn", "unicode_bold", `Bold Unicode letters are only for short heading lines (up to about ${BOLD_HEADING_MAX} characters), never on figures, dates, links or hashtags.`);
+    add(
+      "warn",
+      "unicode_bold",
+      `Bold Unicode letters are only for short heading lines (up to about ${BOLD_HEADING_MAX} characters), never on figures, dates, links or hashtags. Found bold on: ${badBold.join(", ")}.`
+    );
   const hype = [...new Set((body.match(HYPE) || []).map((h) => h.toLowerCase()))];
   if (hype.length) add("warn", "hype", `${hype.map((h) => `"${h}"`).join(", ")} ${hype.length > 1 ? "read" : "reads"} as hype. Keep the tone serious and specific.`);
   if (/!/.test(allText.replace(/https?:\/\/\S+/g, ""))) add("error", "exclamation", "No exclamation marks: keep the tone measured.");

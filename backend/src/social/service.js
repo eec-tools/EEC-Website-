@@ -666,7 +666,9 @@ async function editPost(member, postId, raw) {
     return addUtm(text, { channel: post.channel, campaign: `wk${String(batch ? batch.week_start : "").replace(/-/g, "")}`, content: postId });
   };
   if (patchIn.body !== undefined) patch.body = await utm(patchIn.body);
-  if (patchIn.slides !== undefined) patch.slides = stampTheme(patchIn.slides, themeOf(patchIn.slides) || themeOf(post.slides) || nextTheme(null));
+  // Keep the post's theme on edited slides (an older post without one keeps the default look).
+  if (patchIn.slides !== undefined)
+    patch.slides = !themeOf(patchIn.slides) && themeOf(post.slides) ? stampTheme(patchIn.slides, themeOf(post.slides)) : patchIn.slides;
   if (patchIn.alt !== undefined) patch.alt = patchIn.alt;
   if (patchIn.first_comment !== undefined) patch.first_comment = patchIn.first_comment ? await utm(patchIn.first_comment) : patchIn.first_comment;
   if (patchIn.media !== undefined) patch.media = patchIn.media;
