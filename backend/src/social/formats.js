@@ -38,14 +38,42 @@ const FORMAT_SLIDES = {
   good_bad: { only: "goodbad" },
 };
 
+// Posts are for buyers only (EEC Marketing Brain, December 2026).
 const SEGMENTS = {
   importer_distributor: { label: "Importers and distributors", audience: "buyer" },
   retail_chain: { label: "Retail and supermarket chains", audience: "buyer" },
-  small_store: { label: "Small and independent stores", audience: "buyer" },
   private_label: { label: "Private-label brands and procurement teams", audience: "buyer" },
+  food_manufacturer: { label: "Food manufacturers buying ingredients", audience: "buyer" },
+  brand: { label: "Clothing and home textile brands", audience: "buyer" },
+  hospitality_healthcare: { label: "Hotels and hospital linen buyers", audience: "buyer" },
+  institutional: { label: "Government buyers, buying groups and trading companies", audience: "buyer" },
+};
+// No longer planned; kept so earlier posts still show their reader.
+const RETIRED_SEGMENTS = {
+  small_store: { label: "Small and independent stores", audience: "buyer" },
   manufacturer: { label: "Manufacturers, processors and exporters", audience: "supplier" },
 };
+const ALL_SEGMENTS = { ...SEGMENTS, ...RETIRED_SEGMENTS };
+
+// The five content pillars of the EEC Marketing Brain (December 2026). Products go in "topic" and "market".
+const PILLARS = [
+  "Trusted Trade Intelligence",
+  "Explore India and Asia",
+  "Supplier Credibility and Verification",
+  "Commercial Decision-Making",
+  "Buyer Protection, Confidentiality and Commercial Integrity",
+];
 
 const CURRENT_FORMATS = Object.keys(FORMATS).filter((k) => !FORMATS[k].retired);
 
-module.exports = { FORMATS, FORMAT_SLIDES, SEGMENTS, CURRENT_FORMATS, FORMAT_KEYS: Object.keys(FORMATS), SEGMENT_KEYS: Object.keys(SEGMENTS) };
+module.exports = {
+  FORMATS,
+  FORMAT_SLIDES,
+  SEGMENTS,
+  RETIRED_SEGMENTS,
+  ALL_SEGMENTS,
+  PILLARS,
+  CURRENT_FORMATS,
+  FORMAT_KEYS: Object.keys(FORMATS),
+  SEGMENT_KEYS: Object.keys(SEGMENTS),
+};

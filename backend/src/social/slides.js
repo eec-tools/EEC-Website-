@@ -22,12 +22,14 @@ const jpeg = require("jpeg-js");
 
 const W = 1080;
 const H = 1350;
-const NAVY = "#0D1B40";
-const NAVY_2 = "#16295C";
-const GOLD = "#B8952A";
-const GOLD_SOFT = "#E3CC8A";
-const WHITE = "#FFFFFF";
-const MUTED = "#C9D1E6";
+// Earlier slide types (document posts) use the brand colours too: Deep Ink, Emerald Teal,
+// Muted Gold and Soft Mist (EEC Marketing Brain, December 2026). The old navy and gold are retired.
+const NAVY = "#102C2B";
+const NAVY_2 = "#087F68";
+const GOLD = "#C8A04A";
+const GOLD_SOFT = "rgba(243,245,239,0.82)";
+const WHITE = "#F3F5EF";
+const MUTED = "rgba(243,245,239,0.72)";
 
 let emblem = null;
 function emblemUri() {
@@ -178,7 +180,8 @@ function slideContent(s) {
 
 const v2 = require("./slidesV2");
 const photos = require("./photos");
-const AUDIENCE = { buyer: "For buyers", supplier: "For suppliers", both: "Buyers and suppliers" };
+// Posts are for buyers only; earlier supplier posts re-render without a pill.
+const AUDIENCE = { buyer: "For buyers" };
 
 // Long words must never spill over the keyword button or off the page. The slide is laid out with
 // its height following the content; if that is taller than the page, it is laid out again on a
@@ -237,7 +240,7 @@ async function renderSlideInfo(slides, index, { quality = 88, audience, width = 
   let svg;
   const info = { text_scale: 1, photo: s.photo ? "kept" : "none" };
   if (isNew) {
-    const ctx = { index, total: slides.length, audience: AUDIENCE[audience] || null, photo: s.photo ? await photos.dataUri(s.photo) : null };
+    const ctx = { index, total: slides.length, audience: AUDIENCE[audience] || null, theme: v2.themeOf(slides), photo: s.photo ? await photos.dataUri(s.photo) : null };
     if (s.photo && !ctx.photo) info.photo = "missing";
     const fit = await fitLayout(s, ctx);
     info.text_scale = Math.round((W / fit.w) * 100) / 100;

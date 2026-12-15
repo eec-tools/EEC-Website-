@@ -5,6 +5,12 @@ Claude researches, plans, writes and checks; one approver approves on **www.eect
 Buffer publishes at the exact time; the clock syncs results; Claude learns from edits and numbers.
 Replaces the n8n LinkedIn approval chain and the one-off n8n Instagram/Facebook publishers.
 
+**Since December 2026** the team researches, writes, checks and designs posts in Claude, following
+the EEC Marketing Brain (Partners Drive). The Studio is used to approve and publish them: finished
+images arrive as public links (`media`), and the Studio's checks, schedule and Buffer publishing
+apply. The scheduled Social Engine writer task stays switched off until its prompt
+(`prompts/engine.md`) is rewritten from the Brain.
+
 ## How the pieces fit
 
 | Piece | Where | What it does |
@@ -13,11 +19,11 @@ Replaces the n8n LinkedIn approval chain and the one-off n8n Instagram/Facebook 
 | Request a change | `RequestChange.jsx`, `service.requestChange` | A button on every post (and every queue day) that has not gone out. Only that post waits (or the whole day when the slides change); it is pulled from Buffer, the next scheduled run makes the change, and nothing posts until someone approves the result. Shows when it will be ready and warns when the post's time comes first. Free route only (no API calls). |
 | Studio API | `backend/src/routes/studio.js` | Approve, edit, send back, drop, post now, pause, comments, metrics, rules, settings, team. |
 | Core rules | `backend/src/social/service.js` | Approval, scheduling, never-post-twice, late window, kill switch, revisions. |
-| Rule check | `backend/src/social/rules.js` | House style, brand and platform checks on every post (contractions, dashes, location, scope, hashtags incl. Instagram's 5 cap, hook length, engagement bait, links in body, scores, sources). |
+| Rule check | `backend/src/social/rules.js` | House style, brand and platform checks on every post (contractions, dashes, location, scope, hashtags incl. Instagram's 5 cap, hook length, engagement bait, sign-offs, banned calls to action such as DM or WhatsApp, emojis, exclamation marks, scores, sources), aligned with the EEC Marketing Brain in December 2026. |
 | Platform playbook | `docs/social-engine/platform-playbook.md` | What Instagram (Mosseri), LinkedIn and Meta say they rank, with sources, and where each point is applied. Re-check every 6 months. |
 | Publisher | `backend/src/social/buffer.js` | Buffer GraphQL: create (scheduled or now), delete, status, metrics, channels. |
 | Clock | `backend/src/social/tick.js`, `.github/workflows/social-clock.yml`, `backend/vercel.json` crons | Every few minutes: sync sent posts, schedule approved, mark missed. Reminder digests at 09:30 and 18:30 IST. Daily: health and metrics. Opening the Studio also checks Buffer. |
-| Slides | `backend/src/social/slides.js`, `GET /api/social/media/:post/:version/:n.jpg` | Renders carousel slides (EEC navy and gold, 1080x1350 JPEG) on request; cached forever per version. |
+| Slides | `backend/src/social/slides.js`, `GET /api/social/media/:post/:version/:n.jpg` | Renders carousel slides (EEC brand colours, 1080x1350 JPEG) on request; cached forever per version. |
 | Claude connector | `backend/src/social/mcp.js`, `POST /api/social/mcp/<SOCIAL_AGENT_KEY>` | MCP tools for the scheduled task. `start_run` and `finish_job` drive the run; `get_context` has lean views per job (`plan`, `revise`, `research`); replies are compact JSON. Draft and revise only: there is no approve or publish tool. |
 | Data | `backend/sql/social_schema.sql`, `backend/sql/social_seed.sql` | Supabase tables `social_*`. Seed carries over the 23 n8n rules, settings and competitors. |
 | Prompt | `docs/social-engine/prompts/engine.md` | The one Claude scheduled task (4 runs a day). It calls `start_run`, which says which jobs are due (revise, research, plan_week, report), so idle runs cost one call. |
@@ -108,9 +114,9 @@ On the tab: **Copy and open post**, paste on LinkedIn with "Commenting as" set t
 
 What the core team asked for, built into the engine:
 
-- **Five beats in every post:** the mistake the reader recognises, what it cost them, why it happens (in plain words), the exact fix ("Ask for"), and a reason to save it or send the keyword.
+- **Five beats in every post:** the mistake the reader recognises, what it cost them, why it happens (in plain words), the exact fix ("Ask for"), and a plain takeaway (no DM keyword since December 2026).
 - **Seven formats** (backend/src/social/formats.js, layouts in slidesV2.js): checks carousel, mistake carousel, mistake card, ready list, official update, quote comparison, good against bad. The server refuses posts that use the old formats, put the layouts in the wrong order, leave a photo cover without a photo, or use long lines.
-- **Design:** cream, olive green and yellow, Outfit, the EEC emblem with the company name, an audience pill (For buyers / For suppliers) and a DM keyword button.
+- **Design (EEC Marketing Brain, December 2026):** only the six brand colours (Deep Ink #102C2B, Emerald Teal #087F68, Global Blue #2D6CDF, Fresh Lime #A5D65C, Soft Mist #F3F5EF, Muted Gold #C8A04A) in four themes (light on Soft Mist, dark on Deep Ink, blue-led, teal-led); the server gives each post a different theme from the channel's previous post and keeps it on the slides. Newsreader headlines with an italic accent line, IBM Plex Mono for small labels and sources, Outfit for body text and numbers. The EEC emblem, cut from the master "EEC Trade Logo.png" and never recoloured, sits in the header or a brand strip, never as a white floating badge. An audience pill "For buyers" only, no DM button, and "Created using AI" on every generated photo.
 - **Pictures:** the writer generates them with Higgsfield. On submit the server downloads each one once and keeps it (social_photos), so a post never depends on an outside link. A change request can ask for a picture or a new picture; the writer adds it in its revision.
 - **Feedback:** every change request and comment from the last 60 days goes to the writer as team_feedback when it plans and revises. Repeated requests become rules.
 - **Look check:** before anything is submitted, a separate checker looks at every slide image (preview_post) for hard words, repetition, and anything cut off, crowded or badly spaced. The renderer itself measures every slide and drops an optional photo or shrinks the text before anything can spill over.

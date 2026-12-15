@@ -382,7 +382,7 @@ export function EnquiriesPanel({ me, tz, postsById = {} }) {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <div className="font-semibold text-[#012D76]">Enquiries</div>
-          <p className="text-xs text-[#6B7280]">Every enquiry the posts bring in. Enter the keyword they used (&ldquo;SHRIMP&rdquo;) and it is linked to the post that asked for it.</p>
+          <p className="text-xs text-[#6B7280]">Every enquiry the posts bring in. Enter the keyword they used (&ldquo;RICE&rdquo;) and it is linked to the post that asked for it.</p>
         </div>
         {canEdit ? (
           <Button variant="outline" onClick={() => setEditing("new")}>

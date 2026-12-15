@@ -21,7 +21,7 @@ const notify = require("./notify");
 const { defer } = require("./defer");
 const { FORMATS, FORMAT_KEYS, SEGMENT_KEYS, CURRENT_FORMATS } = require("./formats");
 const photos = require("./photos");
-const { TYPES: V2_TYPES, ICON_KEYS: V2_ICONS } = require("./slidesV2");
+const { TYPES: V2_TYPES, ICON_KEYS: V2_ICONS, THEME_KEYS, nextTheme, themeOf } = require("./slidesV2");
 
 const LIVE = ["pending", "changes_requested", "approved", "scheduled", "posting", "posted"];
 const EDITABLE = ["pending", "changes_requested", "approved", "scheduled", "failed"];
@@ -97,8 +97,8 @@ const slideSchema = z.object({
   ask: z.string().max(160).optional(),
   rule_label: z.string().max(40).optional(),
   rule: z.string().max(160).optional(),
-  offer: z.string().max(80).optional(),
-  keyword: z.string().regex(/^[A-Z0-9]{2,16}$/, "keyword: 2 to 16 capital letters or digits").optional(),
+  // The DM keyword and offer were retired in December 2026 (no DM button); sent values are dropped.
+  theme: z.enum(THEME_KEYS).optional(),
   got_label: z.string().max(40).optional(),
   got: z.array(z.string().max(80)).max(3).optional(),
   why: z.string().max(200).optional(),
@@ -135,7 +135,8 @@ const postInput = z.object({
   kind: z.enum(["text", "image", "carousel", "reel", "document"]),
   format: z.enum(FORMAT_KEYS).optional(),
   segment: z.enum(SEGMENT_KEYS).optional(),
-  audience: z.enum(["buyer", "supplier", "both"]).optional(),
+  // Buyers only for new posts; "supplier" and "both" stay readable on earlier posts.
+  audience: z.enum(["buyer"]).optional(),
   market: z.string().max(80).optional(),
   pillar: z.string().max(80),
   series: z.string().max(80).optional(),
@@ -171,6 +172,30 @@ function parse(schema, input) {
     throw new HttpError(422, r.error.issues.map((i) => `${i.path.join(".") || "input"}: ${i.message}`).join("; "));
   }
   return r.data;
+}
+
+// ---------------- slide themes ----------------
+// Each post with slides gets one of the brand themes, never the same as the channel's previous post
+// (EEC Marketing Brain, December 2026). The theme is kept on the slides, so revisions keep it.
+const stampTheme = (slides, theme) => (slides || []).map((x) => ({ ...x, theme }));
+async function assignThemes(posts, slotAts) {
+  const store = getStore();
+  const order = posts.map((p, i) => i).filter((i) => (posts[i].slides || []).length).sort((a, b) => Date.parse(slotAts[a]) - Date.parse(slotAts[b]));
+  const last = {};
+  for (const i of order) {
+    const p = posts[i];
+    if (!(p.channel in last)) {
+      const earlier = await store.list("social_posts", {
+        where: { channel: p.channel, slot_at: { lt: slotAts[i] }, status: { notIn: ["dropped"] } },
+        order: ["slot_at", "desc"],
+        limit: 10,
+      });
+      last[p.channel] = earlier.map((x) => themeOf(x.slides)).find(Boolean) || null;
+    }
+    const theme = nextTheme(last[p.channel]);
+    p.slides = stampTheme(p.slides, theme);
+    last[p.channel] = theme;
+  }
 }
 
 // ---------------- batches from the writing agent ----------------
@@ -326,6 +351,8 @@ async function submitBatch(raw, actor = "claude") {
   } catch (e) {
     return { ok: false, message: `Nothing was saved. ${e.message}` };
   }
+
+  await assignThemes(input.posts, results.map((r) => r.slot_at));
 
   for (const id of replaceIds) {
     await store.update("social_posts", { post_id: id, status: { in: ["pending", "changes_requested"] } }, {
@@ -639,7 +666,9 @@ async function editPost(member, postId, raw) {
     return addUtm(text, { channel: post.channel, campaign: `wk${String(batch ? batch.week_start : "").replace(/-/g, "")}`, content: postId });
   };
   if (patchIn.body !== undefined) patch.body = await utm(patchIn.body);
-  if (patchIn.slides !== undefined) patch.slides = patchIn.slides;
+  // Keep the post's theme on edited slides (an older post without one keeps the default look).
+  if (patchIn.slides !== undefined)
+    patch.slides = !themeOf(patchIn.slides) && themeOf(post.slides) ? stampTheme(patchIn.slides, themeOf(post.slides)) : patchIn.slides;
   if (patchIn.alt !== undefined) patch.alt = patchIn.alt;
   if (patchIn.first_comment !== undefined) patch.first_comment = patchIn.first_comment ? await utm(patchIn.first_comment) : patchIn.first_comment;
   if (patchIn.media !== undefined) patch.media = patchIn.media;
@@ -1036,7 +1065,7 @@ async function submitRevision(raw, actor = "claude") {
     kind: input.kind || post.kind,
     format: input.format || post.format,
     body: addUtm(input.body, { channel: post.channel, campaign: `wk${String(batch ? batch.week_start : "").replace(/-/g, "")}`, content: post.post_id }),
-    slides: input.slides || post.slides,
+    slides: input.slides ? stampTheme(input.slides, themeOf(post.slides) || nextTheme(null)) : post.slides,
     alt: input.alt || post.alt,
     sources: input.sources || post.sources,
     claims: input.claims || post.claims,

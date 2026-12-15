@@ -22,11 +22,11 @@ When comparing Indian rice offers, focus on four factors:
 
 India's competitive rice prices create an opportunity to improve procurement margins, but the strongest deal is the one that delivers the right quality, at the right landed cost, consistently.
 
-At EEC, we support international buyers through our paid Supplier Background Check and pre-shipment document review services, helping them make more informed sourcing decisions.
+A valid certificate does not necessarily cover the product you intend to buy. Check the issuing body, expiry date, manufacturing site and scope before approving a supplier.
 
 Exploring Indian rice sourcing opportunities for 2027?
 
-DM "RICE" or email partners@eectrade.com.
+Email partners@eectrade.com.
 
 EEC | Your India Sourcing Office
 
@@ -37,12 +37,12 @@ const config = [
   [
     "cadence",
     {
-      linkedin_company: { days: ["mon", "wed", "fri"], time: "09:30", max_per_week: 3 },
-      instagram: { days: ["tue", "thu", "sat"], time: "18:30", max_per_week: 3 },
-      facebook: { days: ["tue", "thu", "sat"], time: "18:30", max_per_week: 3 },
+      linkedin_company: { days: ["mon", "wed", "fri"], time: "13:30", max_per_week: 3 },
+      instagram: { days: ["mon", "wed", "fri"], time: "18:30", max_per_week: 3 },
+      facebook: { days: ["mon", "wed", "fri"], time: "18:30", max_per_week: 3 },
       linkedin_shirali: { days: [], time: "09:30", max_per_week: 0 },
     },
-    "Posting days and local times per channel. A channel with no days is off. Change on the Studio Settings tab.",
+    "Posting days and local times per channel (India time). LinkedIn 13:30; Instagram and Facebook 18:30 until their audience insights are checked. A channel with no days is off. Change on the Studio Settings tab.",
   ],
   ["publishing_enabled", true, "KILL SWITCH. false pauses every queued post in Buffer and blocks new scheduling."],
   ["buffer_first_comment", false, "First comments need a paid Buffer plan. Leave false on the free plan; the engine then never sends a first comment."],
@@ -82,17 +82,47 @@ const config = [
   ["buffer_organization_id", "", "Filled automatically from the Buffer account."],
   [
     "content_scope",
-    ["Food and ingredients", "Agricultural commodities", "Seafood", "Apparel", "Home textiles"],
+    [
+      "Food and ingredients",
+      "Agricultural commodities",
+      "Fresh and frozen produce",
+      "Apparel",
+      "Home textiles",
+      "Healthcare and hospital textiles (non-regulated)",
+      "Hospitality textiles",
+      "Eco-friendly and organic textiles",
+    ],
     "Only these categories. Anything else needs Shirali's confirmation first.",
   ],
   [
     "services",
-    ["India Sourcing Feasibility Snapshot", "Supplier Background Check", "pre-shipment document review", "sourcing support for a buyer's requirement"],
+    [
+      "Supplier Search",
+      "India Sourcing Feasibility Snapshot",
+      "Supplier Evaluation",
+      "Supplier Background Check",
+      "Trade Intelligence and Advisory",
+      "Commercial Support",
+      "Order Support",
+      "Ongoing Sourcing Support",
+    ],
     "The only EEC services posts may mention.",
   ],
-  ["tone_reference", TONE_REFERENCE, "Final rice post (D-20261028-491a v2): the model for tone and practical buyer value."],
-  ["brand", { navy: "#0D1B40", gold: "#B8952A", site: "https://www.eectrade.com" }, "Slide colours and site link."],
-  ["audience_split", { buyer: 0.67, supplier: 0.33 }, "Proposed starting split, to confirm with the Business Team."],
+  ["tone_reference", TONE_REFERENCE, "Final rice post (D-20261028-491a v2), with the services paragraph replaced by the certificate check from the EEC Marketing Brain (10 Dec 2026): the model for tone and practical buyer value."],
+  [
+    "brand",
+    {
+      deep_ink: "#102C2B",
+      emerald_teal: "#087F68",
+      global_blue: "#2D6CDF",
+      fresh_lime: "#A5D65C",
+      soft_mist: "#F3F5EF",
+      muted_gold: "#C8A04A",
+      site: "https://www.eectrade.com",
+    },
+    "The six EEC brand colours and the site link. Never the old navy #0D1B40 or gold #B8952A.",
+  ],
+  ["audience_split", { buyer: 1.0, supplier: 0 }, "Posts are for buyers only (EEC Marketing Brain, Dec 2026)."],
 ];
 
 // [approver, channel, rule_type, rule_text, status, evidence_count, example, updated_at]
