@@ -79,7 +79,7 @@ export default function Services() {
               <div className="lg:col-span-4">
                 <p className="font-display text-6xl italic leading-none text-[#C8A04A]" aria-hidden="true">{s.step}</p>
                 <h2 id={`${s.anchor}-heading`} className="mt-4 font-display text-4xl tracking-tight text-[#102C2B]">
-                  <span className="sr-only">{s.step} — </span>{s.stage}
+                  <span className="sr-only">{s.step} </span>{s.stage}
                 </h2>
                 {s.service && <p className="mt-3 text-lg font-medium text-[#087F68]">{s.service}</p>}
               </div>

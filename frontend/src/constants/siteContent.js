@@ -180,7 +180,7 @@ export const INDUSTRIES = {
   heading: "Our industry expertise",
   pageHeading: "Our industry expertise.",
   intro:
-    "EEC supports international buyers across a range of industries, combining local manufacturing knowledge with category-specific sourcing and supplier evaluation expertise.",
+    "EEC specializes in food and agricultural products, apparel and home textiles, combining local manufacturing knowledge with category-specific sourcing and supplier evaluation expertise.",
   note: "Our sourcing capabilities are not limited to these categories. We evaluate additional product requirements on a project basis.",
   cta: { label: "Explore our industry expertise", href: "/categories" },
   items: [
