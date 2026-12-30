@@ -6,25 +6,16 @@ import { IMAGE_DIMENSIONS } from "@/constants/imageDimensions";
 
 const TEAM = [
   {
-    id: "shirali-shetty",
-    name: "Shirali Shetty",
-    role: "Founder & CEO",
-    image: "/images/team/shirali-shetty.png",
-    mt: 0,
-  },
-  {
     id: "mohita-vadrevu",
     name: "Mohita Vadrevu",
     role: "Strategic Partnerships Lead",
     image: "/images/team/mohita-vadrevu.png",
-    mt: 80,
   },
   {
     id: "vandana-ahire",
     name: "Vandana Ahire",
     role: "Global Procurement Strategist",
     image: "/images/team/vandana-ahire.png",
-    mt: 0,
   },
 ];
 
@@ -70,7 +61,7 @@ export default function TeamSection() {
         style={{ paddingLeft: "20px", paddingRight: "20px", paddingTop: "clamp(160px, 22vw, 280px)" }}
       >
         <div
-          className="team-row flex gap-4 lg:gap-8 pb-10 items-start justify-center"
+          className="team-row flex gap-4 lg:gap-12 pb-10 items-start justify-center"
           style={{ width: "100%" }}
         >
           {TEAM.map((member) => {
@@ -79,7 +70,6 @@ export default function TeamSection() {
               <div
                 key={member.id}
                 className="team-card-slot"
-                style={{ marginTop: member.mt }}
               >
                 <button
                   type="button"

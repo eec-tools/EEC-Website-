@@ -149,7 +149,6 @@
   }
 
   .team-card-slot {
-    margin-top: 0 !important;
     flex: none;
     width: 100%;
     max-width: 360px;
