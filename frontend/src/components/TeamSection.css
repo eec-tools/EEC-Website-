@@ -1,22 +1,20 @@
-/* ─── Card slot (pre-allocates full expanded height so section never grows) ── */
+/* ─── Card slot ───────────────────────────────────────────────────────────── */
 
+/* Width is also capped by viewport height, so a whole portrait fits on screen. */
 .team-card-slot {
-  /* photo(360) + panel(280) = 640px: section height stays fixed on hover */
-  height: 660px;
   flex: 1 1 0;
   min-width: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  max-width: clamp(240px, calc((100vh - 160px) * 0.5625), 360px);
 }
 
 /* ─── Card wrapper ────────────────────────────────────────────────────────── */
 
 .team-card {
   display: block;
+  position: relative;
   width: 100%;
   border: none;
-  background: none;
+  background: #1a1a1a;
   padding: 0;
   margin: 0;
   font: inherit;
@@ -29,9 +27,8 @@
 }
 
 .team-card:focus-visible {
-  /* inset ring stays inside overflow:hidden: visible without clipping */
-  box-shadow: inset 0 0 0 3px #C8A04A;
-  outline: none;
+  outline: 3px solid #C8A04A;
+  outline-offset: 3px;
 }
 
 .team-card--active {
@@ -40,14 +37,13 @@
   transition: box-shadow 450ms ease-out;
 }
 
-/* ─── Photo (always fixed 260 × 260, never distorts or moves) ─────────────── */
+/* ─── Photo (same shape as the source portraits, so nothing is cut off) ───── */
 
 .team-card__photo {
   width: 100%;
-  height: 360px;
+  aspect-ratio: 9 / 16;
   overflow: hidden;
   display: block;
-  flex-shrink: 0;
 }
 
 .team-card__photo img {
@@ -61,30 +57,31 @@
   user-select: none;
 }
 
-/* ─── Expanding dark panel (grows downward below the fixed photo) ─────────── */
+/* ─── Name panel (fades in over the bottom of the photo) ──────────────────── */
 
 .team-panel {
-  background: #1a1a1a;
-  height: 0;
-  overflow: hidden;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.92) 45%, transparent);
+  opacity: 0;
   /* exit: faster */
-  transition: height 300ms ease-out;
+  transition: opacity 300ms ease-out;
 }
 
 .team-card--active .team-panel {
-  height: 280px;
-  /* enter: slower, eases open */
-  transition: height 480ms ease-out;
+  opacity: 1;
+  /* enter: slower */
+  transition: opacity 480ms ease-out;
 }
 
 .team-panel__inner {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  height: 280px;
-  padding: 0 28px;
-  gap: 12px;
+  padding: 72px 20px 28px;
+  gap: 10px;
 }
 
 /* ─── Panel text animations ───────────────────────────────────────────────── */
@@ -143,40 +140,25 @@
   display: none;
 }
 
-/* ─── Mobile: flatten stagger, enable tap-to-expand ──────────────────────── */
+/* ─── Mobile: one large portrait per row, names always visible ────────────── */
 
 @media (max-width: 640px) {
+  .team-row {
+    flex-direction: column;
+    align-items: center;
+  }
+
   .team-card-slot {
     margin-top: 0 !important;
-    height: auto;
+    flex: none;
+    width: 100%;
+    max-width: 360px;
   }
 
-  .team-scroll {
-    padding-left: 1.25rem !important;
-  }
-
-  /*
-    Mobile cards are only ~75px wide (4 across, flex-shared). At that width the
-    desktop font sizes force "SUPPLIER ACQUISITION SPECIALIST"-style role labels
-    to break mid-word into a tall single-letter column. Scale text down and trim
-    the panel's side padding so words wrap at normal word boundaries instead, and
-    let the panel grow to fit its content rather than clip at a fixed height.
-  */
-  .team-panel__inner {
-    height: auto;
-    padding: 20px 10px;
-  }
-
-  .team-panel__name {
-    font-size: 15px;
-  }
-
+  .team-panel,
+  .team-panel__name,
   .team-panel__role {
-    font-size: 9px;
-    letter-spacing: 0.12em;
-  }
-
-  .team-card--active .team-panel {
-    height: auto;
+    opacity: 1;
+    transform: none;
   }
 }

@@ -10,21 +10,21 @@ const TEAM = [
     name: "Shirali Shetty",
     role: "Founder & CEO",
     image: "/images/team/shirali-shetty.png",
-    mt: 80,
+    mt: 0,
   },
   {
     id: "mohita-vadrevu",
     name: "Mohita Vadrevu",
     role: "Strategic Partnerships Lead",
     image: "/images/team/mohita-vadrevu.png",
-    mt: 280,
+    mt: 80,
   },
   {
     id: "vandana-ahire",
     name: "Vandana Ahire",
     role: "Global Procurement Strategist",
     image: "/images/team/vandana-ahire.png",
-    mt: 80,
+    mt: 0,
   },
 ];
 
@@ -70,7 +70,7 @@ export default function TeamSection() {
         style={{ paddingLeft: "20px", paddingRight: "20px", paddingTop: "clamp(160px, 22vw, 280px)" }}
       >
         <div
-          className="flex gap-4 pb-3 items-start"
+          className="team-row flex gap-4 lg:gap-8 pb-10 items-start justify-center"
           style={{ width: "100%" }}
         >
           {TEAM.map((member) => {
@@ -102,7 +102,7 @@ export default function TeamSection() {
                     />
                   </div>
 
-                  <div className="team-panel" aria-hidden={!isActive}>
+                  <div className="team-panel">
                     <div className="team-panel__inner">
                       <div className="team-panel__name font-display">
                         {member.name}
